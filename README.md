@@ -1,4 +1,4 @@
-# CRYSTAL — Sistema Inteligente de Exámenes
+# LUMINA-ACADEMY — Sistema Inteligente de Exámenes
 
 Plataforma web para preparación de exámenes de admisión universitaria con IA multimodal.
 
