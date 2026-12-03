@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exámenes — Lumina Academy</title>
+  <script>
+    try {
+      if (localStorage.getItem('lumina-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {
+      // El dashboard puede abrirse con el almacenamiento desactivado.
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .exam-page-content { display: grid; gap: 1rem; }
+    .exam-page-content .greeting { margin-bottom: 0; }
+    .exam-page-content .exam-description {
+      margin: 0.5rem 0 1rem;
+      color: var(--color-texto-secundario);
+      line-height: 1.5;
+    }
+    .exam-history { list-style: none; }
+    .exam-history li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.65rem 0;
+    }
+    .exam-history li + li { border-top: 1px solid var(--color-lavanda-gris); }
+    .exam-history time {
+      display: block;
+      margin-top: 0.3rem;
+      color: var(--color-texto-secundario);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ TOPBAR ══════════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <a class="topbar-brand" href="dashboard.html" aria-label="Lumina Academy, inicio">
+      <span class="topbar-brand-mark" aria-hidden="true"></span>
+      <span>Lumina <span class="topbar-brand-academy">Academy</span></span>
+    </a>
+
+    <nav class="topbar-nav" aria-label="Navegación de estudio">
+      <details class="topbar-explore">
+        <summary class="topbar-control">Explorar</summary>
+        <ul class="topbar-menu">
+          <li><a href="dashboard.html#practicar">Practicar</a></li>
+          <li><a href="dashboard.html#topico-especifico">Tópico específico</a></li>
+          <li><a href="dashboard.html#tema-a-mejorar">Tema a mejorar</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <a class="topbar-control" href="temas.html#buscarTemas">Buscar en mis temas</a>
+
+    <div class="topbar-actions">
+      <a class="topbar-control topbar-learning" href="dashboard.html#mis-temas">Mi aprendizaje</a>
+      <button class="topbar-control topbar-theme" id="btnTema" type="button"
+              aria-label="Modo oscuro" aria-pressed="false" title="Cambiar tema de color">
+        <span class="theme-when-light" aria-hidden="true">☾ Oscuro</span>
+        <span class="theme-when-dark" aria-hidden="true">☀ Claro</span>
+      </button>
+      <button class="btn-profile" id="btnAjustes" type="button" aria-label="Ajustes de perfil">
+        <span class="user-info">
+          <span class="avatar" id="avatarDisplay">
+            <span class="avatar-ring"></span>
+            <span class="avatar-initials" id="avatarInitials">US</span>
+            <img class="avatar-photo" id="avatarPhoto" alt="">
+          </span>
+          <span class="user-text">
+            <span class="user-name" id="displayName">Usuario</span>
+            <span class="user-email" id="displayEmail">usuario@correo.com</span>
+          </span>
+        </span>
+      </button>
+      <button class="btn-logout topbar-control" id="btnLogout" type="button" title="Cerrar sesión">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Salir</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="dashboard-shell">
+    <nav class="dashboard-sidebar" aria-label="Navegación principal">
+      <a href="dashboard.html">Inicio</a>
+      <a href="temas.html">Mis temas</a>
+      <a href="examenes.html" aria-current="page">Exámenes</a>
+    </nav>
+
+    <main class="main-content exam-page-content" id="inicio">
+      <div class="greeting"><h1>Exámenes</h1></div>
+
+      <section class="panel" aria-labelledby="nuevoExamenTitulo">
+        <div class="panel-header"><h3 id="nuevoExamenTitulo">Examen de práctica</h3></div>
+        <p class="exam-description">Resuelve 10 preguntas de dificultad mixta para la universidad de tu perfil.</p>
+        <button class="btn-cambiar" id="iniciarExamen" type="button" disabled>Iniciar examen</button>
+      </section>
+
+      <section class="panel" aria-labelledby="historialTitulo">
+        <div class="panel-header"><h3 id="historialTitulo">Últimos exámenes</h3></div>
+        <p id="historialVacio" class="exam-description">Completa un examen para ver tu resultado en este navegador.</p>
+        <ol class="exam-history" id="historialExamenes" hidden></ol>
+      </section>
+    </main>
+  </div>
+
+  <!-- ══ MODAL AJUSTES ═══════════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalAjustes" role="dialog" aria-modal="true"
+       aria-labelledby="modalAjustesTitle">
+    <div class="modal">
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalAjustesTitle">Ajustes de perfil</h2>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Foto de perfil -->
+        <div class="field-group">
+          <label class="field-label">Fotografía de perfil</label>
+          <div class="photo-row">
+            <div class="avatar avatar--lg" id="previewAvatar">
+              <span class="avatar-initials" id="previewInitials">US</span>
+              <img class="avatar-photo" id="previewPhoto" src="" alt="Vista previa" />
+            </div>
+            <div class="photo-actions">
+              <button class="btn-upload" id="btnOpenGallery" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                Seleccionar imagen
+              </button>
+              <button class="btn-remove-photo" id="btnRemovePhoto" type="button">
+                Eliminar foto
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal galería de avatares -->
+        <div class="modal-overlay" id="modalGallery" role="dialog" aria-modal="true">
+          <div class="modal modal--gallery">
+            <div class="modal-header">
+              <h2 class="modal-title">Selecciona un avatar</h2>
+              <button class="modal-close" id="modalGalleryClose" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="modal-body">
+              <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nombre -->
+        <div class="field-group">
+          <label class="field-label" for="inputNombre">Nombre de usuario</label>
+          <input type="text" id="inputNombre" class="field-input"
+                 placeholder="Tu nombre completo" autocomplete="off"/>
+        </div>
+
+        <!-- Correo -->
+        <div class="field-group">
+          <label class="field-label" for="inputCorreo">Correo electrónico</label>
+          <input type="email" id="inputCorreo" class="field-input"
+                 placeholder="tu@correo.com" autocomplete="off"/>
+        </div>
+
+        <!-- Universidad -->
+        <div class="field-group">
+          <label class="field-label" for="inputUniversidad">Universidad</label>
+          <select id="inputUniversidad" class="field-select">
+            <option value="">— Selecciona una universidad —</option>
+            <option value="UNAM">UNAM — Univ. Nacional Autónoma de México</option>
+            <option value="IPN">IPN — Instituto Politécnico Nacional</option>
+            <option value="UAM">UAM — Univ. Autónoma Metropolitana</option>
+            <option value="BUAP">BUAP — Benemérita Univ. Autónoma de Puebla</option>
+            <option value="TECNM">TECNM — Tecnológico Nacional de México</option>
+            <option value="UAGRO">UAGRO — Univ. Autónoma de Guerrero</option>
+            <option value="CHAPINGO">CHAPINGO — Univ. Autónoma Chapingo</option>
+            <option value="UAEM">UAEM — Univ. Autónoma del Estado de Morelos</option>
+            <option value="UDG">UDG — Univ. de Guadalajara</option>
+          </select>
+        </div>
+
+        <!-- Área Académica -->
+        <div class="field-group">
+          <label class="field-label" for="inputArea">Área Académica</label>
+          <select id="inputArea" class="field-select" disabled>
+            <option value="">— Primero selecciona una universidad —</option>
+          </select>
+        </div>
+
+      </div><!-- /.modal-body -->
+
+      <div class="modal-footer">
+        <button class="btn-cancelar" id="btnCancelar" type="button">Cancelar</button>
+        <button class="btn-guardar" id="btnGuardar" type="button">Guardar cambios</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ MODAL CONFIRMACIÓN ══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="modalConfirm" role="dialog" aria-modal="true">
+    <div class="modal modal--sm">
+      <div class="modal-header">
+        <h2 class="modal-title">Confirmar cambios</h2>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3
+                     L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9"  x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </div>
+        <p class="confirm-text">¿Guardar estos cambios en tu perfil?</p>
+        <div class="confirm-changes" id="confirmChanges"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancelar" id="btnConfirmCancel" type="button">No, regresar</button>
+        <button class="btn-guardar"  id="btnConfirmOk"     type="button">Sí, guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ TOAST ═══════════════════════════════════════════════════════ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database-compat.js"></script>
+  <!-- Config y funciones -->
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/auth-functions.js"></script>
+  <script src="../js/universities-areas.js"></script>
+  <!-- App principal -->
+  <script src="../pages/app.js"></script>
+
+  <script>
+    (() => {
+      const pagina = document.documentElement;
+      const botonTema = document.getElementById('btnTema');
+      botonTema.setAttribute('aria-pressed', String(pagina.dataset.theme === 'dark'));
+      botonTema.addEventListener('click', () => {
+        const tema = pagina.dataset.theme === 'dark' ? 'light' : 'dark';
+        pagina.dataset.theme = tema;
+        botonTema.setAttribute('aria-pressed', String(tema === 'dark'));
+        try {
+          localStorage.setItem('lumina-theme', tema);
+        } catch {
+          // El cambio queda activo durante la visita.
+        }
+      });
+    })();
+  </script>
+
+  <!-- Interacciones del dashboard -->
+  <script>
+    (() => {
+      const explorar = document.querySelector('.topbar-explore');
+      explorar.querySelectorAll('a').forEach(enlace => {
+        enlace.addEventListener('click', () => {
+          explorar.open = false;
+        });
+      });
+      explorar.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && explorar.open) {
+          explorar.open = false;
+          explorar.querySelector('summary').focus();
+        }
+      });
+
+      const fotoPerfil = document.getElementById('avatarPhoto');
+      fotoPerfil.addEventListener('error', () => { fotoPerfil.dataset.error = ''; });
+      fotoPerfil.addEventListener('load', () => { delete fotoPerfil.dataset.error; });
+    })();
+
+    document.getElementById('btnLogout')?.addEventListener('click', async function() {
+      if (!confirm('¿Cerrar sesión?')) return;
+      try {
+        if (typeof logoutUser === 'function') await logoutUser();
+        else { localStorage.removeItem('userId'); localStorage.removeItem('currentUser'); }
+      } catch(e) { console.warn('Logout error:', e); }
+      window.location.href = 'login.html';
+    });
+  </script>
+
+  <script type="module">
+    import { loadExamHistory } from "../js/exam-history.js";
+
+    const button = document.getElementById("iniciarExamen");
+    const list = document.getElementById("historialExamenes");
+    const empty = document.getElementById("historialVacio");
+    const dates = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium" });
+
+    function renderHistory() {
+      const results = loadExamHistory().sort((a, b) => b.finishedAt - a.finishedAt).slice(0, 10);
+      list.replaceChildren();
+
+      for (const result of results) {
+        const row = document.createElement("li");
+        const detail = document.createElement("div");
+        const title = document.createElement("strong");
+        const time = document.createElement("time");
+        const date = new Date(result.finishedAt);
+        const score = document.createElement("span");
+
+        title.textContent = `Práctica · ${result.university}`;
+        time.dateTime = date.toISOString();
+        time.textContent = dates.format(date);
+        score.className = "badge";
+        score.textContent = `${Math.round(result.correct / result.total * 100)}% · ${result.correct}/${result.total}`;
+        detail.append(title, time);
+        row.append(detail, score);
+        list.append(row);
+      }
+
+      list.hidden = !results.length;
+      empty.hidden = Boolean(results.length);
+    }
+
+    button.addEventListener("click", () => {
+      const params = new URLSearchParams({
+        universidad: perfil.universidad,
+        total: "10",
+        nivel: "mixto",
+        origen: "examenes"
+      });
+      window.location.href = `test.html?${params}`;
+    });
+
+    button.disabled = false;
+    renderHistory();
+    window.addEventListener("pageshow", renderHistory);
+    window.addEventListener("storage", renderHistory);
+  </script>
+</body>
+</html>
