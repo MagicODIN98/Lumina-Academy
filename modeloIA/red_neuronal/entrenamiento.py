@@ -1,5 +1,8 @@
 import os
+import re
 import json
+import random
+import unicodedata
 import torch
 import torch.nn as nn
 from torchvision import models
@@ -8,9 +11,19 @@ import joblib
 from torch.utils.data import Dataset, DataLoader
 from transformers import AutoTokenizer, AutoModel, get_linear_schedule_with_warmup
 from sklearn.preprocessing import LabelEncoder
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedGroupKFold
 from torchvision import transforms
 from PIL import Image
+
+SEED = 42
+EPOCHS = 5
+EPOCA_DESCONGELAR_BERT = 2     # BERT se descongela al terminar esta época (desde 0)
+LR_BERT = 2e-5
+LR_RESTO = 1e-4                # ResNet + capas de fusión / cabezas
+WARMUP_RATIO = 0.1
+MIN_EJEMPLOS_AREA = 5          # áreas con menos ejemplos no forman clase
+IGNORAR = -100                 # etiqueta que CrossEntropyLoss no cuenta
+PESO_DIFICULTAD, PESO_AREA = 0.2, 0.8
 
 # Configuración de preprocesamiento de imagen para ResNet/ViT
 transformaciones_imagen = transforms.Compose([
@@ -60,12 +73,11 @@ class MultimodalExamDataset(Dataset):
             "pixel_values": pixel_values,
             "tiene_imagen": torch.tensor(tiene_imagen, dtype=torch.float),
             "dificultad": torch.tensor(float(item.get("dificultad", 0.5)), dtype=torch.float),
-            "universidad": torch.tensor(item.get("uni_idx", 0), dtype=torch.long),
             "area": torch.tensor(item.get("area_label", 0), dtype=torch.long)
         }
 
 class MultimodalExamModel(nn.Module):
-    def __init__(self, num_universidades, num_areas, model_name="dccuchile/bert-base-spanish-wwm-uncased"):
+    def __init__(self, num_areas, model_name="dccuchile/bert-base-spanish-wwm-uncased"):
         super().__init__()
         # Texto
         self.bert = AutoModel.from_pretrained(model_name)
@@ -82,7 +94,6 @@ class MultimodalExamModel(nn.Module):
         )
         
         self.dificultad = nn.Linear(512, 1)
-        self.universidad = nn.Linear(512, num_universidades)
         self.area = nn.Linear(512, num_areas)
 
     def forward(self, input_ids, attention_mask, pixel_values):
@@ -99,11 +110,35 @@ class MultimodalExamModel(nn.Module):
         x = torch.relu(self.fusion(combined))
         
         dificultad = self.dificultad(x).view(-1)
-        universidad = self.universidad(x)
         area = self.area(x)
-        return dificultad, universidad, area
+        return dificultad, area
+
+def _clave_texto(texto):
+    s = unicodedata.normalize("NFKD", str(texto).lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
+def _grupo(fila):
+    """Preguntas de una misma imagen o con el mismo texto van siempre juntas."""
+    for col in ("imagen_path", "imagen"):
+        v = fila.get(col)
+        if isinstance(v, str) and v:
+            return v
+    return _clave_texto(fila["pregunta"])
+
+
+def dividir_train_val(df, n_folds=5):
+    """~20 % para validación, estratificado por área y sin separar repetidas."""
+    grupos = df.apply(_grupo, axis=1)
+    sgkf = StratifiedGroupKFold(n_splits=n_folds, shuffle=True, random_state=SEED)
+    idx_train, idx_val = next(sgkf.split(df, df["area_label"], groups=grupos))
+    return df.iloc[idx_train], df.iloc[idx_val]
+
 
 def entrenar():
+    random.seed(SEED)
+    torch.manual_seed(SEED)
     # Leer JSON
     with open("modeloIA/dataset/dataset.json", "r", encoding="utf-8") as f:
         data = json.load(f)
@@ -112,19 +147,20 @@ def entrenar():
     df["opciones_str"] = df["opciones"].apply(lambda x: " ".join(x) if isinstance(x, list) else str(x))
     df["texto"] = df["pregunta"] + " " + df["opciones_str"]
     df["dificultad"] = df["dificultad"].astype(float).clip(0, 1)
-    df["universidad"] = df["universidad"].fillna("DESCONOCIDA").astype(str)
-    df["area"] = df["area"].fillna("DESCONOCIDA").astype(str)
 
-    le_uni = LabelEncoder()
-    df["universidad_label"] = le_uni.fit_transform(df["universidad"])
-    
-    le_area = LabelEncoder()
-    df["area_label"] = le_area.fit_transform(df["area"])
-    
-    print("Universidades detectadas:", le_uni.classes_)
-    print("Áreas detectadas:", le_area.classes_)
+    # Áreas vacías o con pocos ejemplos no son una clase: quedan en IGNORAR
+    # y la loss no las cuenta (antes todas caían en "DESCONOCIDA").
+    # Conviene correr limpiar_dataset.py antes de entrenar.
+    conteo = df["area"].value_counts()
+    le_area = LabelEncoder().fit(sorted(conteo[conteo >= MIN_EJEMPLOS_AREA].index))
+    indice = {a: i for i, a in enumerate(le_area.classes_)}
+    df["area_label"] = df["area"].map(indice).fillna(IGNORAR).astype(int)
 
-    train_df, val_df = train_test_split(df, test_size=0.2, random_state=42)
+    print("Áreas detectadas:", le_area.classes_.tolist())
+    print(f"Preguntas sin área usable (ignoradas en la loss): {(df['area_label'] == IGNORAR).sum()}")
+
+    train_df, val_df = dividir_train_val(df)
+    print(f"Train: {len(train_df)} | Val: {len(val_df)}")
     tokenizer = AutoTokenizer.from_pretrained("dccuchile/bert-base-spanish-wwm-uncased")
 
     train_dataset = MultimodalExamDataset(train_df.to_dict(orient="records"), tokenizer, transform=transformaciones_imagen)
@@ -136,17 +172,32 @@ def entrenar():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
     # Llamar a clase Multimodal
-    model = MultimodalExamModel(num_universidades=len(le_uni.classes_), num_areas=len(le_area.classes_)).to(device)
+    model = MultimodalExamModel(num_areas=len(le_area.classes_)).to(device)
 
     for param in model.bert.parameters():
         param.requires_grad = False
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=2e-5)
-    EPOCHS = 5
-    scheduler = get_linear_schedule_with_warmup(optimizer, num_warmup_steps=0, num_training_steps=len(train_loader)*EPOCHS)
+    # Dos grupos desde el inicio: al descongelar BERT solo cambia requires_grad,
+    # así el optimizador y el scheduler siguen siendo los mismos todo el entrenamiento.
+    optimizer = torch.optim.AdamW([
+        {"params": model.bert.parameters(), "lr": LR_BERT},
+        {"params": [p for n, p in model.named_parameters() if not n.startswith("bert.")],
+         "lr": LR_RESTO},
+    ])
+    total_steps = len(train_loader) * EPOCHS
+    scheduler = get_linear_schedule_with_warmup(
+        optimizer, num_warmup_steps=int(total_steps * WARMUP_RATIO), num_training_steps=total_steps
+    )
 
     loss_mse = nn.MSELoss()
-    loss_ce = nn.CrossEntropyLoss()
+    loss_ce = nn.CrossEntropyLoss(ignore_index=IGNORAR)
+
+    def loss_area(pred, real):
+        if (real == IGNORAR).all():      # lote sin etiquetas: evita loss = NaN
+            return pred.sum() * 0.0
+        return loss_ce(pred, real)
+
+    mejor_val_loss = float("inf")
 
     for epoch in range(EPOCHS):
         model.train()
@@ -158,18 +209,16 @@ def entrenar():
             attention_mask = batch["attention_mask"].to(device)
             pixel_values = batch["pixel_values"].to(device)
             dificultad_real = batch["dificultad"].to(device)
-            universidad_real = batch["universidad"].to(device)
             area_real = batch["area"].to(device)
 
             optimizer.zero_grad()
             
             # Pasar los 3 argumentos al modelo en entrenamiento
-            dificultad_pred, universidad_pred, area_pred = model(input_ids, attention_mask, pixel_values)
+            dificultad_pred, area_pred = model(input_ids, attention_mask, pixel_values)
 
             loss = (
-                0.2 * loss_mse(dificultad_pred, dificultad_real) +
-                0.4 * loss_ce(universidad_pred, universidad_real) +
-                0.4 * loss_ce(area_pred, area_real)
+                PESO_DIFICULTAD * loss_mse(dificultad_pred, dificultad_real) +
+                PESO_AREA * loss_area(area_pred, area_real)
             )
 
             loss.backward()
@@ -181,7 +230,7 @@ def entrenar():
 
         # Validación
         model.eval()
-        val_loss, correct_uni, correct_area, total = 0, 0, 0, 0
+        val_loss, correct_area, total_area = 0, 0, 0
 
         with torch.no_grad():
             for batch in val_loader:
@@ -189,37 +238,36 @@ def entrenar():
                 attention_mask = batch["attention_mask"].to(device)
                 pixel_values = batch['pixel_values'].to(device)
                 dificultad_real = batch["dificultad"].to(device)
-                universidad_real = batch["universidad"].to(device)
                 area_real = batch["area"].to(device)
 
                 # Pasamos los 3 argumentos al modelo en validación
-                dificultad_pred, universidad_pred, area_pred = model(input_ids, attention_mask, pixel_values)
+                dificultad_pred, area_pred = model(input_ids, attention_mask, pixel_values)
 
                 loss = (
-                    0.2 * loss_mse(dificultad_pred, dificultad_real) +
-                    0.4 * loss_ce(universidad_pred, universidad_real) +
-                    0.4 * loss_ce(area_pred, area_real)
+                    PESO_DIFICULTAD * loss_mse(dificultad_pred, dificultad_real) +
+                    PESO_AREA * loss_area(area_pred, area_real)
                 )
                 val_loss += loss.item()
 
-                preds_uni = torch.argmax(universidad_pred, dim=1)
+                con_area = area_real != IGNORAR
                 preds_area = torch.argmax(area_pred, dim=1)
-                
-                correct_uni += (preds_uni == universidad_real).sum().item()
-                correct_area += (preds_area == area_real).sum().item()
-                total += universidad_real.size(0)
+                correct_area += (preds_area[con_area] == area_real[con_area]).sum().item()
+                total_area += con_area.sum().item()
 
-        print(f"Epoch {epoch+1} Val Loss: {val_loss/len(val_loader):.4f}")
-        print(f"Accuracy Universidad: {correct_uni/total:.2%} | Accuracy Área: {correct_area/total:.2%}")
+        val_loss /= len(val_loader)
+        print(f"Epoch {epoch+1} Val Loss: {val_loss:.4f}")
+        print(f"Accuracy Área: {correct_area/max(total_area, 1):.2%} ({total_area} preguntas con área)")
 
-        if epoch == 2:
+        if val_loss < mejor_val_loss:
+            mejor_val_loss = val_loss
+            torch.save(model.state_dict(), "modeloIA/modelo.pth")
+            print("💾 Mejor modelo hasta ahora guardado")
+
+        if epoch == EPOCA_DESCONGELAR_BERT:
             print("🔓 Descongelando BERT...")
             for param in model.bert.parameters():
                 param.requires_grad = True
-            optimizer = torch.optim.AdamW(model.parameters(), lr=1e-5)
 
-    torch.save(model.state_dict(), "modeloIA/modelo.pth")
-    joblib.dump(le_uni, "modeloIA/label_encoder.pkl")
     joblib.dump(le_area, "modeloIA/label_encoder_area.pkl")
     print("\nModelo entrenado y guardado 🚀")
 

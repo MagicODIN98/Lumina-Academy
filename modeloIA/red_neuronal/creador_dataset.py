@@ -13,6 +13,14 @@ import io
 import time
 import hashlib
 from PIL import Image, ImageTk # Requiere: pip install pillow
+from esquema_dataset import preparar_para_guardar, validar_pregunta
+from extraccion_imagenes import (ASSETS_DIR, CAMPOS_JSON_PASADA1, LECTURA_VERSION, MIN_CARACTERES_PAGINA,
+                                 PaginasPDF, importar_imagen,
+                                 instrucciones_pasada1, leer_pdf_por_paginas, localizar_imagenes,
+                                 marcar_fuente, parsear_json, rescatar_objetos, trocear_con_paginas)
+from llamadas_ia import (ErrorConexion, ErrorHTTP, ExtraccionFallida, Fallos, con_reintentos, es_fatal,
+                         explicar_error, explicar_tamano)
+from progreso_ia import Progreso, clave_respuesta, limpiar_antiguos
 
 JSON_PATH = "modeloIA/configuraciones/reglas_universidades.json"
 
@@ -35,6 +43,11 @@ FILE_PATH = "modeloIA/dataset/dataset.json"
 ruta_imagen_seleccionada = None
 CHUNK_SIZE = 6000       # caracteres por chunk de texto
 CHUNK_IMAGENES = 3      # páginas por llamada cuando es PDF imagen
+_AVISOS_EXTRACCION = []  # avisos de la extracción (fallos de la IA, imágenes), se muestran en la revisión
+_FALLOS_EXTRACCION = []  # partes que fallaron en la pasada 1 (se agregan a los avisos)
+_PROGRESO = None         # respuestas ya analizadas del documento en curso (ver progreso_ia.py)
+TIMEOUT_IA = int(os.environ.get("IA_TIMEOUT", "180"))  # segundos que se espera una respuesta
+ESCALA_PAGINA = float(os.environ.get("IA_ESCALA_PAGINA", "2.0"))  # resolución de las páginas escaneadas
 
 # =========================
 # PROVEEDORES
@@ -42,8 +55,11 @@ CHUNK_IMAGENES = 3      # páginas por llamada cuando es PDF imagen
 PROVEEDORES = {
     "Groq (Llama 3 - GRATIS)": {
         "url": "https://api.groq.com/openai/v1/chat/completions",
-        "modelo": "llama-3.3-70b-versatile",
-        "modelo_vision": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "modelo": "openai/gpt-oss-120b",
+        "modelo_env": "GROQ_MODEL",
+        "modelo_vision": "qwen/qwen3.8-27b",
+        "modelo_vision_env": "GROQ_VISION_MODEL",
+        "paginas_por_llamada": 1,   # su límite de tokens por minuto es bajo: una página por petición
         "formato": "openai",
         "key_url": "https://console.groq.com/keys",
         "key_env": "GROQ_API_KEY",
@@ -51,9 +67,11 @@ PROVEEDORES = {
         "soporta_vision": True,
     },
     "Google Gemini (GRATIS)": {
-        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
-        "modelo": "gemini-2.0-flash",
-        "modelo_vision": "gemini-2.0-flash",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+        "modelo": "gemini-3.8-flash",
+        "modelo_env": "GEMINI_MODEL",
+        "modelo_vision": "gemini-3.8-flash",
+        "modelo_vision_env": "GEMINI_MODEL",
         "formato": "gemini",
         "key_url": "https://aistudio.google.com/app/apikey",
         "key_env": "GEMINI_API_KEY",
@@ -72,8 +90,10 @@ PROVEEDORES = {
     },
     "Anthropic Claude": {
         "url": "https://api.anthropic.com/v1/messages",
-        "modelo": "claude-3-5-sonnet-20241022",
-        "modelo_vision": "claude-3-5-sonnet-20241022",
+        "modelo": "claude-sonnet-5-5",
+        "modelo_env": "ANTHROPIC_MODEL",
+        "modelo_vision": "claude-sonnet-5-5",
+        "modelo_vision_env": "ANTHROPIC_MODEL",
         "formato": "anthropic",
         "key_url": "https://console.anthropic.com/settings/keys",
         "key_env": "ANTHROPIC_API_KEY",
@@ -81,6 +101,133 @@ PROVEEDORES = {
         "soporta_vision": True,
     },
 }
+
+def _modelo(cfg, vision=False):
+    """Modelo a usar: la variable de entorno (si está definida) o el valor por defecto.
+    Los proveedores retiran modelos cada pocos meses; así se cambia sin tocar el código."""
+    clave = "modelo_vision" if vision else "modelo"
+    return os.environ.get(cfg.get(clave + "_env", ""), "").strip() or cfg[clave]
+
+
+def _extra_razonamiento(modelo):
+    """Los modelos de razonamiento de Groq gastan los tokens 'pensando' y la respuesta JSON sale
+    cortada; con esto responden directo."""
+    if modelo.startswith("qwen/qwen3"):
+        return {"reasoning_effort": "none"}
+    if modelo.startswith("openai/gpt-oss"):
+        return {"reasoning_effort": "low"}
+    return {}
+
+
+def _paginas_por_llamada():
+    """Páginas escaneadas que se mandan juntas. Se puede fijar con IA_PAGINAS_POR_LLAMADA."""
+    try:
+        n = int(os.environ.get("IA_PAGINAS_POR_LLAMADA", ""))
+    except ValueError:
+        n = 0
+    return max(1, n or PROVEEDORES[combo_proveedor.get()].get("paginas_por_llamada", CHUNK_IMAGENES))
+
+
+def _etiqueta_paginas(reales):
+    return f"Página {reales[0]}" if len(reales) == 1 else "Páginas " + ", ".join(map(str, reales))
+
+
+def _mensaje_error(error, vision=False):
+    """Texto claro para 401/403/404; para cualquier otro error, el texto original."""
+    if not es_fatal(error):
+        return str(error)
+    nombre = combo_proveedor.get()
+    cfg = PROVEEDORES[nombre]
+    return explicar_error(error, nombre, cfg["key_url"], _modelo(cfg, vision), cfg.get("modelo_env", ""))
+
+
+def _abortar_si_fatal(error, vision=False):
+    """401/403/404 no se arreglan reintentando: se aborta con un mensaje claro."""
+    if es_fatal(error):
+        raise Exception(_mensaje_error(error, vision))
+
+
+def _cerrar_extraccion(todas, fallos):
+    resumen = fallos.resumen()
+    _FALLOS_EXTRACCION.extend(resumen)
+    if fallos.fallidas and not todas:
+        raise ExtraccionFallida(f"No se pudo extraer ninguna pregunta ({fallos.ok} parte(s) analizada(s) sin "
+                                f"preguntas, {fallos.fallidas} con error).\n" + "\n".join(resumen[:3]))
+
+
+def _pista_progreso():
+    """Aviso para la persona cuando quedaron respuestas guardadas de un intento anterior."""
+    if _PROGRESO is None:
+        return ""
+    partes = []
+    if _PROGRESO.tiene_lectura():
+        partes.append("la lectura de las páginas")
+    if len(_PROGRESO) > 0:
+        partes.append(f"{len(_PROGRESO)} respuesta(s) de la IA")
+    if not partes:
+        return ""
+    return ("\n\nQuedó guardado: " + " y ".join(partes) + ". Vuelve a cargar el mismo documento y "
+            "continuará donde se quedó.")
+
+
+def _json_con_progreso(llamar, prompt, imagenes=None, etiqueta="", huella=""):
+    """Respuesta de la IA ya interpretada: (dict, reutilizada).
+
+    - Si esta misma consulta ya se hizo y quedó guardada, no se vuelve a llamar a la IA.
+    - Si el JSON viene dañado se reintenta una vez; si sigue dañado se rescatan las preguntas
+      completas (sin guardarlas, para poder reintentar la parte más tarde).
+    - Solo se guarda lo que se pudo interpretar completo.
+    - `imagenes` puede ser una función que las convierte al momento (junto con `huella`, que las
+      identifica): así lo ya guardado no obliga a convertir las páginas otra vez.
+    """
+    perezosas = callable(imagenes)
+    clave = clave_respuesta(prompt + huella, () if perezosas else (imagenes or ()))
+    if _PROGRESO is not None:
+        guardada = _PROGRESO.obtener(clave)
+        if guardada is not None:
+            return parsear_json(guardada), True
+    ultimo = None
+    convertidas = None
+    for _ in range(2):
+        if perezosas:
+            if convertidas is None:
+                convertidas = imagenes()
+            texto = llamar(convertidas, prompt)
+        else:
+            texto = llamar(imagenes, prompt) if imagenes else llamar(prompt)
+        try:
+            resultado = parsear_json(texto)
+        except ValueError as e:
+            print(f"{etiqueta}: JSON dañado ({e}); reintentando...")
+            ultimo = (texto, e)
+            continue
+        if _PROGRESO is not None:
+            _PROGRESO.guardar(clave, texto)
+        return resultado, False
+    rescatadas = rescatar_objetos(ultimo[0])
+    if not rescatadas:
+        raise ultimo[1]
+    _FALLOS_EXTRACCION.append(f"{etiqueta}: la IA devolvió JSON dañado; se recuperaron "
+                              f"{len(rescatadas)} pregunta(s), puede faltar alguna.")
+    return {"preguntas": rescatadas}, False
+
+
+def _vision_con_progreso(imagenes_b64, prompt):
+    """llamar_ia_vision con progreso guardado, para la pasada de imágenes."""
+    clave = clave_respuesta(prompt, imagenes_b64)
+    if _PROGRESO is not None:
+        guardada = _PROGRESO.obtener(clave)
+        if guardada is not None:
+            return guardada
+    texto = llamar_ia_vision(imagenes_b64, prompt)
+    try:
+        parsear_json(texto)
+    except ValueError:
+        return texto                 # sin guardar: el llamador la tratará como respuesta inutilizable
+    if _PROGRESO is not None:
+        _PROGRESO.guardar(clave, texto)
+    return texto
+
 
 # 2. DEFINICIÓN DE LA CLASE
 class CreadorDatasetApp:
@@ -143,9 +290,8 @@ def guardar_filas_json(filas):
         if isinstance(f["opciones"], str):
             f["opciones"] = [opt.strip() for opt in f["opciones"].split(";")]
 
-        f["imagen"] = None  # placeholder
 
-    data.extend(filas)
+    data.extend(preparar_para_guardar(f) for f in filas)  # esquema v2: imagenes, fuente, creado
 
     with open(FILE_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
@@ -192,10 +338,12 @@ def llamar_ia(prompt):
         raise Exception(f"Falta la API Key para {nombre}.\nObtenla en: {cfg['key_url']}")
 
     if fmt == "openai":
+        modelo = _modelo(cfg)
         payload = json.dumps({
-            "model": cfg["modelo"],
+            "model": modelo,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.1, "max_tokens": 8000,
+            **_extra_razonamiento(modelo),
         }).encode("utf-8")
         req = urllib.request.Request(cfg["url"], data=payload, headers={
             "Content-Type": "application/json", "Authorization": f"Bearer {api_key}",
@@ -207,7 +355,7 @@ def llamar_ia(prompt):
 
     elif fmt == "anthropic":
         payload = json.dumps({
-            "model": cfg["modelo"], "max_tokens": 8000,
+            "model": _modelo(cfg), "max_tokens": 8000,
             "messages": [{"role": "user", "content": prompt}],
         }).encode("utf-8")
         req = urllib.request.Request(cfg["url"], data=payload, headers={
@@ -218,7 +366,7 @@ def llamar_ia(prompt):
         return "".join(b.get("text","") for b in data.get("content",[]) if b.get("type")=="text")
 
     elif fmt == "gemini":
-        url = f"{cfg['url']}?key={api_key}"
+        url = f"{cfg['url'].format(modelo=_modelo(cfg))}?key={api_key}"
         payload = json.dumps({
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"maxOutputTokens": 8000, "temperature": 0.1},
@@ -243,7 +391,7 @@ def llamar_ia_vision(imagenes_b64, prompt_texto):
     cfg = PROVEEDORES[nombre]
     api_key = entry_api_key.get().strip()
     fmt = cfg["formato"]
-    modelo = cfg.get("modelo_vision", cfg["modelo"])
+    modelo = _modelo(cfg, vision=True)
 
     if fmt != "ollama" and not api_key:
         raise Exception(f"Falta la API Key.\nObtenla en: {cfg['key_url']}")
@@ -253,7 +401,7 @@ def llamar_ia_vision(imagenes_b64, prompt_texto):
         for b64 in imagenes_b64:
             parts.append({"type":"image_url","image_url":{"url":f"data:image/png;base64,{b64}"}})
         payload = json.dumps({"model":modelo,"messages":[{"role":"user","content":parts}],
-            "temperature":0.1,"max_tokens":8000}).encode("utf-8")
+            "temperature":0.1,"max_tokens":8000, **_extra_razonamiento(modelo)}).encode("utf-8")
         req = urllib.request.Request(cfg["url"], data=payload, headers={
             "Content-Type":"application/json","Authorization":f"Bearer {api_key}",
             "User-Agent":"Mozilla/5.0","Accept":"application/json",
@@ -277,7 +425,7 @@ def llamar_ia_vision(imagenes_b64, prompt_texto):
         parts = [{"text":prompt_texto}]
         for b64 in imagenes_b64:
             parts.append({"inline_data":{"mime_type":"image/png","data":b64}})
-        url_v = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={api_key}"
+        url_v = f"{cfg['url'].format(modelo=modelo)}?key={api_key}"
         payload = json.dumps({"contents":[{"parts":parts}],
             "generationConfig":{"maxOutputTokens":8000,"temperature":0.1}}).encode("utf-8")
         req = urllib.request.Request(url_v, data=payload,
@@ -301,23 +449,31 @@ def llamar_ia_vision(imagenes_b64, prompt_texto):
 
 
 def _hacer_peticion(req):
+    """Una petición con reintentos automáticos para 429 (límite de uso) y errores 5xx."""
+    return con_reintentos(lambda: _peticion_unica(req), avisar=print)
+
+
+def _peticion_unica(req):
     if REQUESTS_OK:
         try:
             headers = dict(req.headers)
-            r = _requests.post(req.full_url, data=req.data, headers=headers, timeout=90)
+            r = _requests.post(req.full_url, data=req.data, headers=headers, timeout=TIMEOUT_IA)
             if not r.ok:
                 try:
                     msg = r.json().get("error",{})
                     msg = msg.get("message", r.text) if isinstance(msg, dict) else str(msg)
                 except Exception:
                     msg = r.text
-                raise Exception(f"Error HTTP {r.status_code}: {msg}")
+                raise ErrorHTTP(r.status_code, msg)
             return r.json()
+        except ErrorHTTP:
+            raise
+        except (_requests.exceptions.ConnectionError, _requests.exceptions.Timeout) as e:
+            raise ErrorConexion(f"Error de conexion: {e}")      # se reintenta
         except Exception as e:
-            if "Error HTTP" in str(e): raise
             raise Exception(f"Error de conexion: {e}")
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with urllib.request.urlopen(req, timeout=TIMEOUT_IA) as resp:
             return json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8")
@@ -326,10 +482,12 @@ def _hacer_peticion(req):
             msg = msg.get("message", body) if isinstance(msg, dict) else str(msg)
         except Exception:
             msg = body
-        raise Exception(f"Error HTTP {e.code}: {msg}")
+        raise ErrorHTTP(e.code, msg)
     except urllib.error.URLError as e:
-        raise Exception(f"No se pudo conectar: {e.reason}\n"
-                        "Si usas Ollama asegurate de que este corriendo (ollama serve).")
+        raise ErrorConexion(f"No se pudo conectar: {e.reason}\n"
+                            "Si usas Ollama asegurate de que este corriendo (ollama serve).")
+    except TimeoutError as e:
+        raise ErrorConexion(f"Tiempo de espera agotado: {e}")
 
 # =========================
 # EXTRACCION CON CHUNKS
@@ -396,9 +554,9 @@ def _obtener_areas_para_uni(universidad):
     return ""
 
 
-def _prompt_extraccion(universidad, area, tema_default):
+def _prompt_extraccion(universidad, area, tema_default, modo="texto"):
     config = cargar_configuracion_universidades()
-    reglas_string = json.dumps(config, indent=2, ensure_ascii=False)
+    reglas_string = json.dumps(config, ensure_ascii=False, separators=(",", ":"))  # compacto: menos tokens por petición
 
     return f"""Analiza el contenido y extrae TODAS las preguntas de opción múltiple que encuentres.
 
@@ -409,6 +567,7 @@ Instrucciones:
 1. Extrae cada pregunta con sus opciones.
 2. Clasifica la pregunta asignándole la 'universidad', 'area', 'materia' y 'tema' EXACTOS basándote ÚNICAMENTE en el JSON de reglas anterior.
 3. Si la pregunta no encaja en las reglas, usa "{tema_default}" como tema.
+{instrucciones_pasada1(modo)}
 
 Devuelve UNICAMENTE un JSON:
 {{
@@ -418,6 +577,7 @@ Devuelve UNICAMENTE un JSON:
         "area": "Nombre exacto del área, o número del area",
         "materia": "Materia correspondiente",
         "tema": "Tema o subtema específico",
+        {CAMPOS_JSON_PASADA1}
         "pregunta": "Texto completo de la pregunta",
         "opciones": "A) opcion1 ; B) opcion2 ; C) opcion3 ; D) opcion4",
         "respuesta": "A",
@@ -427,30 +587,32 @@ Devuelve UNICAMENTE un JSON:
 }}
 """
 
-def extraer_de_texto_chunked(texto, universidad, area, tema_default, lbl_estado=None):
+def extraer_de_texto_chunked(texto, universidad, area, tema_default, lbl_estado=None, archivo=None):
     """Divide el texto en chunks y hace una llamada por chunk."""
-    chunks = []
-    for i in range(0, len(texto), CHUNK_SIZE):
-        chunk = texto[i:i+CHUNK_SIZE].strip()
-        if chunk:
-            chunks.append(chunk)
+    chunks = trocear_con_paginas(texto, CHUNK_SIZE)
 
     todas = []
     prompt_base = _prompt_extraccion(universidad, area, tema_default)
+    fallos = Fallos()
 
     for idx, chunk in enumerate(chunks):
         if lbl_estado:
             lbl_estado.config(text=f"Analizando parte {idx+1} de {len(chunks)}...")
         prompt_completo = prompt_base + f"\nCONTENIDO:\n{chunk}"
+        reutilizada = False
         try:
-            respuesta = llamar_ia(prompt_completo)
-            resultado = _parsear_json_ia(respuesta)
-            todas.extend(resultado.get("preguntas", []))
+            resultado, reutilizada = _json_con_progreso(llamar_ia, prompt_completo,
+                                                        etiqueta=f"Parte {idx+1} de {len(chunks)}")
+            todas.extend(marcar_fuente(resultado.get("preguntas", []), archivo))
+            fallos.exito()
         except Exception as e:
-            # Si un chunk falla, continuar con los demás
+            _abortar_si_fatal(e)   # clave mala o modelo retirado: no tiene caso seguir
             print(f"Chunk {idx+1} fallo: {e}")
-        if idx < len(chunks) - 1:
+            if fallos.registrar(f"Parte {idx+1} de {len(chunks)}", e):
+                break
+        if idx < len(chunks) - 1 and not reutilizada:
             time.sleep(0.5)  # Pequeña pausa entre llamadas
+    _cerrar_extraccion(todas, fallos)
 
     # Forzar universidad si el usuario la escribió
     if universidad and not _uni_es_desconocida(universidad):
@@ -465,24 +627,55 @@ def extraer_de_texto_chunked(texto, universidad, area, tema_default, lbl_estado=
     return todas
 
 
-def extraer_de_imagenes_chunked(imagenes_b64, universidad, area, tema_default, lbl_estado=None):
-    """Procesa imágenes en grupos para no exceder límites."""
+def extraer_de_imagenes_chunked(imagenes_b64, universidad, area, tema_default, lbl_estado=None, archivo=None,
+                                paginas=None):
+    """Procesa imágenes en grupos para no exceder límites.
+    `paginas`: número real de página de cada imagen (si no son 1, 2, 3...)."""
     todas = []
-    grupos = [imagenes_b64[i:i+CHUNK_IMAGENES] for i in range(0, len(imagenes_b64), CHUNK_IMAGENES)]
-    prompt_base = _prompt_extraccion(universidad, area, tema_default)
+    total = len(imagenes_b64)
+    perezosas = isinstance(imagenes_b64, PaginasPDF)   # se convierten a imagen solo al necesitarlas
+    if perezosas and paginas is None:
+        paginas = imagenes_b64.paginas
+    por_llamada = _paginas_por_llamada()
+    prompt_base = _prompt_extraccion(universidad, area, tema_default, modo="imagenes")
+    fallos = Fallos()
 
-    for idx, grupo in enumerate(grupos):
+    pos = 0
+    while pos < total:
+        a, b = pos, min(pos + por_llamada, total)
+        reales = paginas[a:b] if paginas else list(range(a + 1, b + 1))
+        etiqueta = _etiqueta_paginas(reales)
         if lbl_estado:
-            pags = f"{idx*CHUNK_IMAGENES+1}-{min((idx+1)*CHUNK_IMAGENES, len(imagenes_b64))}"
-            lbl_estado.config(text=f"Analizando paginas {pags} de {len(imagenes_b64)} (vision IA)...")
+            lbl_estado.config(text=f"Analizando paginas {a+1}-{b} de {total} (vision IA)...")
+        reutilizada = False
         try:
-            respuesta = llamar_ia_vision(grupo, prompt_base)
-            resultado = _parsear_json_ia(respuesta)
-            todas.extend(resultado.get("preguntas", []))
+            if perezosas:
+                resultado, reutilizada = _json_con_progreso(
+                    llamar_ia_vision, prompt_base, imagenes=lambda a=a, b=b: imagenes_b64.base64(a, b),
+                    huella=imagenes_b64.huella(a, b), etiqueta=etiqueta)
+            else:
+                resultado, reutilizada = _json_con_progreso(llamar_ia_vision, prompt_base,
+                                                            imagenes=imagenes_b64[a:b], etiqueta=etiqueta)
+            todas.extend(marcar_fuente(resultado.get("preguntas", []), archivo,
+                                       offset_pagina=a, paginas=reales if paginas else None))
+            fallos.exito()
         except Exception as e:
-            print(f"Grupo de imagenes {idx+1} fallo: {e}")
-        if idx < len(grupos) - 1:
+            _abortar_si_fatal(e, vision=True)
+            if isinstance(e, ErrorHTTP) and e.codigo == 413:        # la petición no cabe en el límite del plan
+                if por_llamada > 1:
+                    print("413: petición demasiado grande; se sigue con 1 página por llamada")
+                    por_llamada = 1
+                    continue                                        # se repite esta misma posición
+                mensaje = explicar_tamano(e, combo_proveedor.get())  # ni una página cabe: no tiene caso seguir
+                _FALLOS_EXTRACCION.append(mensaje)
+                raise ExtraccionFallida(mensaje)
+            print(f"{etiqueta} fallo: {e}")
+            if fallos.registrar(etiqueta, e):
+                break
+        pos = b
+        if pos < total and not reutilizada:
             time.sleep(0.5)
+    _cerrar_extraccion(todas, fallos)
 
     if universidad and not _uni_es_desconocida(universidad):
         for p in todas:
@@ -498,13 +691,14 @@ def extraer_de_imagenes_chunked(imagenes_b64, universidad, area, tema_default, l
 # =========================
 # LECTURA DE DOCUMENTOS
 # =========================
-def pdf_paginas_a_base64(ruta_archivo, lbl_estado=None):
+def pdf_paginas_a_base64(ruta_archivo, lbl_estado=None, paginas=None):
+    """Páginas del PDF como PNG en base64. `paginas`: solo esas (1 = primera); None = todas."""
     try:
         import pypdfium2 as pdfium
         pdf = pdfium.PdfDocument(ruta_archivo)
         paginas_b64 = []
         total = len(pdf)
-        for i in range(total):
+        for i in ([n - 1 for n in paginas] if paginas else range(total)):
             if lbl_estado:
                 lbl_estado.config(text=f"Convirtiendo pagina {i+1}/{total} a imagen...")
             bitmap = pdf[i].render(scale=2.0)
@@ -515,6 +709,9 @@ def pdf_paginas_a_base64(ruta_archivo, lbl_estado=None):
     except ImportError:
         pass
 
+    if paginas:
+        raise Exception("Este PDF mezcla páginas con texto y escaneadas; hace falta pypdfium2:\n"
+                        "  pip install pypdfium2")
     try:
         from pypdf import PdfReader
         from PIL import Image
@@ -555,37 +752,45 @@ def leer_documento(ruta_archivo, lbl_estado=None):
 
     if ext == ".txt":
         with open(ruta_archivo, "r", encoding="utf-8", errors="ignore") as f:
-            return f.read(), None
+            return f.read(), None, None
 
     elif ext == ".pdf":
-        try:
-            import pdfplumber
-        except ImportError:
-            raise Exception("Instala pdfplumber:\n  pip install pdfplumber")
-        texto = ""
-        with pdfplumber.open(ruta_archivo) as pdf:
-            total = len(pdf.pages)
-            for i, pagina in enumerate(pdf.pages):
-                if lbl_estado:
-                    lbl_estado.config(text=f"Leyendo pagina {i+1}/{total}...")
-                t = pagina.extract_text()
-                if t:
-                    texto += t + "\n"
-        if texto.strip():
-            return texto, None
-        if lbl_estado:
-            lbl_estado.config(text="PDF escaneado, convirtiendo a imagenes...")
-        return None, pdf_paginas_a_base64(ruta_archivo, lbl_estado)
+        # Página por página: un PDF puede mezclar páginas con texto y escaneadas.
+        lectura = _PROGRESO.lectura(LECTURA_VERSION, MIN_CARACTERES_PAGINA) if _PROGRESO is not None else None
+        if lectura is not None:        # ya se leyó este documento: no se vuelve a leer página por página
+            texto, paginas_img, total = lectura
+            if lbl_estado:
+                lbl_estado.config(text=f"Lectura guardada de {total} páginas (no se vuelven a leer)...")
+        else:
+            texto, paginas_img, total = leer_pdf_por_paginas(
+                ruta_archivo, progreso=(lambda m: lbl_estado.config(text=m)) if lbl_estado else None)
+            if _PROGRESO is not None:
+                try:
+                    _PROGRESO.guardar_lectura(LECTURA_VERSION, MIN_CARACTERES_PAGINA, texto, paginas_img, total)
+                except OSError as e:
+                    print(f"No se pudo guardar la lectura: {e}")
+        imagenes = None
+        if paginas_img:
+            if lbl_estado:
+                lbl_estado.config(text=f"{len(paginas_img)} de {total} páginas son escaneadas o gráficas "
+                                       "(se convertirán a imagen al analizarlas)...")
+            try:
+                import pypdfium2  # noqa: F401
+                imagenes = PaginasPDF(ruta_archivo, paginas_img, escala=ESCALA_PAGINA,
+                                      huella_doc=_PROGRESO.hash if _PROGRESO is not None else "")
+            except ImportError:
+                imagenes = pdf_paginas_a_base64(ruta_archivo, lbl_estado, paginas=paginas_img)
+        return (texto or None), imagenes, (paginas_img or None)
 
     elif ext in (".docx", ".doc"):
         try:
             import docx
-            return "\n".join(p.text for p in docx.Document(ruta_archivo).paragraphs), None
+            return "\n".join(p.text for p in docx.Document(ruta_archivo).paragraphs), None, None
         except ImportError:
             raise Exception("Instala python-docx:\n  pip install python-docx")
 
     elif ext in (".png",".jpg",".jpeg",".webp",".bmp",".tiff",".tif"):
-        return None, [imagen_a_base64(ruta_archivo)]
+        return None, [imagen_a_base64(ruta_archivo)], [1]
 
     else:
         raise Exception(f"Formato no soportado: {ext}")
@@ -695,15 +900,53 @@ def cargar_documento():
     barra.start()
 
     def procesar():
+        global _AVISOS_EXTRACCION, _PROGRESO
         try:
-            texto, imagenes = leer_documento(ruta, lbl_estado)
+            try:                      # progreso guardado: lo ya analizado no se vuelve a pedir
+                limpiar_antiguos()
+                _PROGRESO = Progreso(ruta)
+            except Exception as e:
+                print(f"Progreso guardado desactivado: {e}")
+                _PROGRESO = None
+            if _PROGRESO is not None and len(_PROGRESO):
+                lbl_estado.config(text=f"Continuando: {len(_PROGRESO)} respuesta(s) guardadas de un intento anterior...")
+            texto, imagenes, paginas_img = leer_documento(ruta, lbl_estado)
             if not texto and not imagenes:
                 raise Exception("El documento esta vacio o no tiene contenido extraible.")
 
+            # Pasada 1. Un PDF mixto se lee entero: páginas con texto por texto, escaneadas por visión.
+            _FALLOS_EXTRACCION.clear()
+            archivo = os.path.basename(ruta)
+            preguntas, errores = [], []
+            if texto:
+                try:
+                    preguntas += extraer_de_texto_chunked(texto, universidad, area, tema, lbl_estado,
+                                                          archivo=archivo)
+                except ExtraccionFallida as e:
+                    errores.append(e)         # los detalles ya quedaron en los avisos
             if imagenes:
-                preguntas = extraer_de_imagenes_chunked(imagenes, universidad, area, tema, lbl_estado)
-            else:
-                preguntas = extraer_de_texto_chunked(texto, universidad, area, tema, lbl_estado)
+                try:
+                    preguntas += extraer_de_imagenes_chunked(imagenes, universidad, area, tema, lbl_estado,
+                                                             archivo=archivo, paginas=paginas_img)
+                except ExtraccionFallida as e:
+                    errores.append(e)
+            if errores and not preguntas:
+                raise ExtraccionFallida("\n\n".join(str(e) for e in errores))
+            preguntas.sort(key=lambda p: ((p.get("fuente") or {}).get("pagina") is None,
+                                          (p.get("fuente") or {}).get("pagina") or 0))
+
+            # Pasada 2: recortar las imágenes que la pasada 1 marcó. Si falla, no se pierden las preguntas.
+            _AVISOS_EXTRACCION = []
+            try:
+                _AVISOS_EXTRACCION = localizar_imagenes(
+                    preguntas, ruta, _vision_con_progreso, ASSETS_DIR,
+                    progreso=lambda m: lbl_estado.config(text=m))
+            except Exception as e:
+                _AVISOS_EXTRACCION = [f"La búsqueda de imágenes falló: {_mensaje_error(e, vision=True)}"]
+            _AVISOS_EXTRACCION = list(_FALLOS_EXTRACCION) + _AVISOS_EXTRACCION
+            if _FALLOS_EXTRACCION and _PROGRESO is not None and len(_PROGRESO):
+                _AVISOS_EXTRACCION.append("Para completar lo que falta, vuelve a cargar el mismo documento: "
+                                          "se reutiliza lo ya analizado.")
 
             vent.destroy()
             if not preguntas:
@@ -712,7 +955,7 @@ def cargar_documento():
             dialogo_universidad(preguntas, lambda p: dialogo_area(p, mostrar_ventana_revision))
         except Exception as e:
             vent.destroy()
-            messagebox.showerror("Error", str(e))
+            messagebox.showerror("Error", str(e) + _pista_progreso())
 
     threading.Thread(target=procesar, daemon=True).start()
 
@@ -834,6 +1077,49 @@ def dialogo_area(preguntas, callback):
 # =========================
 # VENTANA DE REVISION (con edicion inline)
 # =========================
+def crear_editor_imagenes(parent, estado, pregunta):
+    """Miniaturas de las imágenes de una pregunta, con Quitar y Adjuntar (ventana de revisión).
+    `estado["imagenes"]` es la lista [{"ruta", "rol"}] que se guardará."""
+    frame = tk.Frame(parent)
+
+    def quitar(k):
+        del estado["imagenes"][k]
+        pintar()
+
+    def adjuntar():
+        ruta = filedialog.askopenfilename(
+            parent=parent.winfo_toplevel(), title="Seleccionar imagen de la pregunta",
+            filetypes=[("Imágenes", "*.png *.jpg *.jpeg *.bmp *.gif *.webp")])
+        if ruta:
+            estado["imagenes"].append({"ruta": importar_imagen(ruta, ASSETS_DIR), "rol": "enunciado"})
+            pintar()
+
+    def pintar():
+        for w in frame.winfo_children():
+            w.destroy()
+        if not estado["imagenes"] and (pregunta.get("_imagen") or {}).get("esperada"):
+            tk.Label(frame, text="⚠ Se marcó con imagen, pero no hay ninguna",
+                     fg="#c62828", font=("Arial",8)).pack(side="left")
+        for k, img in enumerate(estado["imagenes"]):
+            caja = tk.Frame(frame, bd=1, relief="solid")
+            caja.pack(side="left", padx=3)
+            try:
+                mini = Image.open(img["ruta"])
+                mini.thumbnail((110, 80))
+                foto = ImageTk.PhotoImage(mini)
+                lbl = tk.Label(caja, image=foto)
+                lbl.image = foto  # sin esto Tk la descarta
+                lbl.pack()
+            except Exception:
+                tk.Label(caja, text="(no se pudo abrir)", fg="#c62828", font=("Arial",8)).pack()
+            tk.Label(caja, text=img.get("rol", ""), font=("Arial",7), fg="#555").pack()
+            tk.Button(caja, text="Quitar", font=("Arial",7), command=lambda k=k: quitar(k)).pack()
+        tk.Button(frame, text="Adjuntar imagen…", font=("Arial",8), command=adjuntar).pack(side="left", padx=6)
+
+    pintar()
+    return frame
+
+
 def mostrar_ventana_revision(preguntas):
     # Detectar duplicados antes de mostrar
     filas_temp = []
@@ -856,6 +1142,12 @@ def mostrar_ventana_revision(preguntas):
     if hashes_dup:
         info += f"  |  {len(hashes_dup)} ya existen en el dataset (marcadas en rojo)"
     tk.Label(v, text=info, font=("Arial",10,"bold")).pack(pady=(10,4))
+    if _AVISOS_EXTRACCION:
+        texto_avisos = "⚠ Avisos de la extracción:\n• " + "\n• ".join(_AVISOS_EXTRACCION[:8])
+        if len(_AVISOS_EXTRACCION) > 8:
+            texto_avisos += f"\n• ... y {len(_AVISOS_EXTRACCION) - 8} más"
+        tk.Label(v, text=texto_avisos, fg="#c62828", justify="left", wraplength=720,
+                 font=("Arial",8)).pack(padx=10, anchor="w")
 
     frame_scroll = tk.Frame(v)
     frame_scroll.pack(fill="both", expand=True, padx=10)
@@ -921,8 +1213,18 @@ def mostrar_ventana_revision(preguntas):
         e_tema.insert(0, p.get("tema",""))
         e_tema.grid(row=8, column=1, sticky="w")
 
+        estado_imgs = {"imagenes": list(p.get("imagenes") or [])}
+        crear_editor_imagenes(frame_p, estado_imgs, p).grid(row=9, column=0, columnspan=4,
+                                                            sticky="w", pady=(4,0))
+        problemas = validar_pregunta({"pregunta": p.get("pregunta",""), "opciones": p.get("opciones",""),
+                                      "respuesta": p.get("respuesta","A")})
+        if problemas:
+            tk.Label(frame_p, text="⚠ " + "; ".join(problemas), fg="#e65100",
+                     font=("Arial",8)).grid(row=10, column=0, columnspan=4, sticky="w")
+
         editores.append({"pregunta":t_preg,"opciones":e_opc,"respuesta":e_resp,
-                         "dificultad":e_dif,"universidad":e_uni,"area":e_area, "tema":e_tema})
+                         "dificultad":e_dif,"universidad":e_uni,"area":e_area, "tema":e_tema,
+                         "imagenes":estado_imgs, "fuente":p.get("fuente")})
 
     frame_btn = tk.Frame(v)
     frame_btn.pack(pady=10)
@@ -941,6 +1243,8 @@ def mostrar_ventana_revision(preguntas):
                 "universidad": ed["universidad"].get().strip(),
                 "area": ed["area"].get().strip(),
                 "tema": ed["tema"].get().strip(),
+                "imagenes": ed["imagenes"]["imagenes"],
+                "fuente": ed["fuente"],
             })
         if not filas:
             messagebox.showwarning("Aviso", "No seleccionaste ninguna pregunta.", parent=v)

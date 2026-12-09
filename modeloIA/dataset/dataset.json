@@ -10,10 +10,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "biología",
+    "tema": "Biología",
     "id": "44f583fb2d7812e0b4a6e64181c15ef5",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La ecuación cuadrática x^2 + 5x + 6 = 0 tiene soluciones:",
@@ -26,10 +26,10 @@
     "respuesta": "A",
     "dificultad": 0.7,
     "universidad": "UNAM",
-    "tema": "matemáticas",
+    "tema": "Matemáticas",
     "id": "d53a55ff9f9f37870d7a01ec5bd0adf7",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "El concepto de 'oferta y demanda' se refiere a:",
@@ -42,10 +42,10 @@
     "respuesta": "A",
     "dificultad": 0.6,
     "universidad": "UNAM",
-    "tema": "economía",
+    "tema": "Economía",
     "id": "aa82e2c1a801ff4c19d0c20bd914da1d",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La obra 'Don Quijote de la Mancha' es considerada:",
@@ -58,10 +58,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "literatura",
+    "tema": "Literatura",
     "id": "09445ca3dc51aaa365ef70fec9c08a32",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "El río más largo de América del Sur es:",
@@ -74,10 +74,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "geografía",
+    "tema": "Geografía",
     "id": "ee818d50ccf524d4643f4f79c1e10025",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La estética se refiere a:",
@@ -90,10 +90,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "estética",
+    "tema": "Estética",
     "id": "17431f6d104f7bd1b31d366422282ea5",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La Revolución Francesa se inició en:",
@@ -106,10 +106,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "historia universal",
+    "tema": "Historia universal",
     "id": "bd117b770d196a0660a4f6c9bc2eda27",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "El concepto de 'globalización' se refiere a:",
@@ -122,10 +122,10 @@
     "respuesta": "A",
     "dificultad": 0.6,
     "universidad": "UNAM",
-    "tema": "economía",
+    "tema": "Economía",
     "id": "0e8488e3079b3db7a7e299295ef33557",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La teoría de la evolución se basa en la idea de que:",
@@ -138,10 +138,10 @@
     "respuesta": "A",
     "dificultad": 0.6,
     "universidad": "UNAM",
-    "tema": "biología",
+    "tema": "Biología",
     "id": "2206f0565855ed14d539f8c449e9f894",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "El concepto de 'entropía' se refiere a:",
@@ -154,10 +154,10 @@
     "respuesta": "B",
     "dificultad": 0.7,
     "universidad": "UNAM",
-    "tema": "física",
+    "tema": "Física",
     "id": "a34386053aacdbe46c8d576ffd9551b2",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La obra 'El Quijote' es considerada:",
@@ -170,10 +170,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "literatura",
+    "tema": "Literatura",
     "id": "a293d2255fb44f4f514b0fed2a5c8583",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "El río más largo de Europa es:",
@@ -186,10 +186,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "geografía",
+    "tema": "Geografía",
     "id": "615630b57187405cc2a5fcaa3b0b63f8",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La estética se enfoca en:",
@@ -202,10 +202,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "estética",
+    "tema": "Estética",
     "id": "f02da88a0c8dc628d10b243c22ed590f",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La Revolución Rusa se inició en:",
@@ -218,10 +218,10 @@
     "respuesta": "B",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "historia universal",
+    "tema": "Historia universal",
     "id": "b6e096fb3f7e100859299503963353d1",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "El concepto de 'democracia' se refiere a:",
@@ -234,10 +234,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "política",
+    "tema": "Política",
     "id": "08beb266fb0702f1bf583c106000217b",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "La teoría de la relatividad se basa en la idea de que:",
@@ -250,10 +250,10 @@
     "respuesta": "A",
     "dificultad": 0.7,
     "universidad": "UNAM",
-    "tema": "física",
+    "tema": "Física",
     "id": "7346ab46eb099a9d742076247ee93fe1",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "¿Pregunta de prueba?",
@@ -265,10 +265,10 @@
     "respuesta": "A",
     "dificultad": 1.0,
     "universidad": "UNAM",
-    "tema": "TEMAS",
+    "tema": "General",
     "id": "0d55075189f53d9e204c7187d8771ac7",
     "imagen": null,
-    "area": NaN
+    "area": null
   },
   {
     "pregunta": "Cuando el usuario de la lengua muestra sensibilidad sociolingüística para escoger el lenguaje apropiado a su comunicación, reconocemos una propiedad textual denominada",
@@ -284,7 +284,7 @@
     "tema": "General",
     "id": "974d3e8e4661c8406991cb78a52e4606",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "¿En qué ejemplo se encuentra la función emotiva de la lengua?",
@@ -299,7 +299,7 @@
     "tema": "General",
     "id": "c1896a1cc8497419b9d67cb9131ddc9a",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "... tu cuerpo tenebroso y radiante plasmado de una vez sin titubeos tu cuerpo infinitamente más tuyo que para ti mío y que entregas de una vez sin titubeos guardada tu cuerpo pleno sin titubeos uno todo iluminado de generosidad. Entre las ideas e impresiones destaca aquella que sostiene que:",
@@ -315,7 +315,7 @@
     "tema": "General",
     "id": "5efc4a629ae4ae1e2fb4e9d2df9ac81a",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Movimiento armónico que se encuentra en un poema.",
@@ -331,7 +331,7 @@
     "tema": "General",
     "id": "57acc158a36ef24aeb593fe63086aaa6",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "La Procuraduría Mexicana no descarta autoagresión de Ma. Luisa Ferrera: 'Es una hipótesis irracional', responde la funcionaria. Lo anterior corresponde a un texto...",
@@ -347,7 +347,7 @@
     "tema": "General",
     "id": "4974a6e167ae478a2c51f0c08085c36a",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "El naranjo sus ramas de esmeralda y el plátano vivaz sus hojas tiende aquí y allí. De trecho en trecho pende la hiedra, que hace el vallejo. Las palabras subrayadas forman:",
@@ -363,7 +363,7 @@
     "tema": "General",
     "id": "b90c40a8ee9e2ae0d8d9326be9c797ee",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "¿Cuál de las siguientes expresiones es una metáfora?",
@@ -379,7 +379,7 @@
     "tema": "General",
     "id": "8de62179c4021004195cfb0bde5a91ea",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "El tema de un texto literario se refiere a:",
@@ -395,7 +395,7 @@
     "tema": "General",
     "id": "e8b51b1abfab91863d4f4394163df7e1",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Elementos formales que aparecen en un poema:",
@@ -411,7 +411,7 @@
     "tema": "General",
     "id": "9782112a91b9c823c6c01109ecd81b32",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "A la narración en prosa, breve, se te denomina:",
@@ -427,7 +427,7 @@
     "tema": "General",
     "id": "863811c7467cbf63747c56f55dbc1f2d",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Los rasgos característicos de la novela son género:",
@@ -443,7 +443,7 @@
     "tema": "General",
     "id": "6d7bdd328d1afe88646a82fb2c2eb1c8",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "El texto dramático es una obra que se elabora fundamentalmente con el objetivo de:",
@@ -459,7 +459,7 @@
     "tema": "General",
     "id": "e25460fe4fd08da81c2259adea92eb22",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Lee con atención el fragmento de la novela Miaw: ... moralmente, era Pantoja el prototipo del integriismo administrativo. Lo de probo funcionario iba adscrito a su persona como el nombre de ella. Se citaba de tenazón y por mulecilla, decir Pantoja, como evocaba la propia imagen de la mortalidad. Hombre de pocas necesidades, viva oscuramente y sin ambición contentándose con su ascenso cada seis años, ni ávido de ventajas, ni temeroso de cesantía, pues era de esos pocos a quienes, por su conocimiento práctico, cominerio y minucioso de sus asuntos oficinescos, no se les limpia nunca el comedero. ¿Qué clase de recurso literario observamos en la descripción?",
@@ -475,7 +475,7 @@
     "tema": "General",
     "id": "6f67e2de7e803368ebf7bb7c92d8dbc4",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Estaba sentada en un banco rústico y muy entretenida en enredar en fas negras y sedosas madejas de sus cabellos una guirnalda de rosas blancas y de caléndulas rojas. ¿Qué tipo de imágenes sobresalen?",
@@ -491,7 +491,7 @@
     "tema": "General",
     "id": "59f13963feb7d451c195faf2be13472c",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Elige la opción que incluya el uso de una METÁFORA.",
@@ -507,7 +507,7 @@
     "tema": "General",
     "id": "92ac9152d80916ec7b63e7b596b4fa55",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Constituye en el relato la parte que Sucede inmediatamente después del momento culminante de la narración:",
@@ -523,7 +523,7 @@
     "tema": "General",
     "id": "d6a64dd213746f65154f83a1d5d7a7e6",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "No te limites date el gusto de usar una computadora Dell. En la frase anterior, la función lingüística es la;",
@@ -539,7 +539,7 @@
     "tema": "General",
     "id": "00565c5c3aac90124b35e96106f21e03",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Identifica la función de la lengua del siguiente texto: La ironía es un recurso retórico que consiste en expresar algo que debe ser interpretado en sentido opuesto.",
@@ -555,7 +555,7 @@
     "tema": "General",
     "id": "13e82741cd7bff91b62d4041cd531a5a",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Una leyenda es:",
@@ -572,7 +572,7 @@
     "tema": "General",
     "id": "d4225c1593250e7aba159770c287f866",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "característica tradicional del verso que se logra mediante la distribución de los acentos y tiene que ver con la musicalidad del poema.",
@@ -588,7 +588,7 @@
     "tema": "General",
     "id": "18771bf42a2c9dbdbe50b5b5a6f2ee5e",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "¿Cuál de los siguientes titulares de periódicos muestra una visión imparcial de una noticia?",
@@ -604,7 +604,7 @@
     "tema": "General",
     "id": "97d44ef3357e8e9f4751b039055de787",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Opción con características de la tragedia.",
@@ -620,7 +620,7 @@
     "tema": "General",
     "id": "ffee49700818f3363ddab36201f70fdb",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Una descripción se refiere a un texto dramático:",
@@ -636,7 +636,7 @@
     "tema": "General",
     "id": "518461329050f1bf0946ccfa6321181f",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "¿Qué figura retórica representa la frase subrayada? ...que muero porque no muero. Santa Teresa de Jesús",
@@ -652,7 +652,7 @@
     "tema": "General",
     "id": "2b7de472b677ffa9007c2d77b9446274",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "El tema central del siguiente fragmento: Antes (que el viento fuera mar volcado, que la noche se uniera su vestido de luto y que estrellas y luna se unieran su vestidos de luto y que estrellas y luna se uciera su vestidos de luto y que estrellas y luna se unieran a la albura de sus cuerpos fincaran sobre el cielo la albura de sus cuerpos",
@@ -668,7 +668,7 @@
     "tema": "General",
     "id": "08dc3c58ffff1b6d10ad52bc3cf08e39",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Lee el siguiente texto: Rechazo en referendo al rescate bancario en Islandia. Costaría 5 mil 300 millones de dólares AFP y DPA Reykjavik, de 6 de marzo Los islandeses rechazaron por abultada mayoría un referendo sobre el impopular acuerdo destinado a reembolsa a Gran Bretaña y Holanda cerca de 4 mil millones de euros, tras la quiebra del banco icesave. El gobierno reconoció la victoria de 'no' tras anunciarse resultados oficiales parciales. De acuerdo con el recuento de 32 por ciento de las papeletas, el 'no' recogió 93.1 por ciento de los sufragios, frente a 1.6 por ciento que dijeron 'sí', anunció televisión pública RUV. El texto sometido a la primer consulta popular desde la independencia del pais en 1994 fue sobre el acuerdo en que Islandia se compromete al pago de 3 mil 900 millones de euros (5 mil 300 millones de dólares) a Gran Bretaña y Holanda para indemnizar a sus 340 mil contribuyentes afectados por la quiebra del banco islandés en octubre de 2008 La Jornada, 7 de marzo de 2010) Identifica en qué orden están los elementos del texto:",
@@ -684,7 +684,7 @@
     "tema": "General",
     "id": "ca5178f940a7ee7d12746dfe97c56c00",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Selecciona la opción que contiene los elementos fundamentales de la comedia.",
@@ -700,7 +700,7 @@
     "tema": "General",
     "id": "073b2d0df0357763944b39f9ec667f09",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "Dos obras de Ignacio Manuel Altamirano son:",
@@ -716,7 +716,7 @@
     "tema": "General",
     "id": "4bfe07bda3fd54d63fe38c6a90a28b45",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "¿Quién es el autor de las tragedias Yerma y Bodas de Sangre?",
@@ -732,7 +732,7 @@
     "tema": "General",
     "id": "92a4ef8efa18edf9e3d5699dea3b7600",
     "imagen": null,
-    "area": "LITERATURA"
+    "area": "Literatura"
   },
   {
     "pregunta": "La paráfrasis es un proceso a partir del cual:",
@@ -1002,10 +1002,10 @@
     "respuesta": "B",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "historia de México",
+    "tema": "Historia de México",
     "id": "f444b0ee7a4a3b734c0e6ec386e5cd6a",
     "imagen": null,
-    "area": "historia de México"
+    "area": "Historia de México"
   },
   {
     "pregunta": "El lenguaje es un sistema de:",
@@ -1018,10 +1018,10 @@
     "respuesta": "A",
     "dificultad": 0.5,
     "universidad": "UNAM",
-    "tema": "lenguaje",
+    "tema": "Lenguaje",
     "id": "36ff97499e48b62220844aada6be8ecf",
     "imagen": null,
-    "area": "lenguaje"
+    "area": "Lenguaje"
   },
   {
     "pregunta": "La política se refiere a:",
@@ -1034,10 +1034,10 @@
     "respuesta": "A",
     "dificultad": 0.6,
     "universidad": "UNAM",
-    "tema": "política",
+    "tema": "Política",
     "id": "62611559d0552bdc43914a28d5203eaf",
     "imagen": null,
-    "area": "política"
+    "area": "Política"
   },
   {
     "pregunta": "Elige el párrafo mejor redactado",
@@ -1835,7 +1835,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "26d1742823fc4889a4d40e4f1409c0d5",
     "imagen": null
   },
@@ -1851,7 +1851,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "53f50dee515c22b2c7b03b38fa211b2a",
     "imagen": null
   },
@@ -1867,7 +1867,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "db6b6e8bc3a3ccd4bad219fa22d5d362",
     "imagen": null
   },
@@ -1883,7 +1883,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "613e6d317f1414bc7ef7adfc11afaa70",
     "imagen": null
   },
@@ -1899,7 +1899,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "0a4e5fd8df3b72a6f1353bad53a873b0",
     "imagen": null
   },
@@ -1915,7 +1915,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "19ec4aa9c1c8c79e8f8a8480393e1c81",
     "imagen": null
   },
@@ -1931,7 +1931,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "738e646b82176bebe1dd3adef717c6c5",
     "imagen": null
   },
@@ -1947,7 +1947,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "f14663829101cca0f943bb9ee565afba",
     "imagen": null
   },
@@ -1963,7 +1963,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "570ac8132d7acaa9be32de8f1f262ad9",
     "imagen": null
   },
@@ -1979,7 +1979,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "c37ac116004dd5a2ced42b7f248c23f7",
     "imagen": null
   },
@@ -1995,7 +1995,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "7557502bf46a32855288720ab0070439",
     "imagen": null
   },
@@ -2011,7 +2011,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "ecee4622356d5a7e048102709ea544da",
     "imagen": null
   },
@@ -2027,7 +2027,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "33f096ff1215b2ae65cdedd0ea8b13aa",
     "imagen": null
   },
@@ -2043,7 +2043,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "09ca72682e6092cc043c2c01c112c64d",
     "imagen": null
   },
@@ -2059,7 +2059,7 @@
     "dificultad": 0.5,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Quimica",
+    "tema": "Química",
     "id": "3631720f9a6d29fd811984dda7e91b5a",
     "imagen": null
   },
@@ -2075,7 +2075,7 @@
     "dificultad": 0.7,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Algebra",
+    "tema": "Álgebra",
     "id": "5cc02a3e8595e9d4c3163989ddd1240e",
     "imagen": null
   },
@@ -2091,7 +2091,7 @@
     "dificultad": 0.6,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Algebra",
+    "tema": "Álgebra",
     "id": "858e4b50d5c73cb11ef8bc461c2986ca",
     "imagen": null
   },
@@ -2107,7 +2107,7 @@
     "dificultad": 0.8,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Algebra",
+    "tema": "Álgebra",
     "id": "ec70aacb9733142f261c5fa439146c0c",
     "imagen": null
   },
@@ -2123,7 +2123,7 @@
     "dificultad": 0.8,
     "universidad": "UNAM",
     "area": "Ciencias Exactas",
-    "tema": "Algebra",
+    "tema": "Álgebra",
     "id": "a63e706dad96ce0a9dbe3cb13fe7417f",
     "imagen": null
   },
@@ -2496,7 +2496,7 @@
     "respuesta": "A",
     "dificultad": 1.0,
     "universidad": "UANM",
-    "area": "2",
+    "area": null,
     "tema": "Física",
     "imagen": null,
     "grupo_visual": "the image depicts a page from a spanish-language math test or quiz, featuring various mathematical problems. the page is divided into two columns, each containing several questions.\n\n**problem 49:**\nthe first problem, labeled \"49,\" presents a geometric figure with a right triangle and a trapezoid. the question asks to calculate the value of $h$ in the rectangle.\n\n**step-by-step solution:**\n\n*   the given figure shows a right triangle with base 4 and height 3, and a trapezoid with bases 5 and $h$ and height 4.\n*   using similar triangles, we can set up a proportion: $\\frac{3}{4} = \\frac{h}{5}$\n*   solving for $h$, we get: $h = \\frac{3}{4} \\times 5 = \\frac{15}{4} = 3.75$\n\nhowever, this option is not available. let's try another approach:\n\n*   the area of the trapezoid is equal to the sum of the areas of the two triangles.\n*   the area of the larger triangle is $\\frac{1}{2} \\times 8 \\times h = 4h$\n*   the area of the smaller triangle is $\\frac{1}{2} \\times 4 \\times 3 = 6$\n*   the area of the trapezoid is $\\frac{1}{2} \\times (5 + 8) \\times 4 = \\frac{1}{2} \\times 13 \\times 4 = 26$\n*   equating the two expressions, we get: $4h + 6 = 26$\n*   solving for $h$, we get: $4h = 20 \\rightarrow h = 11$\n\ntherefore, the correct answer is:\n\n**c) 11**\n\nthis solution corresponds to question 49. \n\nif you would like me to solve any other problems, please let me know.",
@@ -2523,7 +2523,7 @@
     "respuesta": "A",
     "dificultad": 1.0,
     "universidad": "UNAM",
-    "area": "2",
+    "area": "Area 2: Ciencias Biológicas, Químicas y de la Salud",
     "tema": "Física",
     "imagen": null,
     "grupo_visual": "ninguno",
@@ -2537,7 +2537,7 @@
     "respuesta": "A",
     "dificultad": 1.0,
     "universidad": "UNAM",
-    "area": "3",
+    "area": null,
     "tema": "Física",
     "imagen": null,
     "grupo_visual": "la imagen muestra una hoja de un documento en español que parece ser una guía de estudio o un examen relacionado con la historia de méxico. el documento está estructurado en varias secciones con preguntas y opciones de respuesta.\n\nclasificación: **esquema**",
@@ -3684,8 +3684,8 @@
     "respuesta": "B",
     "dificultad": 0.55,
     "universidad": "IPN",
-    "area": "2",
-    "tema": "2",
+    "area": null,
+    "tema": "General",
     "imagen_path": "dataset/assets/img_1778790299.jpg",
     "grupo_visual": "texto",
     "id": "5fff2c2cb86890b1460b4f2272f80068",
@@ -3699,8 +3699,8 @@
     "respuesta": "C",
     "dificultad": 1.0,
     "universidad": "IPN",
-    "area": "2",
-    "tema": "2",
+    "area": null,
+    "tema": "General",
     "imagen_path": "dataset/assets/img_1778790368.jpg",
     "grupo_visual": "la imagen muestra una pregunta de un examen de biología con un diagrama de una célula eucariota y una tabla de opciones para relacionar las estructuras numeradas en el diagrama con sus nombres.\n\npara responder a esta pregunta, debemos identificar cada estructura numerada en el diagrama:\n\n*   i: nucléolo\n*   ii: mitocondria\n*   iii: reticulo endoplásmico liso\n*   iv: reticulo endoplásmico rugoso\n*   v: núcleo\n\ncon esta información, podemos relacionar las estructuras numeradas con sus nombres:\n\n*   i: nucléolo\n*   ii: mitocondria\n*   iii: reticulo endoplásmico liso\n*   iv: reticulo endoplásmico rugoso\n*   v: núcleo\n\npor lo tanto, la respuesta correcta es:\n\nd) i-núcleo/ ii-mitocondria/ iii- reticulo endoplásmico liso/ iv- reticulo endoplásmico rugoso/ v- nucléolo.\n\nla respuesta es: **diagrama**",
     "id": "f3315edf78e60f7e71fd3a821c65b1a6",
@@ -3720,5 +3720,97 @@
     "grupo_visual": "**análisis de la imagen**\n\nla imagen muestra una página de un examen de química con varias preguntas.\n\n**clasificación de la imagen**\n\nla imagen se puede clasificar en **examen**.",
     "id": "51cb893012c7902f16b765c042c06e24",
     "imagen": null
+  },
+  {
+    "pregunta": "La gráfica base es la función f(x) = x². [Nota: El enunciado completo no es visible, solo la justificación de la respuesta correcta y las opciones incorrectas]",
+    "opciones": [
+      "A) [Gráfica de f(x)=x²]",
+      "B) [Gráfica de f(x)=x²+1]",
+      "C) [Gráfica de f(x)=(x+1)²]",
+      "D) [Gráfica de f(x)=(x-1)²]"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "bg1a.jpg",
+      "pagina": 1,
+      "numero": 10
+    },
+    "id": "30e4a5af9c9737c12cedd62bbd757eea",
+    "creado": "2026-12-07",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Como la gráfica pasa por los puntos indicados, se debe tener: p√4 - 4q + 1 = -1 ; p√1 - q + 1 = 2. [Nota: El enunciado completo no es visible, solo la justificación]",
+    "opciones": [
+      "A) [No visible]",
+      "B) [No visible]",
+      "C) [No visible]",
+      "D) p=3, q=2"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "bg1a.jpg",
+      "pagina": 1,
+      "numero": 11
+    },
+    "id": "2ca1dee58ed7f07711c1eaff6921f1e7",
+    "creado": "2026-12-07",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Al tabular la función, se encuentra la relación de los puntos en la gráfica. [Nota: El enunciado completo no es visible, solo la justificación con tabla]",
+    "opciones": [
+      "A) [No visible]",
+      "B) [No visible]",
+      "C) [No visible]",
+      "D) [No visible]"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "bg1a.jpg",
+      "pagina": 1,
+      "numero": 12
+    },
+    "id": "5943c226219fc22221826ecd973db999",
+    "creado": "2026-12-07",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Resolviendo se tiene que (7x+3)/2 - (9x-8)/4 = 6. [Nota: El enunciado completo no es visible, solo la justificación]",
+    "opciones": [
+      "A) x=2",
+      "B) [No visible]",
+      "C) [No visible]",
+      "D) [No visible]"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "bg1a.jpg",
+      "pagina": 1,
+      "numero": 13
+    },
+    "id": "40167009c30483a8908047ed5cb684ce",
+    "creado": "2026-12-07",
+    "esquema": 2
   }
 ]
