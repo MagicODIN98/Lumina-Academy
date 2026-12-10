@@ -36,8 +36,8 @@ async function registerUser(email, password, userProfile) {
   try {
     const cred = await firebase.auth().createUserWithEmailAndPassword(email, password);
     const user = cred.user;
-    localStorage.setItem('userId', user.uid);
-    await saveUserProfile(user.uid, {
+
+    const resultadoPerfil = await saveUserProfile(user.uid, {
       email,
       firstName: userProfile.firstName,
       lastName: userProfile.lastName,
@@ -50,6 +50,21 @@ async function registerUser(email, password, userProfile) {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     });
+    if (!resultadoPerfil.success) {
+      try {
+        await firebase.auth().signOut();
+      } catch (errorSalida) {
+        console.error('Error al cerrar la sesión incompleta:', errorSalida);
+      }
+
+      return {
+        success: false,
+        userId: user.uid,
+        message: 'La cuenta se creó en Firebase Authentication, pero no se pudo guardar el perfil. No intentes registrarte nuevamente con el mismo correo. Solicita asistencia para completar el registro.'
+      };
+    }
+
+    localStorage.setItem('userId', user.uid);
     return { success: true, userId: user.uid, message: 'Usuario registrado exitosamente' };
   } catch (error) {
     console.error('Registration error:', error);
