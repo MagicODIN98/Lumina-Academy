@@ -183,30 +183,98 @@ function confirmarCambios() {
   abrirModal('modalConfirm');
 }
 
-function guardarPerfil() {
+async function guardarPerfil() {
   const cambios = detectarCambios();
   if (cambios.length === 0) return;
 
-  if (perfilPendiente.nombre !== undefined && perfilPendiente.nombre !== perfil.nombre)
-    cambiarNombre(perfilPendiente.nombre);
-  if (perfilPendiente.correo !== undefined && perfilPendiente.correo !== perfil.correo)
-    cambiarCorreo(perfilPendiente.correo);
-  if (perfilPendiente.universidad !== undefined && perfilPendiente.universidad !== perfil.universidad)
-    cambiarUniversidad(perfilPendiente.universidad);
-  if (perfilPendiente.area !== undefined && perfilPendiente.area !== perfil.area)
-    cambiarArea(`${perfilPendiente.area}|${perfilPendiente.areaName ?? perfilPendiente.area}`);
-  if (perfilPendiente.profileImage !== undefined && perfilPendiente.profileImage !== perfil.profileImage) {
-    cambiarFotografia(perfilPendiente.profileImage);
-    sincronizarPreviewFoto(perfilPendiente.profileImage);
+  // El cambio de correo requiere actualizar Firebase Authentication.
+  // Lo implementaremos por separado.
+  if (
+    perfilPendiente.correo !== undefined &&
+    perfilPendiente.correo !== perfil.correo
+  ) {
+    mostrarToast('⚠ El cambio de correo requiere verificación adicional.');
+    return;
   }
 
-  cerrarModal('modalConfirm');
-  guardarUsuarioEnLocalStorage();
-  guardarPerfilEnFirebase()
-    .then(() => mostrarToast('✓ Cambios guardados correctamente'))
-    .catch(err => { console.error(err); mostrarToast('⚠ Error al guardar en la nube'); });
+  const universidadCambio =
+    perfilPendiente.universidad !== undefined &&
+    perfilPendiente.universidad !== perfil.universidad;
 
-  perfilPendiente = {};
+  if (universidadCambio && perfilPendiente.area === undefined) {
+    mostrarToast('⚠ Selecciona un área para la nueva universidad.');
+    return;
+  }
+
+  // Preparar los datos sin modificar el perfil actual.
+  const nuevoPerfil = { ...perfil };
+
+  if (perfilPendiente.nombre !== undefined) {
+    nuevoPerfil.nombre = perfilPendiente.nombre.trim();
+  }
+
+  if (universidadCambio) {
+    const codigo = perfilPendiente.universidad;
+    const info = typeof getUniversityInfo === 'function'
+      ? getUniversityInfo(codigo)
+      : null;
+
+    nuevoPerfil.universidad = codigo;
+    nuevoPerfil.uniCompleto = info?.name || codigo;
+    nuevoPerfil.uniImage = info?.image || `${codigo}.png`;
+  }
+
+  if (perfilPendiente.area !== undefined) {
+    nuevoPerfil.area = perfilPendiente.area;
+    nuevoPerfil.areaName =
+      perfilPendiente.areaName || perfilPendiente.area;
+  }
+
+  if (perfilPendiente.profileImage !== undefined) {
+    nuevoPerfil.profileImage = perfilPendiente.profileImage;
+  }
+
+  const boton = $('btnConfirmOk');
+  if (boton) boton.disabled = true;
+
+  try {
+    // Primero guardar en Firebase.
+    await guardarPerfilEnFirebase(nuevoPerfil);
+
+    // Solo actualizar la interfaz si Firebase confirmó el guardado.
+    if (nuevoPerfil.nombre !== perfil.nombre) {
+      cambiarNombre(nuevoPerfil.nombre);
+    }
+
+    if (universidadCambio) {
+      cambiarUniversidad(nuevoPerfil.universidad);
+    }
+
+    if (perfilPendiente.area !== undefined) {
+      cambiarArea(
+        `${nuevoPerfil.area}|${nuevoPerfil.areaName}`
+      );
+    }
+
+    if (perfilPendiente.profileImage !== undefined) {
+      cambiarFotografia(nuevoPerfil.profileImage);
+      sincronizarPreviewFoto(nuevoPerfil.profileImage);
+    }
+
+    guardarUsuarioEnLocalStorage();
+
+    perfilPendiente = {};
+    cerrarModal('modalConfirm');
+
+    mostrarToast('✓ Cambios guardados correctamente');
+
+  } catch (error) {
+    console.error('Error al guardar el perfil:', error);
+    mostrarToast('⚠ No se pudieron guardar los cambios.');
+
+  } finally {
+    if (boton) boton.disabled = false;
+  }
 }
 
 // ── Helpers UI ────────────────────────────────────────────────────────
@@ -384,26 +452,32 @@ function guardarUsuarioEnLocalStorage() {
   }));
 }
 
-async function guardarPerfilEnFirebase() {
-  try {
-    const userId = localStorage.getItem('userId');
-    if (!userId || typeof updateUserProfile !== 'function') return;
-    await updateUserProfile(userId, {
-      name: perfil.nombre,
-      email: perfil.correo,
-      university: perfil.universidad,
-      universityName: perfil.uniCompleto,
-      universityImage: perfil.uniImage,
-      area: perfil.area,
-      areaName: perfil.areaName,
-      user_icon: perfil.profileImage,
-      updatedAt: new Date().toISOString(),
-    });
-    guardarUsuarioEnLocalStorage();
-  } catch (err) {
-    console.error('Firebase save error:', err);
-    throw err;
+async function guardarPerfilEnFirebase(datos) {
+  const userId = localStorage.getItem('userId');
+
+  if (!userId || typeof updateUserProfile !== 'function') {
+    throw new Error('No existe una sesión válida para guardar el perfil.');
   }
+
+  const resultado = await updateUserProfile(userId, {
+    name: datos.nombre,
+    email: datos.correo,
+    university: datos.universidad,
+    universityName: datos.uniCompleto,
+    universityImage: datos.uniImage,
+    area: datos.area,
+    areaName: datos.areaName,
+    user_icon: datos.profileImage,
+    updatedAt: new Date().toISOString(),
+  });
+
+  if (!resultado || !resultado.success) {
+    throw new Error(
+      resultado?.message || 'Firebase no pudo guardar el perfil.'
+    );
+  }
+
+  return resultado;
 }
 
 // ── Función para navegar al test ──────────────────────────────────────
