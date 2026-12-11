@@ -45,6 +45,22 @@ Se incorporó un mecanismo de respaldo temporal y restauración del perfil cuand
 
 Este mecanismo no constituye una transacción atómica entre los servicios de Firebase.
 
+### 2.6. Presentación segura de cambios del perfil
+
+Se corrigió la presentación de datos introducidos por el estudiante
+en el modal de confirmación del dashboard.
+
+Anteriormente se utilizaba `innerHTML` para mostrar los cambios.
+Se sustituyó por la creación de elementos mediante `createElement()`
+y la asignación de contenido mediante `textContent`.
+
+Esto evita que los valores introducidos por el usuario sean
+interpretados como etiquetas HTML en este componente.
+
+Se realizó una prueba visual introduciendo `<b>Prueba</b>` como
+nombre de usuario. El modal mostró los caracteres literalmente,
+sin aplicar formato HTML.
+
 ## 3. Pruebas realizadas
 
 | ID | Prueba | Resultado |
@@ -58,6 +74,7 @@ Este mecanismo no constituye una transacción atómica entre los servicios de Fi
 | PC-07 | Inicio de sesión con contraseña nueva | Correcto |
 | PC-08 | Rechazo de contraseña anterior | Correcto |
 | PC-09 | Eliminación simulada y manejo de errores | 5/5 comprobaciones correctas |
+| PC-10 | Presentación segura de datos en el modal de confirmación | Correcto |
 
 Las simulaciones utilizaron servicios Firebase sustituidos por implementaciones locales, sin modificar cuentas ni datos reales.
 
