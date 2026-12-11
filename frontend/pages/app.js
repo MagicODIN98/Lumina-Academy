@@ -174,11 +174,21 @@ function confirmarCambios() {
   if (cambios.length === 0) { mostrarToast('Sin cambios que guardar.'); return; }
 
   const container = dom.confirmChanges();
-  if (container)
-    container.innerHTML = cambios
-      .map(c => `<div class="change-row"><span class="change-key">${c.key}</span><span class="change-val">${c.val}</span></div>`)
-      .join('');
-
+  if (container) {
+    container.replaceChildren();
+    cambios.forEach(cambio => {
+      const fila = document.createElement('div');
+      fila.className = 'change-row';
+      const etiqueta = document.createElement('span');
+      etiqueta.className = 'change-key';
+      etiqueta.textContent = cambio.key;
+      const valor = document.createElement('span');
+      valor.className = 'change-val';
+      valor.textContent = String(cambio.val ?? '');
+      fila.append(etiqueta, valor);
+      container.appendChild(fila);
+    });
+  }
   cerrarModal('modalAjustes');
   abrirModal('modalConfirm');
 }
