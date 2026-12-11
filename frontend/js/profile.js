@@ -163,8 +163,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // ── Password ─────────────────────────────────────────────────────
   passwordForm?.addEventListener('submit', async function (e) {
     e.preventDefault();
-    const newPassword     = newPasswordInput.value.trim();
-    const confirmPassword = confirmNewPasswordInput.value.trim();
+    const newPassword = newPasswordInput.value;
+    const confirmPassword = confirmNewPasswordInput.value;
     if (!newPassword || !confirmPassword) {
       showMessage('passwordMessage', 'Completa todos los campos', 'error'); return;
     }

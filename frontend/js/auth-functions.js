@@ -16,7 +16,7 @@ function getFirebaseErrorMessage(code) {
     'auth/wrong-password': 'Contraseña incorrecta',
     'auth/too-many-requests': 'Demasiados intentos. Intenta más tarde',
     'auth/user-disabled': 'Esta cuenta ha sido desactivada',
-    'auth/requires-recent-login': 'Por favor inicia sesión de nuevo para confirmar',
+    'auth/requires-recent-login': 'Por seguridad, debes iniciar sesión nuevamente antes de realizar este cambio.',
     'auth/operation-not-allowed': 'Operación no permitida',
     'auth/invalid-credential': 'Credenciales inválidas. Verifica tu correo y contraseña',
     'auth/network-request-failed': 'Error de red. Verifica tu conexión a Internet',
