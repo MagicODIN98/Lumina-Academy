@@ -150,7 +150,9 @@ document.addEventListener('DOMContentLoaded', function () {
       const result = await updateUserEmail(newEmail);
       showMessage('emailMessage', result.message, result.success ? 'success' : 'error');
       if (result.success) {
-        document.getElementById('profileEmail').value = newEmail;
+        if (!result.pendingVerification) {
+          document.getElementById('profileEmail').value = newEmail;
+        }
         emailForm.reset();
       }
     } else {

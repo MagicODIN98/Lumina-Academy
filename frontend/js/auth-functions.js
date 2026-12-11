@@ -184,11 +184,57 @@ async function getUserProfile(userId) {
     try {
       const raw = localStorage.getItem('currentUser');
       return raw ? JSON.parse(raw) : null;
-    } catch (_) { return null; }
+    } catch (_) {
+      return null;
+    }
   }
+
   try {
-    const snap = await firebase.database().ref(`users/${userId}`).once('value');
-    return snap.val();
+    const snap = await firebase.database()
+      .ref(`users/${userId}`)
+      .once('value');
+
+    const perfil = snap.val();
+
+    if (!perfil) return null;
+
+    const usuarioAuth = firebase.auth().currentUser;
+
+    // Solo sincronizar el perfil del usuario autenticado.
+    if (usuarioAuth && usuarioAuth.uid === userId) {
+      try {
+        // Consultar el correo actualizado en Authentication.
+        await usuarioAuth.reload();
+
+        const correoAuth = firebase.auth().currentUser?.email;
+
+        // Si el correo ya fue cambiado y verificado,
+        // sincronizarlo con Realtime Database.
+        if (correoAuth && correoAuth !== perfil.email) {
+          const resultado = await updateUserProfile(userId, {
+            email: correoAuth
+          });
+
+          if (resultado.success) {
+            perfil.email = correoAuth;
+            console.log('Correo sincronizado con Firebase.');
+          } else {
+            console.warn(
+              'No se pudo sincronizar el correo:',
+              resultado.message
+            );
+          }
+        }
+      } catch (error) {
+        console.warn(
+          'No se pudo comprobar el correo en Authentication:',
+          error
+        );
+      }
+    }
+
+    return perfil;
+
   } catch (error) {
     console.error('Get profile error:', error);
     return null;
@@ -221,19 +267,55 @@ async function updateUserProfile(userId, updates) {
 // ── SEGURIDAD ─────────────────────────────────────────────────────────
 async function updateUserEmail(newEmail) {
   if (!_firebaseDisponible()) {
-    return { success: false, message: 'Requiere Firebase configurado' };
+    return {
+      success: false,
+      message: 'Se requiere Firebase para cambiar el correo.'
+    };
   }
+
   try {
     const user = await getCurrentUser();
-    if (user) {
-      await user.updateEmail(newEmail);
-      await updateUserProfile(user.uid, { email: newEmail });
-      return { success: true, message: 'Correo actualizado exitosamente' };
+
+    if (!user) {
+      return {
+        success: false,
+        message: 'No hay una sesión activa.'
+      };
     }
-    return { success: false, message: 'No hay sesión activa' };
+
+    const correoNuevo = newEmail.trim();
+
+    if (correoNuevo.toLowerCase() ===
+        (user.email || '').toLowerCase()) {
+      return {
+        success: false,
+        message: 'El correo nuevo es igual al actual.'
+      };
+    }
+
+    // Solicitar la verificación antes de cambiar el correo.
+    await user.verifyBeforeUpdateEmail(correoNuevo);
+
+    return {
+      success: true,
+      pendingVerification: true,
+      message: 'Enviamos un enlace de verificación al nuevo correo. El cambio se completará cuando lo confirmes.'
+    };
+
   } catch (error) {
     console.error('Update email error:', error);
-    return { success: false, error: error.message, message: getFirebaseErrorMessage(error.code) };
+
+    if (error.code === 'auth/requires-recent-login') {
+      return {
+        success: false,
+        message: 'Por seguridad, cierra sesión y vuelve a iniciar sesión antes de cambiar el correo.'
+      };
+    }
+
+    return {
+      success: false,
+      message: getFirebaseErrorMessage(error.code)
+    };
   }
 }
 
