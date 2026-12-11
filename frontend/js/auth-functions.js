@@ -286,7 +286,7 @@ async function updateUserEmail(newEmail) {
     const correoNuevo = newEmail.trim();
 
     if (correoNuevo.toLowerCase() ===
-        (user.email || '').toLowerCase()) {
+      (user.email || '').toLowerCase()) {
       return {
         success: false,
         message: 'El correo nuevo es igual al actual.'
@@ -350,21 +350,75 @@ async function sendPasswordReset(email) {
 }
 
 async function deleteUserAccount(userId) {
-  localStorage.removeItem('userId');
-  localStorage.removeItem('currentUser');
   if (!_firebaseDisponible()) {
-    return { success: true, message: 'Cuenta eliminada (modo demo)' };
+    return {
+      success: false,
+      message: 'Se requiere Firebase para eliminar la cuenta.'
+    };
   }
+  let respaldoPerfil = null;
+  let perfilEliminado = false;
+
   try {
     const user = await getCurrentUser();
-    if (user && user.uid === userId) {
-      await firebase.database().ref(`users/${userId}`).remove();
-      await user.delete();
-      return { success: true, message: 'Cuenta eliminada exitosamente' };
+
+    if (!user || user.uid !== userId) {
+      return {
+        success: false,
+        message: 'No se pudo verificar la cuenta.'
+      };
     }
-    return { success: false, message: 'No se pudo verificar la cuenta' };
+
+    const perfilRef = firebase.database().ref(`users/${userId}`);
+
+    // Respaldar temporalmente el perfil antes de eliminarlo.
+    const snapshot = await perfilRef.once('value');
+    respaldoPerfil = snapshot.val();
+    if (respaldoPerfil !== null) {
+      await perfilRef.remove();
+      perfilEliminado = true;
+    }
+    try {
+      // Intentar eliminar la cuenta de Authentication.
+      await user.delete();
+    } catch (errorEliminacion) {
+      // Si falla, intentar restaurar el perfil.
+      if (perfilEliminado) {
+        try {
+          await perfilRef.set(respaldoPerfil);
+        } catch (errorRestauracion) {
+          console.error(
+            'No se pudo restaurar el perfil:',
+            errorRestauracion
+          );
+          return {
+            success: false,
+            partialFailure: true,
+            message: 'No se pudo completar la eliminación ni restaurar el perfil. Contacta al administrador.'
+          };
+        }
+      }
+      throw errorEliminacion;
+    }
+    // Limpiar la sesión local solo después del éxito.
+    localStorage.removeItem('userId');
+    localStorage.removeItem('currentUser');
+    sessionStorage.removeItem('lumina_demo');
+    return {
+      success: true,
+      message: 'Cuenta eliminada exitosamente.'
+    };
   } catch (error) {
     console.error('Delete account error:', error);
-    return { success: false, error: error.message, message: getFirebaseErrorMessage(error.code) };
+    if (error.code === 'auth/requires-recent-login') {
+      return {
+        success: false,
+        message: 'Por seguridad, cierra sesión y vuelve a iniciar sesión antes de eliminar tu cuenta.'
+      };
+    }
+    return {
+      success: false,
+      message: getFirebaseErrorMessage(error.code)
+    };
   }
 }

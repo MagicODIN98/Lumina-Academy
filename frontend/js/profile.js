@@ -211,9 +211,9 @@ document.addEventListener('DOMContentLoaded', function () {
         alert('Error: ' + result.message);
       }
     } else {
-      localStorage.removeItem('userId');
-      localStorage.removeItem('currentUser');
-      window.location.href = 'login.html';
+      alert(
+        'No se pudo verificar la cuenta o el servicio de eliminacion no esta disponible.'
+      );
     }
   });
 });
