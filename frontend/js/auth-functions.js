@@ -16,7 +16,7 @@ function getFirebaseErrorMessage(code) {
     'auth/wrong-password': 'Contraseña incorrecta',
     'auth/too-many-requests': 'Demasiados intentos. Intenta más tarde',
     'auth/user-disabled': 'Esta cuenta ha sido desactivada',
-    'auth/requires-recent-login': 'Por favor inicia sesión de nuevo para confirmar',
+    'auth/requires-recent-login': 'Por seguridad, debes iniciar sesión nuevamente antes de realizar este cambio.',
     'auth/operation-not-allowed': 'Operación no permitida',
     'auth/invalid-credential': 'Credenciales inválidas. Verifica tu correo y contraseña',
     'auth/network-request-failed': 'Error de red. Verifica tu conexión a Internet',
@@ -36,8 +36,8 @@ async function registerUser(email, password, userProfile) {
   try {
     const cred = await firebase.auth().createUserWithEmailAndPassword(email, password);
     const user = cred.user;
-    localStorage.setItem('userId', user.uid);
-    await saveUserProfile(user.uid, {
+
+    const resultadoPerfil = await saveUserProfile(user.uid, {
       email,
       firstName: userProfile.firstName,
       lastName: userProfile.lastName,
@@ -50,6 +50,21 @@ async function registerUser(email, password, userProfile) {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     });
+    if (!resultadoPerfil.success) {
+      try {
+        await firebase.auth().signOut();
+      } catch (errorSalida) {
+        console.error('Error al cerrar la sesión incompleta:', errorSalida);
+      }
+
+      return {
+        success: false,
+        userId: user.uid,
+        message: 'La cuenta se creó en Firebase Authentication, pero no se pudo guardar el perfil. No intentes registrarte nuevamente con el mismo correo. Solicita asistencia para completar el registro.'
+      };
+    }
+
+    localStorage.setItem('userId', user.uid);
     return { success: true, userId: user.uid, message: 'Usuario registrado exitosamente' };
   } catch (error) {
     console.error('Registration error:', error);
@@ -169,11 +184,57 @@ async function getUserProfile(userId) {
     try {
       const raw = localStorage.getItem('currentUser');
       return raw ? JSON.parse(raw) : null;
-    } catch (_) { return null; }
+    } catch (_) {
+      return null;
+    }
   }
+
   try {
-    const snap = await firebase.database().ref(`users/${userId}`).once('value');
-    return snap.val();
+    const snap = await firebase.database()
+      .ref(`users/${userId}`)
+      .once('value');
+
+    const perfil = snap.val();
+
+    if (!perfil) return null;
+
+    const usuarioAuth = firebase.auth().currentUser;
+
+    // Solo sincronizar el perfil del usuario autenticado.
+    if (usuarioAuth && usuarioAuth.uid === userId) {
+      try {
+        // Consultar el correo actualizado en Authentication.
+        await usuarioAuth.reload();
+
+        const correoAuth = firebase.auth().currentUser?.email;
+
+        // Si el correo ya fue cambiado y verificado,
+        // sincronizarlo con Realtime Database.
+        if (correoAuth && correoAuth !== perfil.email) {
+          const resultado = await updateUserProfile(userId, {
+            email: correoAuth
+          });
+
+          if (resultado.success) {
+            perfil.email = correoAuth;
+            console.log('Correo sincronizado con Firebase.');
+          } else {
+            console.warn(
+              'No se pudo sincronizar el correo:',
+              resultado.message
+            );
+          }
+        }
+      } catch (error) {
+        console.warn(
+          'No se pudo comprobar el correo en Authentication:',
+          error
+        );
+      }
+    }
+
+    return perfil;
+
   } catch (error) {
     console.error('Get profile error:', error);
     return null;
@@ -206,19 +267,55 @@ async function updateUserProfile(userId, updates) {
 // ── SEGURIDAD ─────────────────────────────────────────────────────────
 async function updateUserEmail(newEmail) {
   if (!_firebaseDisponible()) {
-    return { success: false, message: 'Requiere Firebase configurado' };
+    return {
+      success: false,
+      message: 'Se requiere Firebase para cambiar el correo.'
+    };
   }
+
   try {
     const user = await getCurrentUser();
-    if (user) {
-      await user.updateEmail(newEmail);
-      await updateUserProfile(user.uid, { email: newEmail });
-      return { success: true, message: 'Correo actualizado exitosamente' };
+
+    if (!user) {
+      return {
+        success: false,
+        message: 'No hay una sesión activa.'
+      };
     }
-    return { success: false, message: 'No hay sesión activa' };
+
+    const correoNuevo = newEmail.trim();
+
+    if (correoNuevo.toLowerCase() ===
+      (user.email || '').toLowerCase()) {
+      return {
+        success: false,
+        message: 'El correo nuevo es igual al actual.'
+      };
+    }
+
+    // Solicitar la verificación antes de cambiar el correo.
+    await user.verifyBeforeUpdateEmail(correoNuevo);
+
+    return {
+      success: true,
+      pendingVerification: true,
+      message: 'Enviamos un enlace de verificación al nuevo correo. El cambio se completará cuando lo confirmes.'
+    };
+
   } catch (error) {
     console.error('Update email error:', error);
-    return { success: false, error: error.message, message: getFirebaseErrorMessage(error.code) };
+
+    if (error.code === 'auth/requires-recent-login') {
+      return {
+        success: false,
+        message: 'Por seguridad, cierra sesión y vuelve a iniciar sesión antes de cambiar el correo.'
+      };
+    }
+
+    return {
+      success: false,
+      message: getFirebaseErrorMessage(error.code)
+    };
   }
 }
 
@@ -253,21 +350,75 @@ async function sendPasswordReset(email) {
 }
 
 async function deleteUserAccount(userId) {
-  localStorage.removeItem('userId');
-  localStorage.removeItem('currentUser');
   if (!_firebaseDisponible()) {
-    return { success: true, message: 'Cuenta eliminada (modo demo)' };
+    return {
+      success: false,
+      message: 'Se requiere Firebase para eliminar la cuenta.'
+    };
   }
+  let respaldoPerfil = null;
+  let perfilEliminado = false;
+
   try {
     const user = await getCurrentUser();
-    if (user && user.uid === userId) {
-      await firebase.database().ref(`users/${userId}`).remove();
-      await user.delete();
-      return { success: true, message: 'Cuenta eliminada exitosamente' };
+
+    if (!user || user.uid !== userId) {
+      return {
+        success: false,
+        message: 'No se pudo verificar la cuenta.'
+      };
     }
-    return { success: false, message: 'No se pudo verificar la cuenta' };
+
+    const perfilRef = firebase.database().ref(`users/${userId}`);
+
+    // Respaldar temporalmente el perfil antes de eliminarlo.
+    const snapshot = await perfilRef.once('value');
+    respaldoPerfil = snapshot.val();
+    if (respaldoPerfil !== null) {
+      await perfilRef.remove();
+      perfilEliminado = true;
+    }
+    try {
+      // Intentar eliminar la cuenta de Authentication.
+      await user.delete();
+    } catch (errorEliminacion) {
+      // Si falla, intentar restaurar el perfil.
+      if (perfilEliminado) {
+        try {
+          await perfilRef.set(respaldoPerfil);
+        } catch (errorRestauracion) {
+          console.error(
+            'No se pudo restaurar el perfil:',
+            errorRestauracion
+          );
+          return {
+            success: false,
+            partialFailure: true,
+            message: 'No se pudo completar la eliminación ni restaurar el perfil. Contacta al administrador.'
+          };
+        }
+      }
+      throw errorEliminacion;
+    }
+    // Limpiar la sesión local solo después del éxito.
+    localStorage.removeItem('userId');
+    localStorage.removeItem('currentUser');
+    sessionStorage.removeItem('lumina_demo');
+    return {
+      success: true,
+      message: 'Cuenta eliminada exitosamente.'
+    };
   } catch (error) {
     console.error('Delete account error:', error);
-    return { success: false, error: error.message, message: getFirebaseErrorMessage(error.code) };
+    if (error.code === 'auth/requires-recent-login') {
+      return {
+        success: false,
+        message: 'Por seguridad, cierra sesión y vuelve a iniciar sesión antes de eliminar tu cuenta.'
+      };
+    }
+    return {
+      success: false,
+      message: getFirebaseErrorMessage(error.code)
+    };
   }
 }
