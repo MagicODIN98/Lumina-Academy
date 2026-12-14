@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modo Tutor — CRYSTAL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Fórmulas matemáticas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="../css/colors.css">
+  <link rel="stylesheet" href="../css/tutor.css">
+</head>
+<body class="tutor-body" style="visibility:hidden">
+
+  <!-- ══ HEADER ══════════════════════════════════════════════════════ -->
+  <header class="tutor-header">
+    <button class="btn-back" id="btnVolver" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+      </svg>
+      Dashboard
+    </button>
+
+    <div class="tutor-title-box">
+      <div class="tutor-title">Modo Tutor</div>
+      <div class="tutor-sub" id="ctxPerfil">Cargando tu perfil…</div>
+    </div>
+
+    <button class="btn-back" id="btnChatToggle" type="button" aria-controls="panelChat" aria-expanded="false">
+      Chat con el tutor
+    </button>
+  </header>
+
+  <!-- ══ BARRA DE IA ═════════════════════════════════════════════════ -->
+  <section class="ia-bar" aria-label="Configuración de la IA">
+    <label class="ia-campo">
+      <span>IA</span>
+      <select id="selProveedor" aria-label="Proveedor de IA"></select>
+    </label>
+    <label class="ia-campo">
+      <span>Modelo</span>
+      <select id="selModelo" aria-label="Modelo de IA"></select>
+    </label>
+    <label class="ia-campo">
+      <span>Fuente</span>
+      <select id="selFuente" aria-label="Fuente del contenido">
+        <option value="auto">Automática</option>
+        <option value="guia">Guía oficial</option>
+        <option value="libre">IA libre</option>
+      </select>
+    </label>
+    <button class="btn-mini" id="btnRecargarIA" type="button" title="Volver a detectar proveedores y modelos">↻</button>
+    <span class="ia-estado" id="iaEstado" role="status" aria-live="polite"></span>
+  </section>
+
+  <!-- ══ CUERPO ══════════════════════════════════════════════════════ -->
+  <main class="tutor-main">
+
+    <!-- Ruta de estudio -->
+    <aside class="tutor-plan" aria-label="Ruta de estudio">
+      <div class="tabs" role="tablist">
+        <button class="tab activa" role="tab" data-modo="curso"   type="button">Curso completo</button>
+        <button class="tab"        role="tab" data-modo="materia" type="button">Una materia</button>
+        <button class="tab"        role="tab" data-modo="tema"    type="button">Un tema</button>
+      </div>
+      <div class="plan-estado" id="planEstado" role="status" aria-live="polite"></div>
+      <div id="planVista" class="plan-vista"></div>
+    </aside>
+
+    <!-- Lección -->
+    <section class="tutor-contenido" id="contenido" aria-live="polite">
+      <div class="bienvenida">
+        <h2>¿Qué quieres aprender hoy?</h2>
+        <p>Elige en la ruta de la izquierda: el <strong>curso completo</strong> de tu área, una
+           <strong>materia</strong> o un <strong>tema</strong> concreto. Tu tutor te explica,
+           te pone ejemplos y practicas con preguntas reales.</p>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <aside class="tutor-chat" id="panelChat" aria-label="Chat con el tutor">
+      <div class="chat-cabecera">
+        <div>
+          <div class="chat-titulo">Maestro Lumina</div>
+          <div class="chat-tema" id="chatTema">Pregunta lo que quieras</div>
+        </div>
+        <button class="btn-mini" id="btnChatCerrar" type="button" aria-label="Cerrar chat">✕</button>
+      </div>
+      <div class="chat-mensajes" id="chatMensajes"></div>
+      <div class="chat-rapidas" id="chatRapidas">
+        <button type="button" data-q="Explícamelo de una forma más sencilla">Más sencillo</button>
+        <button type="button" data-q="Dame otro ejemplo resuelto paso a paso">Otro ejemplo</button>
+        <button type="button" data-q="Ponme un ejercicio para resolver y dime si lo hago bien">Ponme un ejercicio</button>
+      </div>
+      <div class="chat-entrada">
+        <textarea id="chatTexto" rows="2" maxlength="1500"
+                  placeholder="Escribe tu duda… (Enter envía, Shift+Enter salto de línea)"></textarea>
+        <button class="btn-enviar" id="btnEnviar" type="button">Enviar</button>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Librerías de renderizado (versiones fijas) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <!-- Sesión (igual que el dashboard) -->
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/auth-functions.js"></script>
+
+  <script type="module" src="../js/tutor.js"></script>
+</body>
+</html>

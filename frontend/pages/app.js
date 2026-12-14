@@ -174,117 +174,39 @@ function confirmarCambios() {
   if (cambios.length === 0) { mostrarToast('Sin cambios que guardar.'); return; }
 
   const container = dom.confirmChanges();
-  if (container) {
-    container.replaceChildren();
-    cambios.forEach(cambio => {
-      const fila = document.createElement('div');
-      fila.className = 'change-row';
-      const etiqueta = document.createElement('span');
-      etiqueta.className = 'change-key';
-      etiqueta.textContent = cambio.key;
-      const valor = document.createElement('span');
-      valor.className = 'change-val';
-      valor.textContent = String(cambio.val ?? '');
-      fila.append(etiqueta, valor);
-      container.appendChild(fila);
-    });
-  }
+  if (container)
+    container.innerHTML = cambios
+      .map(c => `<div class="change-row"><span class="change-key">${c.key}</span><span class="change-val">${c.val}</span></div>`)
+      .join('');
+
   cerrarModal('modalAjustes');
   abrirModal('modalConfirm');
 }
 
-async function guardarPerfil() {
+function guardarPerfil() {
   const cambios = detectarCambios();
   if (cambios.length === 0) return;
 
-  // El cambio de correo requiere actualizar Firebase Authentication.
-  // Lo implementaremos por separado.
-  if (
-    perfilPendiente.correo !== undefined &&
-    perfilPendiente.correo !== perfil.correo
-  ) {
-    mostrarToast('⚠ El cambio de correo requiere verificación adicional.');
-    return;
+  if (perfilPendiente.nombre !== undefined && perfilPendiente.nombre !== perfil.nombre)
+    cambiarNombre(perfilPendiente.nombre);
+  if (perfilPendiente.correo !== undefined && perfilPendiente.correo !== perfil.correo)
+    cambiarCorreo(perfilPendiente.correo);
+  if (perfilPendiente.universidad !== undefined && perfilPendiente.universidad !== perfil.universidad)
+    cambiarUniversidad(perfilPendiente.universidad);
+  if (perfilPendiente.area !== undefined && perfilPendiente.area !== perfil.area)
+    cambiarArea(`${perfilPendiente.area}|${perfilPendiente.areaName ?? perfilPendiente.area}`);
+  if (perfilPendiente.profileImage !== undefined && perfilPendiente.profileImage !== perfil.profileImage) {
+    cambiarFotografia(perfilPendiente.profileImage);
+    sincronizarPreviewFoto(perfilPendiente.profileImage);
   }
 
-  const universidadCambio =
-    perfilPendiente.universidad !== undefined &&
-    perfilPendiente.universidad !== perfil.universidad;
+  cerrarModal('modalConfirm');
+  guardarUsuarioEnLocalStorage();
+  guardarPerfilEnFirebase()
+    .then(() => mostrarToast('✓ Cambios guardados correctamente'))
+    .catch(err => { console.error(err); mostrarToast('⚠ Error al guardar en la nube'); });
 
-  if (universidadCambio && perfilPendiente.area === undefined) {
-    mostrarToast('⚠ Selecciona un área para la nueva universidad.');
-    return;
-  }
-
-  // Preparar los datos sin modificar el perfil actual.
-  const nuevoPerfil = { ...perfil };
-
-  if (perfilPendiente.nombre !== undefined) {
-    nuevoPerfil.nombre = perfilPendiente.nombre.trim();
-  }
-
-  if (universidadCambio) {
-    const codigo = perfilPendiente.universidad;
-    const info = typeof getUniversityInfo === 'function'
-      ? getUniversityInfo(codigo)
-      : null;
-
-    nuevoPerfil.universidad = codigo;
-    nuevoPerfil.uniCompleto = info?.name || codigo;
-    nuevoPerfil.uniImage = info?.image || `${codigo}.png`;
-  }
-
-  if (perfilPendiente.area !== undefined) {
-    nuevoPerfil.area = perfilPendiente.area;
-    nuevoPerfil.areaName =
-      perfilPendiente.areaName || perfilPendiente.area;
-  }
-
-  if (perfilPendiente.profileImage !== undefined) {
-    nuevoPerfil.profileImage = perfilPendiente.profileImage;
-  }
-
-  const boton = $('btnConfirmOk');
-  if (boton) boton.disabled = true;
-
-  try {
-    // Primero guardar en Firebase.
-    await guardarPerfilEnFirebase(nuevoPerfil);
-
-    // Solo actualizar la interfaz si Firebase confirmó el guardado.
-    if (nuevoPerfil.nombre !== perfil.nombre) {
-      cambiarNombre(nuevoPerfil.nombre);
-    }
-
-    if (universidadCambio) {
-      cambiarUniversidad(nuevoPerfil.universidad);
-    }
-
-    if (perfilPendiente.area !== undefined) {
-      cambiarArea(
-        `${nuevoPerfil.area}|${nuevoPerfil.areaName}`
-      );
-    }
-
-    if (perfilPendiente.profileImage !== undefined) {
-      cambiarFotografia(nuevoPerfil.profileImage);
-      sincronizarPreviewFoto(nuevoPerfil.profileImage);
-    }
-
-    guardarUsuarioEnLocalStorage();
-
-    perfilPendiente = {};
-    cerrarModal('modalConfirm');
-
-    mostrarToast('✓ Cambios guardados correctamente');
-
-  } catch (error) {
-    console.error('Error al guardar el perfil:', error);
-    mostrarToast('⚠ No se pudieron guardar los cambios.');
-
-  } finally {
-    if (boton) boton.disabled = false;
-  }
+  perfilPendiente = {};
 }
 
 // ── Helpers UI ────────────────────────────────────────────────────────
@@ -462,41 +384,37 @@ function guardarUsuarioEnLocalStorage() {
   }));
 }
 
-async function guardarPerfilEnFirebase(datos) {
-  const userId = localStorage.getItem('userId');
-
-  if (!userId || typeof updateUserProfile !== 'function') {
-    throw new Error('No existe una sesión válida para guardar el perfil.');
+async function guardarPerfilEnFirebase() {
+  try {
+    const userId = localStorage.getItem('userId');
+    if (!userId || typeof updateUserProfile !== 'function') return;
+    await updateUserProfile(userId, {
+      name: perfil.nombre,
+      email: perfil.correo,
+      university: perfil.universidad,
+      universityName: perfil.uniCompleto,
+      universityImage: perfil.uniImage,
+      area: perfil.area,
+      areaName: perfil.areaName,
+      user_icon: perfil.profileImage,
+      updatedAt: new Date().toISOString(),
+    });
+    guardarUsuarioEnLocalStorage();
+  } catch (err) {
+    console.error('Firebase save error:', err);
+    throw err;
   }
-
-  const resultado = await updateUserProfile(userId, {
-    name: datos.nombre,
-    email: datos.correo,
-    university: datos.universidad,
-    universityName: datos.uniCompleto,
-    universityImage: datos.uniImage,
-    area: datos.area,
-    areaName: datos.areaName,
-    user_icon: datos.profileImage,
-    updatedAt: new Date().toISOString(),
-  });
-
-  if (!resultado || !resultado.success) {
-    throw new Error(
-      resultado?.message || 'Firebase no pudo guardar el perfil.'
-    );
-  }
-
-  return resultado;
 }
 
 // ── Función para navegar al test ──────────────────────────────────────
 function irAlTest(params = {}) {
+  const area = params.area || perfil.area;   // el examen debe respetar el área del alumno
   const qs = new URLSearchParams({
     universidad: params.universidad || perfil.universidad,
     total: params.total || 10,
     nivel: params.nivel || 'mixto',
-    ...(params.area ? { area: params.area } : {}),
+    ...(area ? { area } : {}),
+    ...(params.modo ? { modo: params.modo } : {}),
   });
   window.location.href = `test.html?${qs.toString()}`;
 }
@@ -625,6 +543,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     const go3 = () => irAlTest({ total: 10, nivel: 'facil' });
     cardMejorar.addEventListener('click', go3);
     cardMejorar.addEventListener('keydown', e => { if (e.key === 'Enter') go3(); });
+  }
+
+  // Tarjeta 4: Simulacro completo (estructura oficial de universidad + área)
+  const cardSimulacro = cards[3];
+  if (cardSimulacro) {
+    cardSimulacro.style.cursor = 'pointer';
+    const go4 = () => irAlTest({ modo: 'simulacro', nivel: 'mixto' });
+    cardSimulacro.addEventListener('click', go4);
+    cardSimulacro.addEventListener('keydown', e => { if (e.key === 'Enter') go4(); });
+  }
+
+  // Tarjeta 5: Modo Tutor (IA que enseña curso, materia o tema)
+  const cardTutor = cards[4];
+  if (cardTutor) {
+    cardTutor.style.cursor = 'pointer';
+    const go5 = () => { window.location.href = 'tutor.html'; };
+    cardTutor.addEventListener('click', go5);
+    cardTutor.addEventListener('keydown', e => { if (e.key === 'Enter') go5(); });
   }
 
   // 4. ── Eventos del modal de ajustes ──────────────────────────────

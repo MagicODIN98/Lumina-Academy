@@ -1612,6 +1612,13 @@ sb_stats.pack(side="right", fill="y")
 tk.Button(tab_stats, text="🔄 Actualizar estadisticas",
           command=lambda: actualizar_estadisticas()).pack(pady=6)
 
+# ---- TAB 4: GUÍAS OFICIALES (alimentan al Modo Tutor) ----
+try:
+    from tab_guias import crear_tab_guias
+    crear_tab_guias(notebook, root)
+except Exception as _e:   # la app sigue funcionando aunque esta pestaña no pueda cargar
+    print(f"⚠️  Pestaña de guías no disponible: {type(_e).__name__}: {_e}")
+
 # Cargar datos al inicio
 actualizar_vista_dataset()
 

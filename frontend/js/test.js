@@ -276,11 +276,12 @@ async function inicializarTest() {
   const area        = params.get("area")        || null;
   const total       = parseInt(params.get("total") ?? "10", 10);
   const nivel       = params.get("nivel")       || "mixto";
+  const modo        = params.get("modo")        || "practica";
 
   // Actualizar título si se pasan parámetros
   const titleEl = document.querySelector(".test-title");
   if (titleEl && params.get("universidad")) {
-    titleEl.textContent = `Test — ${universidad}`;
+    titleEl.textContent = `${modo === "simulacro" ? "Simulacro" : "Test"} — ${universidad}`;
   }
 
   try {
@@ -292,8 +293,21 @@ async function inicializarTest() {
       );
     });
 
-    const examen = await generarExamen({ universidad, area, total, nivel });
+    const examen = await generarExamen({ universidad, area, total, nivel, modo });
     preguntas    = examen.preguntas;
+
+    // Avisos: sin reglas oficiales para esa área, o dataset sin preguntas suficientes
+    const avisos = [];
+    if (examen.reglas_aplicadas === false && examen.aviso) avisos.push(examen.aviso);
+    if (examen.meta && !examen.meta.completo) {
+      const faltan = (examen.meta.distribucion || []).filter(d => d.faltan > 0)
+        .map(d => `${d.materia} (-${d.faltan})`).join(", ");
+      avisos.push(`Examen incompleto: ${examen.meta.total_entregado} de ${examen.meta.total_pedido} preguntas. Faltan: ${faltan}.`);
+    }
+    if (avisos.length && titleEl) {
+      titleEl.insertAdjacentHTML("afterend",
+        `<div class="test-aviso" style="margin:.5rem 0;padding:.5rem .75rem;border-radius:8px;background:#fff4d6;color:#5c4400;font-size:.85rem">${avisos.join("<br>")}</div>`);
+    }
 
     if (!preguntas || preguntas.length === 0) {
       throw new Error(`No hay preguntas disponibles para ${universidad}${area ? " – " + area : ""}`);

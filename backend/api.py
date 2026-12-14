@@ -10,6 +10,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
 
+from .reglas_examen import generar_con_reglas
+from .tutor import crear_router_tutor
+
 # ── Calcular rutas absolutas desde la posición de este archivo ───────
 # backend/api.py  →  dirname = backend/  →  parent = raíz del proyecto
 THIS_FILE  = os.path.abspath(__file__)          # .../proyecto/backend/api.py
@@ -148,6 +151,9 @@ class ExamenRequest(BaseModel):
     area:        Optional[str] = None
     total:       int = 10
     nivel:       str = "mixto"
+    # "practica": `total` preguntas con la proporción oficial por materia.
+    # "simulacro": examen oficial completo (ej. UNAM = 120 reactivos).
+    modo:        str = "practica"
 
 # ── Endpoints ─────────────────────────────────────────────────────────
 @app.get("/")
@@ -220,80 +226,101 @@ def predict(req: PredictRequest):
         "area":        le_area.inverse_transform([area_idx])[0],
     }
 
+RANGOS_NIVEL = {
+    "facil":   (0.00, 0.40),
+    "medio":   (0.35, 0.65),
+    "dificil": (0.60, 1.00),
+    "mixto":   None,
+}
+
+def _sanear_pregunta(p: dict, materia: str = "") -> dict:
+    """Copia la pregunta lista para el frontend (sin respuesta, sin NaN)."""
+    item = copy.deepcopy(p)
+    item.pop("respuesta",    None)   # ← nunca enviar la respuesta al frontend
+    item.pop("imagen_path",  None)
+    item.pop("grupo_visual", None)
+
+    for key in ("area", "tema", "universidad"):
+        item[key] = _safe(item.get(key, ""))
+    if materia:
+        item["materia"] = materia
+
+    # Limpiar prefijos "A) " "a." etc. de las opciones
+    opciones = item.get("opciones", [])
+    if isinstance(opciones, list):
+        limpias = []
+        for opt in opciones:
+            txt = re.sub(r'^[A-Da-d][)\.\-]?\s*', '', str(opt).strip())
+            if txt:
+                limpias.append(txt)
+        item["opciones"] = limpias
+    return item
+
 @app.post("/generar-examen")
 def generar_examen(req: ExamenRequest):
-    RANGOS = {
-        "facil":   (0.00, 0.40),
-        "medio":   (0.35, 0.65),
-        "dificil": (0.60, 1.00),
-        "mixto":   None,
-    }
-    rango = RANGOS.get(req.nivel.lower())
+    rango = RANGOS_NIVEL.get(req.nivel.lower())
+    simulacro = req.modo.lower() == "simulacro"
 
-    pool = []
-    for p in DATASET:
-        uni_ok = (
-            str(p.get("universidad","")).strip().upper()
-            == req.universidad.strip().upper()
-        )
-        area_ok = (
-            not req.area
-            or str(p.get("area","")).strip().upper() == req.area.strip().upper()
-        )
-        if not (uni_ok and area_ok):
-            continue
-        if rango:
-            try:
-                dif = float(p.get("dificultad", 0.5))
-                if not (rango[0] <= dif <= rango[1]):
-                    continue
-            except (TypeError, ValueError):
-                pass
-        pool.append(p)
-
-    # Fallback: si quedó vacío, usar toda la universidad sin filtro de área/nivel
-    if not pool:
-        pool = [
-            p for p in DATASET
-            if str(p.get("universidad","")).strip().upper()
-            == req.universidad.strip().upper()
-        ]
-        if not pool:
-            unis = sorted({str(p.get("universidad","")).strip() for p in DATASET})
+    # ── 1) Examen conforme a las reglas oficiales de universidad + área ──
+    res = generar_con_reglas(
+        DATASET, req.universidad, req.area,
+        total=None if simulacro else req.total,
+        rango_dificultad=rango,
+    )
+    if res is not None:
+        if not res["preguntas"]:
             raise HTTPException(
                 status_code=404,
                 detail=(
-                    f"No hay preguntas para '{req.universidad}'. "
-                    f"Universidades disponibles: {unis}"
+                    f"El dataset no tiene preguntas asignables a las materias de "
+                    f"{res['meta']['universidad']} – {res['meta']['area']}."
                 ),
             )
+        return {
+            "preguntas": [_sanear_pregunta(p, m) for m, p in res["preguntas"]],
+            "total": len(res["preguntas"]),
+            "reglas_aplicadas": True,
+            **{"meta": res["meta"]},
+        }
+
+    # ── 2) Sin reglas para esa universidad/área: comportamiento anterior ──
+    uni = req.universidad.strip().upper()
+    area = (req.area or "").strip().upper()
+    pool = [
+        p for p in DATASET
+        if str(p.get("universidad", "")).strip().upper() == uni
+    ]
+    if not pool:
+        unis = sorted({str(p.get("universidad", "")).strip() for p in DATASET})
+        raise HTTPException(
+            status_code=404,
+            detail=f"No hay preguntas para '{req.universidad}'. Universidades disponibles: {unis}",
+        )
+
+    aviso = (
+        f"No hay reglas oficiales cargadas para {req.universidad}"
+        f"{' – ' + req.area if req.area else ''}; se armó un examen aleatorio de la universidad."
+    )
+    con_area = [p for p in pool if area and str(p.get("area", "")).strip().upper() == area]
+    if con_area:
+        pool = con_area
+    if rango:
+        en_rango = []
+        for p in pool:
+            try:
+                if rango[0] <= float(p.get("dificultad", 0.5)) <= rango[1]:
+                    en_rango.append(p)
+            except (TypeError, ValueError):
+                en_rango.append(p)
+        pool = en_rango or pool
 
     muestra = random.sample(pool, min(req.total, len(pool)))
-
-    resultado = []
-    for p in muestra:
-        item = copy.deepcopy(p)
-        item.pop("respuesta",    None)   # ← nunca enviar la respuesta al frontend
-        item.pop("imagen_path",  None)
-        item.pop("grupo_visual", None)
-
-        # Limpiar NaN en strings
-        for key in ("area", "tema", "universidad"):
-            item[key] = _safe(item.get(key, ""))
-
-        # Limpiar prefijos "A) " "a." etc. de las opciones
-        opciones = item.get("opciones", [])
-        if isinstance(opciones, list):
-            limpias = []
-            for opt in opciones:
-                txt = re.sub(r'^[A-Da-d][)\.\-]?\s*', '', str(opt).strip())
-                if txt:
-                    limpias.append(txt)
-            item["opciones"] = limpias
-
-        resultado.append(item)
-
-    return {"preguntas": resultado, "total": len(resultado)}
+    return {
+        "preguntas": [_sanear_pregunta(p) for p in muestra],
+        "total": len(muestra),
+        "reglas_aplicadas": False,
+        "aviso": aviso,
+    }
 
 @app.post("/verificar-respuestas")
 def verificar(payload: dict):
@@ -327,3 +354,8 @@ def verificar(payload: dict):
         "correctas":   sum(1 for r in resultados if r["correcto"]),
         "incorrectas": sum(1 for r in resultados if not r["correcto"]),
     }
+
+
+# ── Modo Tutor (IA) ──────────────────────────────────────────────────
+# Las preguntas de práctica salen del mismo DATASET y se verifican con /verificar-respuestas.
+app.include_router(crear_router_tutor(lambda: DATASET, _sanear_pregunta))
