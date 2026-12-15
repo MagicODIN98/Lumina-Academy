@@ -1,7 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   test.js — Lógica del Test tipo Cisco
-   Cronómetro | Navegación | Respuestas | Resultados
-═══════════════════════════════════════════════════════════════════════════ */
+/* Lógica del examen, navegación y resultados. */
 
 // NOTA: test.html carga este archivo con type="module".
 // La ruta de importación apunta a js/api_service.js desde pages/test.html
@@ -10,6 +7,11 @@ import {
   verificarRespuestas,
   checkHealth,
 } from "../js/api_service.js";
+import { saveExamResult } from "./exam-history.js";
+
+const examParams = new URLSearchParams(window.location.search);
+const returnPage = examParams.get("origen") === "examenes" ? "examenes.html" : "dashboard.html";
+const returnLabel = returnPage === "examenes.html" ? "Volver a exámenes" : "Volver al dashboard";
 
 // ── Estado global ────────────────────────────────────────────────────────
 let preguntas = [];
@@ -221,7 +223,7 @@ function explicarEnTutor(pregunta, res) {
 
 // ── Selección de respuesta ────────────────────────────────────────────────
 function seleccionarRespuesta(idx) {
-  if (estado.testCompletado) return;
+  if (estado.testCompletado || $("btnSubmit")?.disabled) return;
   if (estado.respuestas[estado.preguntaActual] === null) estado.respondidas++;
   estado.respuestas[estado.preguntaActual] = idx;
   actualizarEstadisticas();
@@ -267,7 +269,8 @@ function actualizarEstadisticas() {
 
 // ── Completar test ────────────────────────────────────────────────────────
 async function completarTest() {
-  if (estado.testCompletado) return;
+  const btnSubmit = $("btnSubmit");
+  if (estado.testCompletado || btnSubmit?.disabled) return;
 
   // Construir mapa id → letra
   const respuestasMap = {};
@@ -284,7 +287,6 @@ async function completarTest() {
     return;
   }
 
-  const btnSubmit = $("btnSubmit");
   if (btnSubmit) {
     btnSubmit.textContent = "Verificando...";
     btnSubmit.disabled    = true;
@@ -314,6 +316,16 @@ async function completarTest() {
     set("resultIncorrect",  estado.incorrectas);
     set("resultPercentage", `${porcentaje}%`);
 
+    if (!saveExamResult({
+      finishedAt: Date.now(),
+      university: examParams.get("universidad") || "UNAM",
+      mode: examParams.get("modo") === "simulacro" ? "simulacro" : "practica",
+      correct: estado.correctas,
+      total: preguntas.length
+    })) {
+      mostrarToast("El resultado se calculó, pero no se pudo guardar en este navegador.");
+    }
+
     actualizarEstadisticas();
 
     // Ocultar controles de navegación
@@ -342,7 +354,7 @@ async function completarTest() {
 // ── Inicialización ────────────────────────────────────────────────────────
 async function inicializarTest() {
   // Leer parámetros desde la URL (?universidad=UNAM&area=FM&total=10&nivel=mixto)
-  const params      = new URLSearchParams(window.location.search);
+  const params      = examParams;
   const universidad = params.get("universidad") || "UNAM";
   const area        = params.get("area")        || null;
   const total       = parseInt(params.get("total") ?? "10", 10);
@@ -421,10 +433,10 @@ async function inicializarTest() {
           </svg>
           <h2 style="font-family:Unbounded,sans-serif;font-size:1.4rem;">Error al cargar el examen</h2>
           <p style="color:rgba(255,255,255,0.7);max-width:500px;line-height:1.6;">${err.message}</p>
-          <button onclick="window.location.href='dashboard.html'"
+          <button onclick="window.location.href='${returnPage}'"
             style="background:#1553A8;border:none;color:white;padding:0.8rem 2rem;
                    border-radius:6px;cursor:pointer;font-size:1rem;font-weight:600;">
-            Volver al Dashboard
+            ${returnLabel}
           </button>
         </div>`;
     }
@@ -467,14 +479,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   $("btnConfirmExit")?.addEventListener("click", () => {
     detenerCronometro();
-    window.location.href = "dashboard.html";
+    window.location.href = returnPage;
   });
 
   // Resultados
+  $("btnBackDashboard").textContent = returnLabel;
   $("btnRetry")?.addEventListener("click", () => location.reload());
 
   $("btnBackDashboard")?.addEventListener("click", () => {
-    window.location.href = "dashboard.html";
+    window.location.href = returnPage;
   });
 
   // Cerrar modal de salida al hacer clic fuera

@@ -415,6 +415,7 @@ function irAlTest(params = {}) {
     nivel: params.nivel || 'mixto',
     ...(area ? { area } : {}),
     ...(params.modo ? { modo: params.modo } : {}),
+    ...(params.origen ? { origen: params.origen } : {}),
   });
   window.location.href = `test.html?${qs.toString()}`;
 }
@@ -439,9 +440,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.location.replace('login.html');
     return;
   }
-
-  // Mostrar el dashboard únicamente después de validar la sesión
-  document.body.style.visibility = 'visible';
 
   // 1. Cargar datos de perfil: Firebase primero, localStorage como fallback
   const userId = localStorage.getItem('userId');
@@ -515,52 +513,31 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderizarTemas();
   renderizarUniversidades();
 
-  // 3. ── Tarjetas del menú principal ───────────────────────────────
-  const cards = document.querySelectorAll('.main-grid .card');
-  // Tarjeta 1: Practicar (examen normal con universidad del usuario)
-  const cardPracticar = cards[0];
-  if (cardPracticar) {
-    cardPracticar.style.cursor = 'pointer';
-    cardPracticar.setAttribute('tabindex', '0');
-    const go = () => irAlTest({ total: 10, nivel: 'mixto' });
-    cardPracticar.addEventListener('click', go);
-    cardPracticar.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  // 3. ── Acciones de práctica y tutor ────────────────────────────────
+  const acciones = {
+    practicar: () => irAlTest(),
+    'topico-especifico': () => irAlTest(),
+    'tema-a-mejorar': () => irAlTest({ nivel: 'facil' }),
+    'simulacro-completo': () => irAlTest({ modo: 'simulacro' }),
+    'modo-tutor': () => { window.location.href = 'tutor.html'; },
+  };
+
+  for (const [id, accion] of Object.entries(acciones)) {
+    const tarjeta = $(id);
+    if (!tarjeta) continue;
+    tarjeta.addEventListener('click', accion);
+    tarjeta.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        accion();
+      }
+    });
   }
 
-  // Tarjeta 2: Tópico Específico (examen filtrado por área si la tiene)
-  const cardTopico = cards[1];
-  if (cardTopico) {
-    cardTopico.style.cursor = 'pointer';
-    const go2 = () => irAlTest({ total: 10, nivel: 'mixto', area: perfil.area });
-    cardTopico.addEventListener('click', go2);
-    cardTopico.addEventListener('keydown', e => { if (e.key === 'Enter') go2(); });
-  }
-
-  // Tarjeta 3: Tema a Mejorar (examen de dificultad baja para refuerzo)
-  const cardMejorar = cards[2];
-  if (cardMejorar) {
-    cardMejorar.style.cursor = 'pointer';
-    const go3 = () => irAlTest({ total: 10, nivel: 'facil' });
-    cardMejorar.addEventListener('click', go3);
-    cardMejorar.addEventListener('keydown', e => { if (e.key === 'Enter') go3(); });
-  }
-
-  // Tarjeta 4: Simulacro completo (estructura oficial de universidad + área)
-  const cardSimulacro = cards[3];
-  if (cardSimulacro) {
-    cardSimulacro.style.cursor = 'pointer';
-    const go4 = () => irAlTest({ modo: 'simulacro', nivel: 'mixto' });
-    cardSimulacro.addEventListener('click', go4);
-    cardSimulacro.addEventListener('keydown', e => { if (e.key === 'Enter') go4(); });
-  }
-
-  // Tarjeta 5: Modo Tutor (IA que enseña curso, materia o tema)
-  const cardTutor = cards[4];
-  if (cardTutor) {
-    cardTutor.style.cursor = 'pointer';
-    const go5 = () => { window.location.href = 'tutor.html'; };
-    cardTutor.addEventListener('click', go5);
-    cardTutor.addEventListener('keydown', e => { if (e.key === 'Enter') go5(); });
+  const iniciarExamen = $('iniciarExamen');
+  if (iniciarExamen) {
+    iniciarExamen.addEventListener('click', () => irAlTest({ origen: 'examenes' }));
+    iniciarExamen.disabled = false;
   }
 
   // 4. ── Eventos del modal de ajustes ──────────────────────────────
@@ -638,5 +615,5 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (e.key === 'Escape') { cerrarModal('modalAjustes'); cerrarModal('modalConfirm'); cerrarModal('modalGallery'); }
   });
 
-  console.log('✅ Dashboard CRYSTAL inicializado');
+  document.body.style.visibility = 'visible';
 });
