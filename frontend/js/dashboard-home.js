@@ -72,7 +72,8 @@ function renderResults() {
     const row = document.createElement("li");
     const detail = document.createElement("span");
     const score = document.createElement("strong");
-    detail.textContent = "Práctica · " + result.university + " · " + shortDate.format(result.finishedAt);
+    const mode = result.mode === "simulacro" ? "Simulacro" : "Práctica";
+    detail.textContent = mode + " · " + result.university + " · " + shortDate.format(result.finishedAt);
     score.className = "badge";
     score.textContent = Math.round(scoreOf(result)) + "%";
     row.append(detail, score);
@@ -155,15 +156,6 @@ function updateTopics() {
 }
 new MutationObserver(updateTopics).observe(topics, { childList: true });
 updateTopics();
-
-for (const card of document.querySelectorAll('.main-grid [role="button"]')) {
-  card.addEventListener("keydown", event => {
-    if (event.key === " ") {
-      event.preventDefault();
-      card.click();
-    }
-  });
-}
 
 function refresh() {
   renderResults();

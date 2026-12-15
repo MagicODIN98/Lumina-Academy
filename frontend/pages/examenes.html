@@ -40,7 +40,7 @@
     }
   </style>
 </head>
-<body>
+<body style="visibility: hidden;">
 
   <!-- ══ TOPBAR ══════════════════════════════════════════════════════ -->
   <header class="topbar">
@@ -309,7 +309,6 @@
   <script type="module">
     import { loadExamHistory } from "../js/exam-history.js";
 
-    const button = document.getElementById("iniciarExamen");
     const list = document.getElementById("historialExamenes");
     const empty = document.getElementById("historialVacio");
     const dates = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium" });
@@ -326,7 +325,8 @@
         const date = new Date(result.finishedAt);
         const score = document.createElement("span");
 
-        title.textContent = `Práctica · ${result.university}`;
+        const mode = result.mode === "simulacro" ? "Simulacro" : "Práctica";
+        title.textContent = `${mode} · ${result.university}`;
         time.dateTime = date.toISOString();
         time.textContent = dates.format(date);
         score.className = "badge";
@@ -340,17 +340,6 @@
       empty.hidden = Boolean(results.length);
     }
 
-    button.addEventListener("click", () => {
-      const params = new URLSearchParams({
-        universidad: perfil.universidad,
-        total: "10",
-        nivel: "mixto",
-        origen: "examenes"
-      });
-      window.location.href = `test.html?${params}`;
-    });
-
-    button.disabled = false;
     renderHistory();
     window.addEventListener("pageshow", renderHistory);
     window.addEventListener("storage", renderHistory);

@@ -1,4 +1,4 @@
-
+/* Lógica del examen, navegación y resultados. */
 
 // NOTA: test.html carga este archivo con type="module".
 // La ruta de importación apunta a js/api_service.js desde pages/test.html
@@ -11,9 +11,12 @@ import { saveExamResult } from "./exam-history.js";
 
 const examParams = new URLSearchParams(window.location.search);
 const returnPage = examParams.get("origen") === "examenes" ? "examenes.html" : "dashboard.html";
+const returnLabel = returnPage === "examenes.html" ? "Volver a exámenes" : "Volver al dashboard";
 
 // ── Estado global ────────────────────────────────────────────────────────
 let preguntas = [];
+let contextoExamen = { universidad: null, area: null };   // lo necesita "Explícame esta"
+const LETRAS = ["A", "B", "C", "D"];
 
 const estado = {
   preguntaActual:  0,
@@ -133,6 +136,8 @@ function cargarPregunta() {
     });
   }
 
+  renderRevision(pregunta);
+
   // Barra de progreso
   const pct = ((estado.preguntaActual + 1) / preguntas.length) * 100;
   const fill = $("progressFill");
@@ -147,6 +152,73 @@ function cargarPregunta() {
   if (btnNext) btnNext.disabled = estado.preguntaActual === preguntas.length - 1;
 
   actualizarIndicadores();
+}
+
+// ── Revisión después de terminar: "Explícame esta" ────────────────────────
+function renderRevision(pregunta) {
+  let caja = $("reviewBox");
+  if (!estado.testCompletado) {
+    if (caja) caja.remove();
+    return;
+  }
+  if (!caja) {
+    caja = document.createElement("div");
+    caja.id = "reviewBox";
+    caja.className = "review-box";
+    $("optionsContainer").insertAdjacentElement("afterend", caja);
+  }
+  caja.innerHTML = "";
+  const res = estado.resultadosIA.find((r) => r.id === pregunta.id);
+  const msg = document.createElement("div");
+  msg.className = "review-msg";
+  caja.append(msg);
+
+  if (res && !res.correcto) {
+    msg.classList.add("mal");
+    msg.textContent = `Fallaste esta pregunta. La correcta era la ${res.respuesta_correcta}.`;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn-explain";
+    b.textContent = "🎓 Explícame esta";
+    b.addEventListener("click", () => explicarEnTutor(pregunta, res));
+    caja.append(b);
+  } else if (res) {
+    msg.classList.add("bien");
+    msg.textContent = "¡Correcta!";
+  } else {
+    msg.textContent = "No respondiste esta pregunta.";
+  }
+  const r = document.createElement("button");
+  r.type = "button";
+  r.className = "btn-resumen";
+  r.textContent = "Ver resumen";
+  r.addEventListener("click", () => abrirModal("modalResult"));
+  caja.append(r);
+}
+
+/** Lleva la pregunta fallada al tutor (por sessionStorage, para no exponerla en la URL). */
+function explicarEnTutor(pregunta, res) {
+  const idx = estado.preguntaActual;
+  const marcada = estado.respuestas[idx];
+  const carga = {
+    id: pregunta.id,
+    pregunta: String(pregunta.pregunta || ""),
+    opciones: (pregunta.opciones || []).map(String),
+    marcada: marcada !== null && marcada !== undefined ? LETRAS[marcada] : null,
+    correcta: res.respuesta_correcta,
+    materia: pregunta.materia || null,
+    tema: pregunta.tema || null,
+    universidad: contextoExamen.universidad,
+    area: contextoExamen.area,
+    creado: Date.now(),
+  };
+  try {
+    sessionStorage.setItem("tutor_explicar_v1", JSON.stringify(carga));
+  } catch (_) {
+    mostrarToast("No se pudo abrir el tutor desde aquí. Ábrelo desde el dashboard.");
+    return;
+  }
+  window.location.href = "tutor.html";
 }
 
 // ── Selección de respuesta ────────────────────────────────────────────────
@@ -197,7 +269,8 @@ function actualizarEstadisticas() {
 
 // ── Completar test ────────────────────────────────────────────────────────
 async function completarTest() {
-  if (estado.testCompletado) return;
+  const btnSubmit = $("btnSubmit");
+  if (estado.testCompletado || btnSubmit?.disabled) return;
 
   // Construir mapa id → letra
   const respuestasMap = {};
@@ -214,7 +287,6 @@ async function completarTest() {
     return;
   }
 
-  const btnSubmit = $("btnSubmit");
   if (btnSubmit) {
     btnSubmit.textContent = "Verificando...";
     btnSubmit.disabled    = true;
@@ -247,6 +319,7 @@ async function completarTest() {
     if (!saveExamResult({
       finishedAt: Date.now(),
       university: examParams.get("universidad") || "UNAM",
+      mode: examParams.get("modo") === "simulacro" ? "simulacro" : "practica",
       correct: estado.correctas,
       total: preguntas.length
     })) {
@@ -286,11 +359,13 @@ async function inicializarTest() {
   const area        = params.get("area")        || null;
   const total       = parseInt(params.get("total") ?? "10", 10);
   const nivel       = params.get("nivel")       || "mixto";
+  const modo        = params.get("modo")        || "practica";
+  contextoExamen = { universidad, area };
 
   // Actualizar título si se pasan parámetros
   const titleEl = document.querySelector(".test-title");
   if (titleEl && params.get("universidad")) {
-    titleEl.textContent = `Test — ${universidad}`;
+    titleEl.textContent = `${modo === "simulacro" ? "Simulacro" : "Test"} — ${universidad}`;
   }
 
   try {
@@ -302,8 +377,21 @@ async function inicializarTest() {
       );
     });
 
-    const examen = await generarExamen({ universidad, area, total, nivel });
+    const examen = await generarExamen({ universidad, area, total, nivel, modo });
     preguntas    = examen.preguntas;
+
+    // Avisos: sin reglas oficiales para esa área, o dataset sin preguntas suficientes
+    const avisos = [];
+    if (examen.reglas_aplicadas === false && examen.aviso) avisos.push(examen.aviso);
+    if (examen.meta && !examen.meta.completo) {
+      const faltan = (examen.meta.distribucion || []).filter(d => d.faltan > 0)
+        .map(d => `${d.materia} (-${d.faltan})`).join(", ");
+      avisos.push(`Examen incompleto: ${examen.meta.total_entregado} de ${examen.meta.total_pedido} preguntas. Faltan: ${faltan}.`);
+    }
+    if (avisos.length && titleEl) {
+      titleEl.insertAdjacentHTML("afterend",
+        `<div class="test-aviso" style="margin:.5rem 0;padding:.5rem .75rem;border-radius:8px;background:#fff4d6;color:#5c4400;font-size:.85rem">${avisos.join("<br>")}</div>`);
+    }
 
     if (!preguntas || preguntas.length === 0) {
       throw new Error(`No hay preguntas disponibles para ${universidad}${area ? " – " + area : ""}`);
@@ -348,7 +436,7 @@ async function inicializarTest() {
           <button onclick="window.location.href='${returnPage}'"
             style="background:#1553A8;border:none;color:white;padding:0.8rem 2rem;
                    border-radius:6px;cursor:pointer;font-size:1rem;font-weight:600;">
-            Volver al Dashboard
+            ${returnLabel}
           </button>
         </div>`;
     }
@@ -387,6 +475,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btnExit")?.addEventListener("click", () => abrirModal("modalExitConfirm"));
 
   $("btnConfirmCancel")?.addEventListener("click", () => cerrarModal("modalExitConfirm"));
+  $("btnReview")?.addEventListener("click", () => cerrarModal("modalResult"));
 
   $("btnConfirmExit")?.addEventListener("click", () => {
     detenerCronometro();
@@ -394,10 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Resultados
-  if (returnPage === "examenes.html") {
-    $("btnBackDashboard").textContent = "Volver a exámenes";
-  }
-
+  $("btnBackDashboard").textContent = returnLabel;
   $("btnRetry")?.addEventListener("click", () => location.reload());
 
   $("btnBackDashboard")?.addEventListener("click", () => {
