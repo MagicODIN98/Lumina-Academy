@@ -31,6 +31,7 @@ const S = {
   chatOcupado: false,
   ocupado: false,       // preparando temarios
   progreso: new Set(),  // "materia|tema" completados
+  explicar: null,       // pregunta fallada que llegó desde el examen
 };
 
 const LS_AJUSTES = "tutor_ajustes_v1";
@@ -571,7 +572,8 @@ function renderAcciones() {
 }
 
 // ── Chat ──────────────────────────────────────────────────────────────────
-const claveChat = () => (S.abierta ? claveTema(S.abierta.materia, S.abierta.tema) : "general");
+const claveChat = () => (S.abierta ? claveTema(S.abierta.materia, S.abierta.tema)
+  : S.explicar ? `pregunta|${S.explicar.id}` : "general");
 function chatActual() {
   const k = claveChat();
   if (!S.chats.has(k)) S.chats.set(k, []);
@@ -581,12 +583,13 @@ function chatActual() {
 function renderChat() {
   const caja = $("chatMensajes");
   caja.innerHTML = "";
-  $("chatTema").textContent = S.abierta ? S.abierta.tema : "Pregunta lo que quieras";
+  $("chatTema").textContent = S.abierta ? S.abierta.tema : S.explicar ? "Pregunta de tu examen" : "Pregunta lo que quieras";
   const hist = chatActual();
   if (!hist.length) {
     caja.append(el("div",
       S.abierta
         ? `Hola, soy Maestro Lumina. Pregúntame lo que no entiendas de «${S.abierta.tema}».`
+        : S.explicar ? "Estoy revisando la pregunta que fallaste…"
         : "Hola, soy Maestro Lumina. Elige un tema o pregúntame lo que quieras estudiar.",
       "burbuja sistema"));
   }
@@ -647,7 +650,7 @@ async function pedirRespuesta() {
   try {
     const r = await tutorChat({
       ...baseReq(),
-      materia: ctx ? ctx.materia : null,
+      materia: ctx ? ctx.materia : (S.explicar ? materiaValida(S.explicar.materia) : null),
       tema: ctx ? ctx.tema : null,
       mensajes: hist.map(({ rol, texto }) => ({ rol, texto })),
       ...ia(),
@@ -670,6 +673,87 @@ function setChatActivo(activo) {
 
 const abrirChatMovil = () => { $("panelChat").classList.add("abierto"); $("btnChatToggle").setAttribute("aria-expanded", "true"); };
 const cerrarChatMovil = () => { $("panelChat").classList.remove("abierto"); $("btnChatToggle").setAttribute("aria-expanded", "false"); };
+
+// ── Pregunta fallada en el examen: «Explícame esta» ───────────────────────
+const LS_EXPLICAR = "tutor_explicar_v1";
+const LETRAS = ["A", "B", "C", "D"];
+
+/** Sólo se envía una materia que exista en el área del alumno (si no, el servidor la rechaza). */
+function materiaValida(materia) {
+  if (!materia || !S.ctx || !S.ctx.reglas_aplicadas) return null;
+  const m = S.ctx.materias.find((x) => x.materia.toLowerCase() === String(materia).toLowerCase());
+  return m ? m.materia : null;
+}
+
+/** Lee (y borra) lo que dejó el examen. Descarta datos viejos o mal formados. */
+function leerExplicar() {
+  let raw = null;
+  try {
+    raw = sessionStorage.getItem(LS_EXPLICAR);
+    sessionStorage.removeItem(LS_EXPLICAR);
+  } catch (_) { return null; }
+  if (!raw) return null;
+  try {
+    const p = JSON.parse(raw);
+    const ok = p && typeof p.pregunta === "string" && p.pregunta.trim()
+      && Array.isArray(p.opciones) && p.opciones.length >= 2 && p.opciones.length <= 4
+      && /^[A-D]$/.test(p.correcta || "") && LETRAS.indexOf(p.correcta) < p.opciones.length
+      && (p.marcada == null || /^[A-D]$/.test(p.marcada));
+    if (!ok || (p.creado && Date.now() - p.creado > 3600000)) return null;
+    p.id = String(p.id || p.creado || Date.now());
+    return p;
+  } catch (_) { return null; }
+}
+
+/** Mensaje que se le manda al tutor: lleva la respuesta correcta del banco, para que no la adivine. */
+function mensajeExplicar(p) {
+  const corto = (t, n) => (t.length > n ? `${t.slice(0, n)}…` : t);
+  const ops = p.opciones.map((o, i) => `${LETRAS[i]}) ${corto(String(o), 200)}`).join("\n");
+  const iC = LETRAS.indexOf(p.correcta);
+  return `Fallé esta pregunta de mi examen y quiero entenderla.\n\n`
+    + `Pregunta: ${corto(p.pregunta, 700)}\n${ops}\n\n`
+    + `${p.marcada ? `Yo marqué la ${p.marcada}. ` : ""}La respuesta correcta es la ${p.correcta}) ${corto(String(p.opciones[iC]), 200)}.\n\n`
+    + `Explícame paso a paso por qué esa es la correcta y en qué me equivoqué.`;
+}
+
+function renderExplicar() {
+  const p = S.explicar;
+  const c = $("contenido");
+  c.innerHTML = "";
+  const art = el("article", "", "leccion");
+  const top = el("div", "", "leccion-top");
+  top.append(el("div", `Pregunta de tu examen${p.materia ? ` · ${p.materia}` : ""}`, "migas"));
+  art.append(top);
+
+  const caja = el("div", "", "pregunta");
+  caja.append(el("div", p.pregunta, "pregunta-texto"));
+  p.opciones.forEach((op, i) => {
+    const letra = LETRAS[i];
+    const lab = el("div", "", `opcion${letra === p.correcta ? " correcta" : letra === p.marcada ? " incorrecta" : ""}`);
+    lab.append(el("span", letra, "letra"), el("span", String(op)));
+    caja.append(lab);
+  });
+  art.append(caja);
+  art.append(el("p", p.marcada
+    ? `Marcaste la ${p.marcada} (en rojo); la correcta es la ${p.correcta} (en verde). El tutor te la explica en el chat.`
+    : `La correcta es la ${p.correcta} (en verde). El tutor te la explica en el chat.`, "practica-nota"));
+
+  const acciones = el("div", "", "acciones");
+  const mat = materiaValida(p.materia);
+  if (mat) {
+    const b = el("button", `Estudiar ${mat} en el curso`, "btn-accion amarillo");
+    b.type = "button";
+    b.addEventListener("click", () => {
+      S.modo = "materia";
+      S.materiaSel = mat;
+      S.abiertas.add(mat);
+      renderPlan();
+    });
+    acciones.append(b);
+  }
+  art.append(acciones);
+  c.append(art);
+}
 
 // ── Eventos ───────────────────────────────────────────────────────────────
 function enlazarEventos() {
@@ -749,8 +833,17 @@ async function init() {
   const guardado = cargarAjustes();
   if (["auto", "guia", "libre"].includes(guardado.fuente)) $("selFuente").value = guardado.fuente;
   enlazarEventos();
+  S.explicar = leerExplicar();
   renderChat();
   await Promise.all([cargarProveedores(), cargarContexto()]);
+  if (S.explicar) {
+    renderExplicar();
+    renderChat();
+    abrirChatMovil();
+    const msg = mensajeExplicar(S.explicar);
+    $("chatTexto").value = msg;          // si la IA no está disponible, queda escrito para enviarlo después
+    await enviarChat(msg);
+  }
 }
 
 init();

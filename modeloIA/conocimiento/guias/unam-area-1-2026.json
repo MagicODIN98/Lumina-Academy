@@ -1,0 +1,2182 @@
+{
+ "id": "unam-area-1-2026",
+ "titulo": "Guía oficial UNAM Área 1 2026",
+ "universidad": "UNAM",
+ "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+ "anio": 2026,
+ "origen": {
+  "archivo": "examen_muestra 2019 A1.pdf",
+  "paginas": 94
+ },
+ "materias": [
+  {
+   "materia": "Matemáticas",
+   "temas": [
+    {
+     "titulo": "Matemáticas",
+     "puntos": [],
+     "id": "t01",
+     "pag_ini": 17,
+     "descripcion": "",
+     "pag_fin": 73
+    }
+   ]
+  },
+  {
+   "materia": "Física",
+   "temas": [
+    {
+     "titulo": "Formas indeterminadas",
+     "puntos": [
+      "Tipos de indeterminación",
+      "Métodos para resolverlas"
+     ],
+     "id": "t01",
+     "pag_ini": 20,
+     "descripcion": "Tipos de indeterminación; Métodos para resolverlas",
+     "pag_fin": 63
+    },
+    {
+     "titulo": "Continuidad en un punto y en un intervalo",
+     "puntos": [
+      "Definición de continuidad",
+      "Teorema de Bolzano",
+      "Aplicaciones"
+     ],
+     "id": "t02",
+     "pag_ini": 20,
+     "descripcion": "Definición de continuidad; Teorema de Bolzano; Aplicaciones",
+     "pag_fin": 63
+    },
+    {
+     "titulo": "La derivada",
+     "puntos": [
+      "Definición formal",
+      "Notaciones matemáticas",
+      "Regla de la cadena",
+      "Derivadas implícitas",
+      "Derivadas sucesivas",
+      "Interpretación geométrica y física"
+     ],
+     "id": "t03",
+     "pag_ini": 20,
+     "descripcion": "Definición formal; Notaciones matemáticas; Regla de la cadena",
+     "pag_fin": 63
+    },
+    {
+     "titulo": "La integral",
+     "puntos": [
+      "Funciones integrables",
+      "Teoremas de propiedades",
+      "Integral inmediata",
+      "Tabla de fórmulas",
+      "Métodos de integración",
+      "Integral definida"
+     ],
+     "id": "t04",
+     "pag_ini": 20,
+     "descripcion": "Funciones integrables; Teoremas de propiedades; Integral inmediata",
+     "pag_fin": 63
+    },
+    {
+     "titulo": "Caída libre y cinemática",
+     "puntos": [
+      "Objeto suelto desde el reposo a altura H",
+      "Relación matemática para la rapidez al caer distancia h",
+      "Fórmula v = (2gh)^(1/2)",
+      "Fórmula v = [2g(H-h)]^(1/2)"
+     ],
+     "id": "t05",
+     "pag_ini": 64,
+     "descripcion": "Objeto suelto desde el reposo a altura H; Relación matemática para la rapidez al caer distancia h; Fórmula v = (2gh)^(1/2)",
+     "pag_fin": 64
+    },
+    {
+     "titulo": "Choque elástico entre partículas",
+     "puntos": [
+      "Balín X de masa 200 g con velocidad V",
+      "Balín Y de masa 400 g con velocidad -V",
+      "Conservación de energía e ímpetu",
+      "Velocidad final del balín X después del choque"
+     ],
+     "id": "t06",
+     "pag_ini": 64,
+     "descripcion": "Balín X de masa 200 g con velocidad V; Balín Y de masa 400 g con velocidad -V; Conservación de energía e ímpetu",
+     "pag_fin": 64
+    },
+    {
+     "titulo": "Ley de los gases ideales y termometría",
+     "puntos": [
+      "Termómetro de gas a volumen constante",
+      "Presión en punto triple del agua (273.17 K)",
+      "Relación presión-temperatura para gas ideal",
+      "Cálculo de temperatura de objeto desconocido"
+     ],
+     "id": "t07",
+     "pag_ini": 64,
+     "descripcion": "Termómetro de gas a volumen constante; Presión en punto triple del agua (273.17 K); Relación presión-temperatura para gas ideal",
+     "pag_fin": 64
+    },
+    {
+     "titulo": "Conversión de unidades de temperatura",
+     "puntos": [
+      "Temperatura en grados Celsius (220° C)",
+      "Conversión a grados Fahrenheit",
+      "Fórmula de conversión °F = (°C * 9/5) + 32"
+     ],
+     "id": "t08",
+     "pag_ini": 64,
+     "descripcion": "Temperatura en grados Celsius (220° C); Conversión a grados Fahrenheit; Fórmula de conversión °F = (°C * 9/5) + 32",
+     "pag_fin": 64
+    },
+    {
+     "titulo": "Teoría cinética de los gases",
+     "puntos": [
+      "Dos recipientes iguales con diferente cantidad de gas",
+      "Relación entre velocidad de partículas y temperatura",
+      "Temperatura como medida de energía cinética media"
+     ],
+     "id": "t09",
+     "pag_ini": 64,
+     "descripcion": "Dos recipientes iguales con diferente cantidad de gas; Relación entre velocidad de partículas y temperatura; Temperatura como medida de energía cinética media",
+     "pag_fin": 64
+    },
+    {
+     "titulo": "Ondas y óptica",
+     "puntos": [
+      "Cálculo de frecuencia de luz roja",
+      "Velocidad de la luz y longitud de onda",
+      "Interferencia constructiva o destructiva",
+      "Superposición de ondas"
+     ],
+     "id": "t10",
+     "pag_ini": 65,
+     "descripcion": "Cálculo de frecuencia de luz roja; Velocidad de la luz y longitud de onda; Interferencia constructiva o destructiva",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "Electrostática",
+     "puntos": [
+      "Carga central +Q en círculo",
+      "Distribución uniforme de cargas +q en perímetro",
+      "Fuerza neta sobre carga central por simetría",
+      "Principio de superposición de fuerzas"
+     ],
+     "id": "t11",
+     "pag_ini": 65,
+     "descripcion": "Carga central +Q en círculo; Distribución uniforme de cargas +q en perímetro; Fuerza neta sobre carga central por simetría",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "Circuitos eléctricos",
+     "puntos": [
+      "Resistencia total de un circuito mixto",
+      "Resistor R1 en serie con paralelo",
+      "Regla de resistores en paralelo (R2 y R3)",
+      "Ley de Ohm y análisis de circuitos"
+     ],
+     "id": "t12",
+     "pag_ini": 65,
+     "descripcion": "Resistencia total de un circuito mixto; Resistor R1 en serie con paralelo; Regla de resistores en paralelo (R2 y R3)",
+     "pag_fin": 65
+    }
+   ]
+  },
+  {
+   "materia": "Español",
+   "temas": [
+    {
+     "titulo": "Análisis de frases y conceptos en textos arqueológicos",
+     "puntos": [
+      "inframundo acuático",
+      "características de la concha de mar",
+      "interés del arqueólogo Adrián Velázquez Castro",
+      "intención del autor al escribir el texto"
+     ],
+     "id": "t01",
+     "pag_ini": 76,
+     "descripcion": "inframundo acuático; características de la concha de mar; interés del arqueólogo Adrián Velázquez Castro",
+     "pag_fin": 76
+    },
+    {
+     "titulo": "Identificación de objetos directos y circunstanciales",
+     "puntos": [
+      "objeto directo en oraciones deportivas",
+      "objetos circunstanciales en oraciones descriptivas"
+     ],
+     "id": "t02",
+     "pag_ini": 76,
+     "descripcion": "objeto directo en oraciones deportivas; objetos circunstanciales en oraciones descriptivas",
+     "pag_fin": 76
+    },
+    {
+     "titulo": "Redacción adecuada y coherencia textual",
+     "puntos": [
+      "redacción correcta de listas y asuntos",
+      "uso apropiado de verbos y tiempos",
+      "conectores para garantizar coherencia"
+     ],
+     "id": "t03",
+     "pag_ini": 77,
+     "descripcion": "redacción correcta de listas y asuntos; uso apropiado de verbos y tiempos; conectores para garantizar coherencia",
+     "pag_fin": 79
+    }
+   ]
+  },
+  {
+   "materia": "Química",
+   "temas": [
+    {
+     "titulo": "Temas básicos",
+     "puntos": [
+      "Sustancias químicas: elementos, compuestos y mezclas",
+      "Estructura atómica: átomo, protón, electrón, neutrón, número atómico y masa atómica",
+      "Tabla periódica: metales, no metales, metaloides y regla del octeto de Lewis",
+      "Propiedades periódicas: electronegatividad y tipos de enlace iónico y covalente",
+      "Clasificación de compuestos: óxidos, ácidos, bases y sales",
+      "Mol: concepto y cálculo de masa molar"
+     ],
+     "id": "t01",
+     "pag_ini": 23,
+     "descripcion": "Sustancias químicas: elementos, compuestos y mezclas; Estructura atómica: átomo, protón, electrón, neutrón, número atómico y masa atómica; Tabla periódica: metales, no metales, metaloides y regla del octeto de Lewis",
+     "pag_fin": 68
+    },
+    {
+     "titulo": "Agua",
+     "puntos": [
+      "Composición del agua: polaridad y puentes de hidrógeno",
+      "Propiedades físicas: puntos de ebullición, fusión y capacidad calorífica específica",
+      "Propiedades químicas: tipo de enlace y poder disolvente",
+      "Ácidos y bases: clasificación por conductividad, pH e indicadores",
+      "Soluciones: concepto de soluto y disolvente",
+      "Contaminación del agua: contaminantes y fuentes generadoras"
+     ],
+     "id": "t02",
+     "pag_ini": 23,
+     "descripcion": "Composición del agua: polaridad y puentes de hidrógeno; Propiedades físicas: puntos de ebullición, fusión y capacidad calorífica específica; Propiedades químicas: tipo de enlace y poder disolvente",
+     "pag_fin": 68
+    },
+    {
+     "titulo": "Aire",
+     "puntos": [
+      "Definición del aire",
+      "Composición porcentual del aire"
+     ],
+     "id": "t03",
+     "pag_ini": 23,
+     "descripcion": "Definición del aire; Composición porcentual del aire",
+     "pag_fin": 68
+    }
+   ]
+  },
+  {
+   "materia": "Biología",
+   "temas": [
+    {
+     "titulo": "Reacciones del oxígeno",
+     "puntos": [
+      "Reacciones de combustión",
+      "Formación de óxidos básicos",
+      "Formación de óxidos ácidos (nitrógeno, azufre y carbono)"
+     ],
+     "id": "t01",
+     "pag_ini": 24,
+     "descripcion": "Reacciones de combustión; Formación de óxidos básicos; Formación de óxidos ácidos (nitrógeno, azufre y carbono)",
+     "pag_fin": 24
+    },
+    {
+     "titulo": "Reacciones de óxido–reducción",
+     "puntos": [
+      "Conceptos generales de oxidación-reducción"
+     ],
+     "id": "t02",
+     "pag_ini": 24,
+     "descripcion": "Conceptos generales de oxidación-reducción",
+     "pag_fin": 24
+    },
+    {
+     "titulo": "Ciclos del oxígeno, nitrógeno y carbono",
+     "puntos": [
+      "Ciclo del oxígeno",
+      "Ciclo del nitrógeno",
+      "Ciclo del carbono"
+     ],
+     "id": "t03",
+     "pag_ini": 24,
+     "descripcion": "Ciclo del oxígeno; Ciclo del nitrógeno; Ciclo del carbono",
+     "pag_fin": 24
+    },
+    {
+     "titulo": "Contaminantes del aire",
+     "puntos": [
+      "Contaminantes primarios del aire",
+      "Principales fuentes generadoras de contaminantes",
+      "Impacto ambiental: inversión térmica y lluvia ácida"
+     ],
+     "id": "t04",
+     "pag_ini": 24,
+     "descripcion": "Contaminantes primarios del aire; Principales fuentes generadoras de contaminantes; Impacto ambiental: inversión térmica y lluvia ácida",
+     "pag_fin": 24
+    },
+    {
+     "titulo": "Alimentos",
+     "puntos": [
+      "Carbohidratos",
+      "Lípidos",
+      "Proteínas",
+      "Vitaminas y minerales: fuentes e importancia"
+     ],
+     "id": "t05",
+     "pag_ini": 24,
+     "descripcion": "Carbohidratos; Lípidos; Proteínas",
+     "pag_fin": 24
+    },
+    {
+     "titulo": "La energía y las reacciones químicas",
+     "puntos": [
+      "Reacciones químicas endotérmicas y exotérmicas"
+     ],
+     "id": "t06",
+     "pag_ini": 24,
+     "descripcion": "Reacciones químicas endotérmicas y exotérmicas",
+     "pag_fin": 24
+    },
+    {
+     "titulo": "Célula",
+     "puntos": [
+      "Teoría Celular",
+      "Estructura celular"
+     ],
+     "id": "t07",
+     "pag_ini": 25,
+     "descripcion": "Teoría Celular; Estructura celular",
+     "pag_fin": 25
+    },
+    {
+     "titulo": "Metabolismo celular",
+     "puntos": [
+      "Anabolismo y catabolismo",
+      "Papel de las enzimas y del ATP en el metabolismo"
+     ],
+     "id": "t08",
+     "pag_ini": 25,
+     "descripcion": "Anabolismo y catabolismo; Papel de las enzimas y del ATP en el metabolismo",
+     "pag_fin": 25
+    },
+    {
+     "titulo": "Fotosíntesis",
+     "puntos": [
+      "Aspectos generales de la fase luminosa",
+      "Aspectos generales de la fase oscura",
+      "Importancia de la fotosíntesis"
+     ],
+     "id": "t09",
+     "pag_ini": 25,
+     "descripcion": "Aspectos generales de la fase luminosa; Aspectos generales de la fase oscura; Importancia de la fotosíntesis",
+     "pag_fin": 25
+    },
+    {
+     "titulo": "Respiración anaerobia",
+     "puntos": [
+      "Aspectos generales de la glucólisis",
+      "Fermentación láctica y fermentación alcohólica",
+      "Balance energético en respiración anaerobia"
+     ],
+     "id": "t10",
+     "pag_ini": 25,
+     "descripcion": "Aspectos generales de la glucólisis; Fermentación láctica y fermentación alcohólica; Balance energético en respiración anaerobia",
+     "pag_fin": 25
+    },
+    {
+     "titulo": "Respiración aerobia",
+     "puntos": [
+      "Aspectos generales del Ciclo de Krebs",
+      "Aspectos generales de la cadena respiratoria",
+      "Balance energético en respiración aerobia"
+     ],
+     "id": "t11",
+     "pag_ini": 25,
+     "descripcion": "Aspectos generales del Ciclo de Krebs; Aspectos generales de la cadena respiratoria; Balance energético en respiración aerobia",
+     "pag_fin": 25
+    },
+    {
+     "titulo": "Reproducción",
+     "puntos": [
+      "Ciclo celular",
+      "Reproducción celular",
+      "Reproducción a nivel de organismo"
+     ],
+     "id": "t12",
+     "pag_ini": 25,
+     "descripcion": "Ciclo celular; Reproducción celular; Reproducción a nivel de organismo",
+     "pag_fin": 25
+    },
+    {
+     "titulo": "Mecanismos de la herencia",
+     "puntos": [
+      "Trabajos de Mendel y sus principios de la herencia",
+      "Teoría cromosómica de la herencia",
+      "Ingeniería genética"
+     ],
+     "id": "t13",
+     "pag_ini": 25,
+     "descripcion": "Trabajos de Mendel y sus principios de la herencia; Teoría cromosómica de la herencia; Ingeniería genética",
+     "pag_fin": 25
+    },
+    {
+     "titulo": "Evolución",
+     "puntos": [
+      "Teorías para explicar el origen de la vida",
+      "Teorías para explicar el proceso evolutivo"
+     ],
+     "id": "t14",
+     "pag_ini": 25,
+     "descripcion": "Teorías para explicar el origen de la vida; Teorías para explicar el proceso evolutivo",
+     "pag_fin": 25
+    }
+   ]
+  },
+  {
+   "materia": "Literatura",
+   "temas": [
+    {
+     "titulo": "La situación económica",
+     "puntos": [
+      "Guía para preparar el examen de selección para ingresar a la licenciatura"
+     ],
+     "id": "t01",
+     "pag_ini": 28,
+     "descripcion": "Guía para preparar el examen de selección para ingresar a la licenciatura",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "La lucha entre federalismo y centralismo",
+     "puntos": [
+      "Guía para preparar el examen de selección para ingresar a la licenciatura"
+     ],
+     "id": "t02",
+     "pag_ini": 28,
+     "descripcion": "Guía para preparar el examen de selección para ingresar a la licenciatura",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "La Reforma liberal y la resistencia de la República (1854 – 1876)",
+     "puntos": [
+      "La Revolución de Ayutla",
+      "El Congreso Constituyente y la Constitución de 1857",
+      "El gobierno de Benito Juárez y las Leyes de Reforma",
+      "La Intervención Francesa en México y el Imperio de Maximiliano",
+      "La Restauración de la República: los gobiernos de Benito Juárez y Sebastián Lerdo de Tejada"
+     ],
+     "id": "t03",
+     "pag_ini": 28,
+     "descripcion": "La Revolución de Ayutla; El Congreso Constituyente y la Constitución de 1857; El gobierno de Benito Juárez y las Leyes de Reforma",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "El Porfiriato (1876 – 1911)",
+     "puntos": [
+      "Los gobiernos de Porfirio Díaz: el estado liberal oligárquico y la dictadura",
+      "Los aspectos económicos, sociales y culturales del régimen porfirista",
+      "Los movimientos de oposición al régimen porfirista"
+     ],
+     "id": "t04",
+     "pag_ini": 28,
+     "descripcion": "Los gobiernos de Porfirio Díaz: el estado liberal oligárquico y la dictadura; Los aspectos económicos, sociales y culturales del régimen porfirista; Los movimientos de oposición al régimen porfirista",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "La Revolución Mexicana (1910 – 1920)",
+     "puntos": [
+      "Los antecedentes de la Revolución Mexicana",
+      "Las etapas de la lucha armada: maderaismo, constitucionalismo y lucha de facciones",
+      "El Congreso Constituyente y la Constitución de 1917",
+      "El gobierno de Venustiano Carranza"
+     ],
+     "id": "t05",
+     "pag_ini": 28,
+     "descripcion": "Los antecedentes de la Revolución Mexicana; Las etapas de la lucha armada: maderaismo, constitucionalismo y lucha de facciones; El Congreso Constituyente y la Constitución de 1917",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "La reconstrucción nacional (1920 – 1940)",
+     "puntos": [
+      "Del caudillismo al presidencialismo",
+      "El Maximato",
+      "El Plan Sexenal y el Cardenismo"
+     ],
+     "id": "t06",
+     "pag_ini": 28,
+     "descripcion": "Del caudillismo al presidencialismo; El Maximato; El Plan Sexenal y el Cardenismo",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "México contemporáneo (1940 – 2000)",
+     "puntos": [
+      "Las políticas de Unidad Nacional (1940 – 1952)",
+      "El desarrollo estabilizador y el \"Milagro Mexicano\" (1952 – 1970)",
+      "La política del desarrollo compartido (1970 – 1982)",
+      "La política neoliberal en México y la globalización (1982 – 2000)"
+     ],
+     "id": "t07",
+     "pag_ini": 28,
+     "descripcion": "Las políticas de Unidad Nacional (1940 – 1952); El desarrollo estabilizador y el \"Milagro Mexicano\" (1952 – 1970); La política del desarrollo compartido (1970 – 1982)",
+     "pag_fin": 65
+    },
+    {
+     "titulo": "El texto",
+     "puntos": [
+      "Propiedades del texto: propósito, adecuación, cabalidad, coherencia, organización textual y disposición espacial",
+      "Relación entre la función lingüística y su organización textual",
+      "El texto periodístico",
+      "Propósito"
+     ],
+     "id": "t08",
+     "pag_ini": 66,
+     "descripcion": "Propiedades del texto: propósito, adecuación, cabalidad, coherencia, organización textual y disposición espacial; Relación entre la función lingüística y su organización textual; El texto periodístico",
+     "pag_fin": 67
+    }
+   ]
+  },
+  {
+   "materia": "Historia Universal",
+   "temas": [
+    {
+     "titulo": "Teoría de Darwin-Wallace",
+     "puntos": [
+      "Selección natural",
+      "Variación genética",
+      "Lucha por la existencia",
+      "Adaptación"
+     ],
+     "id": "t01",
+     "pag_ini": 26,
+     "descripcion": "Selección natural; Variación genética; Lucha por la existencia",
+     "pag_fin": 26
+    },
+    {
+     "titulo": "Teoría sintética",
+     "puntos": [
+      "Unificación de la selección natural con la genética",
+      "Evolución como cambio gradual",
+      "Poblaciones como unidad evolutiva"
+     ],
+     "id": "t02",
+     "pag_ini": 26,
+     "descripcion": "Unificación de la selección natural con la genética; Evolución como cambio gradual; Poblaciones como unidad evolutiva",
+     "pag_fin": 26
+    },
+    {
+     "titulo": "Evidencias de la evolución",
+     "puntos": [
+      "Fósiles",
+      "Anatomía comparada",
+      "Embriología",
+      "Genética molecular",
+      "Biogeografía"
+     ],
+     "id": "t03",
+     "pag_ini": 27,
+     "descripcion": "Fósiles; Anatomía comparada; Embriología",
+     "pag_fin": 27
+    },
+    {
+     "titulo": "Consecuencias de la evolución",
+     "puntos": [
+      "Adaptación",
+      "Biodiversidad",
+      "Especiación"
+     ],
+     "id": "t04",
+     "pag_ini": 28,
+     "descripcion": "Adaptación; Biodiversidad; Especiación",
+     "pag_fin": 28
+    },
+    {
+     "titulo": "Criterios para la clasificación de los organismos",
+     "puntos": [
+      "Morfología",
+      "Anatomía interna",
+      "Embriología",
+      "Genética",
+      "Biogeografía"
+     ],
+     "id": "t05",
+     "pag_ini": 29,
+     "descripcion": "Morfología; Anatomía interna; Embriología",
+     "pag_fin": 29
+    },
+    {
+     "titulo": "Características generales de los cinco reinos",
+     "puntos": [
+      "Monera",
+      "Protista",
+      "Fungi",
+      "Plantae",
+      "Animalia"
+     ],
+     "id": "t06",
+     "pag_ini": 29,
+     "descripcion": "Monera; Protista; Fungi",
+     "pag_fin": 29
+    },
+    {
+     "titulo": "Estructura del ecosistema",
+     "puntos": [
+      "Población",
+      "Comunidad",
+      "Ecosistema",
+      "Componentes abióticos",
+      "Componentes bióticos"
+     ],
+     "id": "t07",
+     "pag_ini": 30,
+     "descripcion": "Población; Comunidad; Ecosistema",
+     "pag_fin": 30
+    },
+    {
+     "titulo": "Dinámica del ecosistema",
+     "puntos": [
+      "Flujo de energía",
+      "Cadenas alimenticias",
+      "Tramas tróficas",
+      "Ciclos biogeoquímicos"
+     ],
+     "id": "t08",
+     "pag_ini": 31,
+     "descripcion": "Flujo de energía; Cadenas alimenticias; Tramas tróficas",
+     "pag_fin": 79
+    },
+    {
+     "titulo": "Periodos del positivismo",
+     "puntos": [
+      "Comunidades Primitivas",
+      "Esclavismo",
+      "Feudalismo",
+      "Capitalismo",
+      "Socialismo"
+     ],
+     "id": "t09",
+     "pag_ini": 80,
+     "descripcion": "Comunidades Primitivas; Esclavismo; Feudalismo",
+     "pag_fin": 80
+    },
+    {
+     "titulo": "Factores de la Revolución Industrial en Inglaterra",
+     "puntos": [
+      "Desarrollo de la industria textil",
+      "Publicación de la Riqueza de las Naciones",
+      "Triunfo de la Guerra de Siete Años",
+      "Diseño y construcción del ferrocarril"
+     ],
+     "id": "t10",
+     "pag_ini": 80,
+     "descripcion": "Desarrollo de la industria textil; Publicación de la Riqueza de las Naciones; Triunfo de la Guerra de Siete Años",
+     "pag_fin": 80
+    },
+    {
+     "titulo": "Movimiento obrero en Inglaterra",
+     "puntos": [
+      "Ludismo",
+      "Socialismo",
+      "Cartismo",
+      "Sindicalismo"
+     ],
+     "id": "t11",
+     "pag_ini": 80,
+     "descripcion": "Ludismo; Socialismo; Cartismo",
+     "pag_fin": 80
+    },
+    {
+     "titulo": "Colonias del Imperialismo final siglo XIX",
+     "puntos": [
+      "Unión Sudafricana",
+      "Indochina",
+      "Filipinas",
+      "Tanganica",
+      "Corea"
+     ],
+     "id": "t12",
+     "pag_ini": 80,
+     "descripcion": "Unión Sudafricana; Indochina; Filipinas",
+     "pag_fin": 80
+    },
+    {
+     "titulo": "Acuerdos fin Primera Guerra Mundial",
+     "puntos": [
+      "Catorce Puntos de Wilson",
+      "Tratado de Versalles",
+      "Política de Apaciguamiento",
+      "Tratado Sykes–Picot"
+     ],
+     "id": "t13",
+     "pag_ini": 80,
+     "descripcion": "Catorce Puntos de Wilson; Tratado de Versalles; Política de Apaciguamiento",
+     "pag_fin": 80
+    },
+    {
+     "titulo": "Crisis de 1929 en Estados Unidos",
+     "puntos": [
+      "Auge del sistema keynesiano",
+      "Caída de la Bolsa de Valores",
+      "Rivalidad con Alemania",
+      "Surgimiento del fascismo"
+     ],
+     "id": "t14",
+     "pag_ini": 81,
+     "descripcion": "Auge del sistema keynesiano; Caída de la Bolsa de Valores; Rivalidad con Alemania",
+     "pag_fin": 81
+    },
+    {
+     "titulo": "Acciones del Eje para su ofensiva",
+     "puntos": [
+      "Desembarco de Normandía",
+      "Invasión de Polonia",
+      "Guerra hacia el Este",
+      "Invasión contra el norte de África",
+      "Ataque a Hiroshima y Nagasaki"
+     ],
+     "id": "t15",
+     "pag_ini": 81,
+     "descripcion": "Desembarco de Normandía; Invasión de Polonia; Guerra hacia el Este",
+     "pag_fin": 81
+    },
+    {
+     "titulo": "Guerra de los Seis Días",
+     "puntos": [
+      "Egipto y la URSS",
+      "Israel y la URSS",
+      "Israel y Palestina",
+      "Palestina y Egipto"
+     ],
+     "id": "t16",
+     "pag_ini": 81,
+     "descripcion": "Egipto y la URSS; Israel y la URSS; Israel y Palestina",
+     "pag_fin": 81
+    },
+    {
+     "titulo": "Movimientos independentistas Asia y África mediados siglo XX",
+     "puntos": [
+      "Disputa entre Estados Unidos y Unión Soviética",
+      "Reacción al nacionalismo y discriminación racial",
+      "Líderes autóctonos en universidades extranjeras",
+      "Transiciones pacíficas del poder",
+      "División en dos territorios con sistemas diferentes",
+      "Resquebrajamiento del sistema colonial"
+     ],
+     "id": "t17",
+     "pag_ini": 81,
+     "descripcion": "Disputa entre Estados Unidos y Unión Soviética; Reacción al nacionalismo y discriminación racial; Líderes autóctonos en universidades extranjeras",
+     "pag_fin": 81
+    }
+   ]
+  },
+  {
+   "materia": "Historia de México",
+   "temas": [
+    {
+     "titulo": "Temas fundamentales",
+     "puntos": [
+      "La Primera Guerra Mundial",
+      "El mundo entre guerras",
+      "La Segunda Guerra Mundial",
+      "El conflicto entre el capitalismo y el socialismo",
+      "El mundo actual"
+     ],
+     "id": "t01",
+     "pag_ini": 27,
+     "descripcion": "La Primera Guerra Mundial; El mundo entre guerras; La Segunda Guerra Mundial",
+     "pag_fin": 81
+    },
+    {
+     "titulo": "La globalización económica",
+     "puntos": [
+      "refuerza la soberanía de los países",
+      "facilita el comercio mundial",
+      "es promovida principalmente por las naciones desarrolladas",
+      "impide la competencia entre las empresas de los países avanzados",
+      "se asocia con el estallido de frecuentes crisis económicas"
+     ],
+     "id": "t02",
+     "pag_ini": 82,
+     "descripcion": "refuerza la soberanía de los países; facilita el comercio mundial; es promovida principalmente por las naciones desarrolladas",
+     "pag_fin": 82
+    },
+    {
+     "titulo": "Reformas borbónicas",
+     "puntos": [
+      "Abolición de la alcabala",
+      "Expulsión de los jesuitas",
+      "Supresión de los consulados",
+      "Creación de las doce intendencias"
+     ],
+     "id": "t03",
+     "pag_ini": 82,
+     "descripcion": "Abolición de la alcabala; Expulsión de los jesuitas; Supresión de los consulados",
+     "pag_fin": 82
+    },
+    {
+     "titulo": "Conspiración de Querétaro",
+     "puntos": [
+      "Constituir una junta gubernativa que tomara el poder a nombre de Fernando VII",
+      "Llevar al poder al corregidor Don Miguel Domínguez",
+      "Desconocer la soberanía de la Corona Española",
+      "Establecer una república independiente gobernada por Agustín de Iturbide"
+     ],
+     "id": "t04",
+     "pag_ini": 82,
+     "descripcion": "Constituir una junta gubernativa que tomara el poder a nombre de Fernando VII; Llevar al poder al corregidor Don Miguel Domínguez; Desconocer la soberanía de la Corona Española",
+     "pag_fin": 82
+    },
+    {
+     "titulo": "Tratado de Guadalupe-Hidalgo",
+     "puntos": [
+      "anexión de Texas a Estados Unidos de América",
+      "pago completo de la deuda externa a Estados Unidos de América",
+      "independencia de Yucatán",
+      "establecimiento de Santa Anna como presidente"
+     ],
+     "id": "t05",
+     "pag_ini": 82,
+     "descripcion": "anexión de Texas a Estados Unidos de América; pago completo de la deuda externa a Estados Unidos de América; independencia de Yucatán",
+     "pag_fin": 82
+    },
+    {
+     "titulo": "Leyes de Reforma",
+     "puntos": [
+      "Promoción de las relaciones económicas con Europa",
+      "Límites de la extensión de la propiedad agraria",
+      "Ratificación de la soberanía del Estado sobre las instituciones eclesiásticas",
+      "Respaldo a los derechos de las comunidades campesinas"
+     ],
+     "id": "t06",
+     "pag_ini": 82,
+     "descripcion": "Promoción de las relaciones económicas con Europa; Límites de la extensión de la propiedad agraria; Ratificación de la soberanía del Estado sobre las instituciones eclesiásticas",
+     "pag_fin": 82
+    },
+    {
+     "titulo": "Círculo Liberal",
+     "puntos": [
+      "fundar un movimiento de oposición a la dictadura de Porfirio Díaz",
+      "impulsar la reelección del general Porfirio Díaz",
+      "limitar la participación de los maderaistas en la política",
+      "construir un movimiento favorable a la candidatura de Francisco I. Madero"
+     ],
+     "id": "t07",
+     "pag_ini": 82,
+     "descripcion": "fundar un movimiento de oposición a la dictadura de Porfirio Díaz; impulsar la reelección del general Porfirio Díaz; limitar la participación de los maderaistas en la política",
+     "pag_fin": 82
+    },
+    {
+     "titulo": "Planes revolucionarios",
+     "puntos": [
+      "Plan San Luis",
+      "Plan Guadalupe",
+      "Plan Empacadora",
+      "Plan Ayala"
+     ],
+     "id": "t08",
+     "pag_ini": 83,
+     "descripcion": "Plan San Luis; Plan Guadalupe; Plan Empacadora",
+     "pag_fin": 83
+    },
+    {
+     "titulo": "Gobierno de Álvaro Obregón",
+     "puntos": [
+      "Redacción de la Carta Magna",
+      "Creación de la Secretaría de Educación Pública",
+      "Estallido de la Guerra Cristera",
+      "Restablecimiento de relaciones diplomáticas con Estados Unidos de América"
+     ],
+     "id": "t09",
+     "pag_ini": 83,
+     "descripcion": "Redacción de la Carta Magna; Creación de la Secretaría de Educación Pública; Estallido de la Guerra Cristera",
+     "pag_fin": 83
+    },
+    {
+     "titulo": "Gobierno de Lázaro Cárdenas",
+     "puntos": [
+      "creación del ejido colectivo",
+      "firma del Tratado de Libre Comercio",
+      "instauración del Banco de México",
+      "fundación de la comisión de carreteras"
+     ],
+     "id": "t10",
+     "pag_ini": 83,
+     "descripcion": "creación del ejido colectivo; firma del Tratado de Libre Comercio; instauración del Banco de México",
+     "pag_fin": 83
+    },
+    {
+     "titulo": "Relaciona a cada presidente con las acciones de su gobierno",
+     "puntos": [
+      "Luis Echeverría Álvarez creó el INFONAVIT.",
+      "José López Portillo nacionalizó la banca privada.",
+      "Luis Echeverría Álvarez creó el Colegio de Bachilleres, el Colegio de Ciencias y Humanidades y la Universidad Autónoma M",
+      "José López Portillo obtuvo un préstamo del Fondo Monetario Internacional para sufragar la crisis en México, a cambio de "
+     ],
+     "id": "t11",
+     "pag_ini": 84,
+     "descripcion": "Luis Echeverría Álvarez creó el INFONAVIT.; José López Portillo nacionalizó la banca privada.; Luis Echeverría Álvarez creó el Colegio de Bachilleres, el Colegio de Ciencias y Humanidades y la Universidad Autónoma M",
+     "pag_fin": 89
+    },
+    {
+     "titulo": "Eventos ocurridos durante el sexenio de Carlos Salinas de Gortari",
+     "puntos": [
+      "Entrega de El Chamizal a los Estados Unidos de América.",
+      "Firma del Tratado de Libre Comercio de América del Norte.",
+      "Reforma de los artículos 27, sobre la propiedad de la tierra y 130, acerca de la personalidad jurídica de la Iglesia."
+     ],
+     "id": "t12",
+     "pag_ini": 84,
+     "descripcion": "Entrega de El Chamizal a los Estados Unidos de América.; Firma del Tratado de Libre Comercio de América del Norte.; Reforma de los artículos 27, sobre la propiedad de la tierra y 130, acerca de la personalidad jurídica de la Iglesia.",
+     "pag_fin": 89
+    },
+    {
+     "titulo": "Introducción a la Química",
+     "puntos": [
+      "Definición de química",
+      "Importancia en la vida cotidiana",
+      "Historia breve de la química"
+     ],
+     "id": "t13",
+     "pag_ini": 90,
+     "descripcion": "Definición de química; Importancia en la vida cotidiana; Historia breve de la química",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Estructura Atómica",
+     "puntos": [
+      "Modelo atómico de Dalton",
+      "Modelo de Rutherford",
+      "Modelo de Bohr",
+      "Mecánica cuántica y orbitales"
+     ],
+     "id": "t14",
+     "pag_ini": 90,
+     "descripcion": "Modelo atómico de Dalton; Modelo de Rutherford; Modelo de Bohr",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Tabla Periódica",
+     "puntos": [
+      "Organización de los elementos",
+      "Propiedades periódicas",
+      "Tendencias en la tabla periódica"
+     ],
+     "id": "t15",
+     "pag_ini": 90,
+     "descripcion": "Organización de los elementos; Propiedades periódicas; Tendencias en la tabla periódica",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Enlaces Químicos",
+     "puntos": [
+      "Enlace iónico",
+      "Enlace covalente",
+      "Enlace metálico",
+      "Geometría molecular"
+     ],
+     "id": "t16",
+     "pag_ini": 90,
+     "descripcion": "Enlace iónico; Enlace covalente; Enlace metálico",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Reacciones Químicas",
+     "puntos": [
+      "Tipos de reacciones",
+      "Balanceo de ecuaciones",
+      "Cinética química"
+     ],
+     "id": "t17",
+     "pag_ini": 90,
+     "descripcion": "Tipos de reacciones; Balanceo de ecuaciones; Cinética química",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Termodinámica Química",
+     "puntos": [
+      "Energía y trabajo",
+      "Primera ley de la termodinámica",
+      "Entropía y segunda ley",
+      "Equilibrio químico"
+     ],
+     "id": "t18",
+     "pag_ini": 90,
+     "descripcion": "Energía y trabajo; Primera ley de la termodinámica; Entropía y segunda ley",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Soluciones",
+     "puntos": [
+      "Concentración de soluciones",
+      "Propiedades coligativas",
+      "Solubilidad"
+     ],
+     "id": "t19",
+     "pag_ini": 90,
+     "descripcion": "Concentración de soluciones; Propiedades coligativas; Solubilidad",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Ácidos y Bases",
+     "puntos": [
+      "Teoría ácido-base de Arrhenius",
+      "Teoría ácido-base de Brønsted-Lowry",
+      "pH y pOH",
+      "Equilibrio ácido-base"
+     ],
+     "id": "t20",
+     "pag_ini": 90,
+     "descripcion": "Teoría ácido-base de Arrhenius; Teoría ácido-base de Brønsted-Lowry; pH y pOH",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Cinética Química",
+     "puntos": [
+      "Velocidad de reacción",
+      "Factores que afectan la velocidad",
+      "Mecanismos de reacción"
+     ],
+     "id": "t21",
+     "pag_ini": 90,
+     "descripcion": "Velocidad de reacción; Factores que afectan la velocidad; Mecanismos de reacción",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Electroquímica",
+     "puntos": [
+      "Celdas galvánicas",
+      "Celdas electrolíticas",
+      "Potenciales estándar"
+     ],
+     "id": "t22",
+     "pag_ini": 90,
+     "descripcion": "Celdas galvánicas; Celdas electrolíticas; Potenciales estándar",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Orgánica Básica",
+     "puntos": [
+      "Hidrocarburos",
+      "Funciones orgánicas",
+      "Reacciones orgánicas fundamentales"
+     ],
+     "id": "t23",
+     "pag_ini": 90,
+     "descripcion": "Hidrocarburos; Funciones orgánicas; Reacciones orgánicas fundamentales",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Inorgánica Avanzada",
+     "puntos": [
+      "Complejos metálicos",
+      "Reacciones de coordinación",
+      "Propiedades magnéticas"
+     ],
+     "id": "t24",
+     "pag_ini": 90,
+     "descripcion": "Complejos metálicos; Reacciones de coordinación; Propiedades magnéticas",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Analítica",
+     "puntos": [
+      "Técnicas de análisis",
+      "Espectroscopía",
+      "Cromatografía"
+     ],
+     "id": "t25",
+     "pag_ini": 90,
+     "descripcion": "Técnicas de análisis; Espectroscopía; Cromatografía",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Ambiental",
+     "puntos": [
+      "Contaminantes atmosféricos",
+      "Tratamiento de aguas",
+      "Impacto ambiental de la química"
+     ],
+     "id": "t26",
+     "pag_ini": 90,
+     "descripcion": "Contaminantes atmosféricos; Tratamiento de aguas; Impacto ambiental de la química",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Industrial",
+     "puntos": [
+      "Procesos industriales",
+      "Catálisis industrial",
+      "Síntesis de compuestos"
+     ],
+     "id": "t27",
+     "pag_ini": 90,
+     "descripcion": "Procesos industriales; Catálisis industrial; Síntesis de compuestos",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Médica",
+     "puntos": [
+      "Fármacos y su acción",
+      "Bioquímica básica",
+      "Enzimas y metabolismo"
+     ],
+     "id": "t28",
+     "pag_ini": 90,
+     "descripcion": "Fármacos y su acción; Bioquímica básica; Enzimas y metabolismo",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química de los Materiales",
+     "puntos": [
+      "Polímeros",
+      "Cerámicas",
+      "Metales y aleaciones"
+     ],
+     "id": "t29",
+     "pag_ini": 90,
+     "descripcion": "Polímeros; Cerámicas; Metales y aleaciones",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Nuclear",
+     "puntos": [
+      "Radioactividad",
+      "Reacciones nucleares",
+      "Aplicaciones médicas y energéticas"
+     ],
+     "id": "t30",
+     "pag_ini": 90,
+     "descripcion": "Radioactividad; Reacciones nucleares; Aplicaciones médicas y energéticas",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Sostenible",
+     "puntos": [
+      "Principios de la química verde",
+      "Reducción de residuos",
+      "Uso eficiente de recursos"
+     ],
+     "id": "t31",
+     "pag_ini": 90,
+     "descripcion": "Principios de la química verde; Reducción de residuos; Uso eficiente de recursos",
+     "pag_fin": 94
+    },
+    {
+     "titulo": "Química Moderna",
+     "puntos": [
+      "Nuevos descubrimientos",
+      "Investigación actual",
+      "Perspectivas futuras"
+     ],
+     "id": "t32",
+     "pag_ini": 90,
+     "descripcion": "Nuevos descubrimientos; Investigación actual; Perspectivas futuras",
+     "pag_fin": 94
+    }
+   ]
+  },
+  {
+   "materia": "Geografía",
+   "temas": [
+    {
+     "titulo": "Organización del tiempo para el estudio",
+     "puntos": [
+      "Determinar días faltantes al examen",
+      "Definir días a la semana de estudio",
+      "Decidir horas diarias sin interrupciones",
+      "Sumar horas totales de estudio",
+      "Clasificar temas por grado de conocimiento y dificultad"
+     ],
+     "id": "t01",
+     "pag_ini": 32,
+     "descripcion": "Determinar días faltantes al examen; Definir días a la semana de estudio; Decidir horas diarias sin interrupciones",
+     "pag_fin": 32
+    },
+    {
+     "titulo": "Temas fundamentales en el estudio",
+     "puntos": [
+      "Distribuir horas entre temas nuevos o parciales",
+      "Destinar más tiempo a temas difíciles",
+      "Dejar sin estudiar temas si no alcanza el tiempo",
+      "Priorizar temas conocidos parcialmente",
+      "Buscar ayuda para temas difíciles"
+     ],
+     "id": "t02",
+     "pag_ini": 33,
+     "descripcion": "Distribuir horas entre temas nuevos o parciales; Destinar más tiempo a temas difíciles; Dejar sin estudiar temas si no alcanza el tiempo",
+     "pag_fin": 33
+    },
+    {
+     "titulo": "Introducción a la Química Orgánica",
+     "puntos": [
+      "Definición de química orgánica e importancia",
+      "Valencia del carbono y enlaces covalentes",
+      "Isomería molecular",
+      "Tipos de enlaces: simple, doble y triple",
+      "Funciones orgánicas: alcanos, alquenos, alquinós, alofanoles, ácidos carboxílicos",
+      "Reacciones típicas: sustitución, adición y eliminación"
+     ],
+     "id": "t03",
+     "pag_ini": 34,
+     "descripcion": "Definición de química orgánica e importancia; Valencia del carbono y enlaces covalentes; Isomería molecular",
+     "pag_fin": 34
+    },
+    {
+     "titulo": "Web app Pruébate UNAM",
+     "puntos": [
+      "Objetivo de complementar la preparación con apoyo en línea",
+      "Importancia para practicar exámenes análogos",
+      "Recibir orientación para superar errores"
+     ],
+     "id": "t04",
+     "pag_ini": 35,
+     "descripcion": "Objetivo de complementar la preparación con apoyo en línea; Importancia para practicar exámenes análogos; Recibir orientación para superar errores",
+     "pag_fin": 39
+    },
+    {
+     "titulo": "Ejemplo de Física: Caída libre",
+     "puntos": [
+      "Peso",
+      "Fuerza",
+      "Masa",
+      "Aceleración",
+      "Aceleración de la gravedad"
+     ],
+     "id": "t05",
+     "pag_ini": 40,
+     "descripcion": "Peso; Fuerza; Masa",
+     "pag_fin": 40
+    },
+    {
+     "titulo": "Reglas en Matemáticas y Ciencias Exactas",
+     "puntos": [
+      "Secciones planas",
+      "Pirámide recta",
+      "Planos paralelos",
+      "Figuras semejantes",
+      "Base",
+      "Prisma recto"
+     ],
+     "id": "t06",
+     "pag_ini": 40,
+     "descripcion": "Secciones planas; Pirámide recta; Planos paralelos",
+     "pag_fin": 40
+    },
+    {
+     "titulo": "Ejemplo de Cuadro de Definiciones: Geometría",
+     "puntos": [
+      "Secciones planas",
+      "Pirámide recta",
+      "Planos paralelos",
+      "Figuras semejantes",
+      "Base",
+      "Prisma recto"
+     ],
+     "id": "t07",
+     "pag_ini": 41,
+     "descripcion": "Secciones planas; Pirámide recta; Planos paralelos",
+     "pag_fin": 42
+    },
+    {
+     "titulo": "Métodos para resolver problemas",
+     "puntos": [
+      "Da un vistazo para observar los conceptos",
+      "Lee sin prisa tratando de comprender",
+      "Resuelve otros problemas similares",
+      "Expresa en voz alta cada paso del procedimiento"
+     ],
+     "id": "t08",
+     "pag_ini": 43,
+     "descripcion": "Da un vistazo para observar los conceptos; Lee sin prisa tratando de comprender; Resuelve otros problemas similares",
+     "pag_fin": 43
+    },
+    {
+     "titulo": "Balancear la siguiente ecuación",
+     "puntos": [
+      "Escribir los números de oxidación de cada elemento en las fórmulas de la ecuación",
+      "Tachar los números de oxidación en los elementos que no sufrieron cambios",
+      "Escribir debajo de la ecuación los elementos que sufrieron cambios en su número de oxidación e indicar qué elemento se o",
+      "Los números encontrados que nos indican los cambios en el estado de oxidación y reducción, los escribimos debajo de cada",
+      "Multiplicar los números escritos abajo por el número de átomos de arriba que sufrió cambio",
+      "Los productos obtenidos indican los electrones ganados y perdidos. Para balancearlos los intercambiamos"
+     ],
+     "id": "t09",
+     "pag_ini": 44,
+     "descripcion": "Escribir los números de oxidación de cada elemento en las fórmulas de la ecuación; Tachar los números de oxidación en los elementos que no sufrieron cambios; Escribir debajo de la ecuación los elementos que sufrieron cambios en su número de oxidación e indicar qué elemento se o",
+     "pag_fin": 44
+    },
+    {
+     "titulo": "Estrategias de estudio",
+     "puntos": [
+      "Multiplicar los números escritos abajo por el número de átomos de arriba que sufrió cambio",
+      "Los productos obtenidos indican los electrones ganados y perdidos. Para balancearlos los intercambiamos",
+      "Con estos coeficientes como base se procede a equilibrar la ecuación, tomando en cuenta que en los reactivos como en los",
+      "Si la ecuación queda con coeficientes que son múltiplos entre sí, se procede a simplificarlos dividiendo entre el más pe",
+      "Comprobación: Escribir debajo de la ecuación el número de átomos de cada lado, si las cantidades resultan iguales la ecu",
+      "conceptos especializados"
+     ],
+     "id": "t10",
+     "pag_ini": 45,
+     "descripcion": "Multiplicar los números escritos abajo por el número de átomos de arriba que sufrió cambio; Los productos obtenidos indican los electrones ganados y perdidos. Para balancearlos los intercambiamos; Con estos coeficientes como base se procede a equilibrar la ecuación, tomando en cuenta que en los reactivos como en los",
+     "pag_fin": 45
+    },
+    {
+     "titulo": "Métodos de resolución de problemas",
+     "puntos": [
+      "balanceo de ecuaciones",
+      "número de oxidación",
+      "reducción",
+      "átomos",
+      "electrones",
+      "coeficiente"
+     ],
+     "id": "t11",
+     "pag_ini": 46,
+     "descripcion": "balanceo de ecuaciones; número de oxidación; reducción",
+     "pag_fin": 49
+    },
+    {
+     "titulo": "Porfiriato",
+     "puntos": [
+      "Periodo histórico del 1876 al 1911",
+      "Administración de Porfirio Díaz (1876-1880)",
+      "Administración de Manuel González (1880-1884)",
+      "Plan de Tuxtepec como bandera para combatir a Lerdo de Tejada"
+     ],
+     "id": "t12",
+     "pag_ini": 50,
+     "descripcion": "Periodo histórico del 1876 al 1911; Administración de Porfirio Díaz (1876-1880); Administración de Manuel González (1880-1884)",
+     "pag_fin": 50
+    },
+    {
+     "titulo": "Revolución de Ayutla y Reforma",
+     "puntos": [
+      "Caída de Santa Anna en octubre de 1855",
+      "Promulgación de la Ley Juárez que suprimió fueros",
+      "Elección del Congreso Constituyente en diciembre de 1855",
+      "Renuncia de Juan Álvarez y llegada de Ignacio Comonfort",
+      "Leyes de Lerdo e Iglesias contra la Iglesia",
+      "Promulgación de la Constitución de 1857 en febrero de 1856"
+     ],
+     "id": "t13",
+     "pag_ini": 51,
+     "descripcion": "Caída de Santa Anna en octubre de 1855; Promulgación de la Ley Juárez que suprimió fueros; Elección del Congreso Constituyente en diciembre de 1855",
+     "pag_fin": 51
+    },
+    {
+     "titulo": "Consecuencias de los eventos históricos",
+     "puntos": [
+      "Declaración de Mariano Salas y Martín Carrera como presidentes interinos",
+      "Juan Álvarez como presidente interino con gabinete liberal",
+      "Fin de la era santannista e inicio de la Reforma",
+      "Existencia de dos presidentes y dos gobiernos (liberal y conservador)",
+      "Guerra de Reforma o Guerra de Tres Años",
+      "Persistencia de los conservadores en su lucha por una Monarquía"
+     ],
+     "id": "t14",
+     "pag_ini": 52,
+     "descripcion": "Declaración de Mariano Salas y Martín Carrera como presidentes interinos; Juan Álvarez como presidente interino con gabinete liberal; Fin de la era santannista e inicio de la Reforma",
+     "pag_fin": 69
+    }
+   ]
+  }
+ ],
+ "fragmentos": [
+  {
+   "materia": "Matemáticas",
+   "tema_id": "t01",
+   "pag_ini": 17,
+   "pag_fin": 17,
+   "texto": "# Temas fundamentales\n\n- 7.4 Uso de $I$, $y$\n\n- 7.5 Uso de $h$\n\n- 7.6 Uso de $r$, $rr$\n\n- 7.7 Acentos\n\n- 7.8 Puntuación\n\n- 7.9 Mayúsculas\n## Matemáticas\n### 1. Operaciones con números reales, complejos y expresiones algebraicas\n#### 1.1 Números reales\n### 1.1.1 Suma y resta\n### 1.1.2 Multiplicación y división\n### 1.1.3 Raíces y potencias con exponente racional\n#### 1.2 Números complejos\n### 1.2.1 Suma y resta\n### 1.2.2 Multiplicación\n#### 1.3 Expresiones algebraicas\n### 1.3.1 Suma y resta\n### 1.3.2 Multiplicación y división\n### 1.3.3 Raíces y potencias con exponente racional\n### 1.3.4 Operaciones con radicales\n### 2. Productos notables y factorización\n#### 2.1 Binomio de Newton $(a+b)^n$, $n \\in \\mathbb{N}$\n#### 2.2 Teorema del residuo y del factor\n#### 2.3 Simplificación de fracciones algebraicas\n#### 2.4 Operaciones con fracciones algebraicas\n### 3. Ecuaciones\n#### 3.1 Ecuación, identidad y propiedades de la igualdad\n#### 3.2 Ecuaciones de primer grado\n#### 3.3 Ecuaciones de segundo grado\n### 4. Desigualdades\n#### 4.1 Desigualdad de primer grado en una variable y sus propiedades\n### 5. Sistemas de ecuaciones\n#### 5.1 Sistemas de dos ecuaciones lineales con dos incógnitas\n### 5.1.1 Métodos de solución\n#### 5.2 Sistemas de tres ecuaciones lineales con tres incógnitas\n### 5.2.1 Métodos de solución (Regla de Cramer)",
+   "id": "f0001"
+  },
+  {
+   "materia": "Matemáticas",
+   "tema_id": "t01",
+   "pag_ini": 18,
+   "pag_fin": 18,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n## 6. Funciones algebraicas\n\n- Dominio, contradominio y regla de correspondencia\n\n- Rango o imagen\n\n- Gráfica\n\n- Implícitas y explícitas\n\n- Crecientes y decrecientes\n\n- Continuas y discontinuas\n\n- Álgebra de funciones\n## 7. Trigonometría\n### 7.1 Trigonometría básica\n\n- Medida de un ángulo (conversión de grados a radianes y de radianes a grados)\n\n- Razones trigonométricas\n\n- Resolución de triángulos rectángulos\n\n- Ley de los Senos y Ley de los Cosenos\n\n- Resolución de triángulos oblicuángulos\n\n- Razones trigonométricas para un ángulo en cualquier cuadrante. Fórmulas de reducción\n### 7.2 Funciones trigonométricas\n\n- El círculo trigonométrico\n\n- Funciones trigonométricas directas\n - Dominio y rango\n - Periodo y amplitud\n - Desfasamiento\n - Asintotas de la gráfica\n## 8. Funciones exponenciales y logarítmicas\n\n- Dominio y rango\n\n- Gráficas y asintotas\n## 9. Recta\n\n- Distancia entre dos puntos\n\n- Coordenadas de un punto que divide a un segmento de acuerdo con una razón dada\n\n- Pendiente de una recta\n\n- Formas de la ecuación de la recta y su gráfica\n\n- Condiciones de paralelismo y perpendicularidad\n\n- Distancia de un punto a una recta\n\n- Ecuaciones de las medianas, mediatrices y alturas de un triángulo. Puntos de intersección (ortocentro, circuncentro y baricentro)\n## 10. Circunferencia\n\n- Circunferencia como lugar geométrico\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias",
+   "id": "f0002"
+  },
+  {
+   "materia": "Matemáticas",
+   "tema_id": "t01",
+   "pag_ini": 19,
+   "pag_fin": 19,
+   "texto": "# Temas fundamentales\n\n- 10.2 Formas ordinaria (canónica) y general de la ecuación de la circunferencia con centro en el origen\n\n- 10.3 Ecuación de la circunferencia con centro en $(h, k)$ en las formas ordinaria y general\n\n- 10.4 Elementos de una circunferencia\n## 11. Parábola\n\n- 11.1 Parábola como lugar geométrico\n\n- 11.2 Formas ordinaria y general de la ecuación de la parábola cuando el vértice está en el origen y el eje focal coincide con alguno de los ejes coordenados\n\n- 11.3 Formas ordinaria y general de la ecuación de la parábola cuando el vértice está en un punto cualquiera del plano y eje focal paralelo a alguno de los ejes coordenados\n\n- 11.4 Elementos de una parábola\n## 12. Elipse\n\n- 12.1 Elipse como lugar geométrico\n\n- 12.2 Relación entre los parámetros $a$, $b$ y $c$\n\n- 12.3 Formas ordinaria y general de la ecuación de la elipse con centro en el origen y eje focal sobre alguno de los ejes coordenados\n\n- 12.4 Formas ordinaria y general de la ecuación de la elipse con centro fuera del origen y eje focal paralelo a alguno de los ejes coordenados\n\n- 12.5 Elementos de una elipse\n## 13. Hipérbola\n\n- 13.1 Hipérbola como lugar geométrico\n\n- 13.2 Relación entre los parámetros de la hipérbola $a$, $b$ y $c$\n\n- 13.3 Formas ordinaria y general de la ecuación de la hipérbola con centro en el origen y eje focal sobre alguno de los ejes coordenados\n\n- 13.4 Formas ordinaria y general de la ecuación de la hipérbola con centro fuera del origen y eje focal paralelo a alguno de los ejes coordenados\n\n- 13.5 Elementos de una hipérbola\n## 14. Ecuación general de segundo grado\n\n- 14.1 Las cónicas\n\n- 14.2 Ecuación general de segundo grado\n\n- 14.3 Criterios para identificar a la cónica que representa una ecuación de segundo grado\n\n- 14.4 Traslación de ejes\n## 15. Límites",
+   "id": "f0003"
+  },
+  {
+   "materia": "Matemáticas",
+   "tema_id": "t01",
+   "pag_ini": 19,
+   "pag_fin": 19,
+   "texto": "- 15.1 Concepto intuitivo\n\n- 15.2 Definición formal\n\n- 15.3 Teoremas sobre límites\n\n- 15.4 Obtención de límites\n[Figura o gráfica aquí]",
+   "id": "f0004"
+  },
+  {
+   "materia": "Matemáticas",
+   "tema_id": "t01",
+   "pag_ini": 70,
+   "pag_fin": 70,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n## MATEMÁTICAS\n43. ¿Cuáles de las siguientes regiones del mundo están densamente pobladas?\nI. Este de Europa.\nII. Oeste de Oceanía.\nIII. Este de África.\nIV. Norte de Europa.\nV. Sur de Asia.\nA) III y IV\nB) I y II\nC) III y V\nD) I y V\n44. Países que funcionan como puntos de acceso para que los migrantes que provienen del norte de África logren llegar al territorio europeo.\nA) España, Malta, Italia y Grecia.\nB) España, Francia, Alemania e Italia.\nC) Malta, Francia y Grecia.\nD) Malta, Francia y Alemania.\n45. Conjunto de empresas con pocos competidores a nivel mundial, que controlan en el mercado la producción y venta de uno o varios productos.\nA) Oligopolio.\nB) Monopolio.\nC) Duopolio.\nD) Tripolio.\n46. Países que se independizaron de la Unión de Repúblicas Socialistas Soviéticas.\nA) Suecia, Noruega y Finlandia.\nB) Polonia, República Checa y Hungría.\nC) Rumania, Bulgaria y Albania.\nD) Letonia, Ucrania y Georgia.\n47. Un auto viaja $48\\frac{2}{5}$ Km con $5\\frac{1}{2}$ L de gasolina. ¿De cuánto fue su rendimiento, en $\\frac{\\text{Km}}{\\text{L}}$?\nA) 8.8\nB) 8.9\nC) 9.7\nD) 9.8\n48. ¿Qué resulta al simplificar la expresión $\\sqrt[3]{8x^3y^6}$?\nA) $8xy^2$\nB) $2x^6y^9$\nC) $2xy^2$\nD) $8x^9y^{18}$\n49. Desarrolla el siguiente binomio. $(x-y)^2$\nA) $x^2 - y^2$\nB) $x^2 - xy + y^2$\nC) $x^2 - 2xy + y^2$\nD) $x^2 + 2xy + y^2$\n50. Al simplificar $\\frac{x^2-5x+6}{2ax-6a}$ se obtiene\nA) $\\frac{(x-2)(x-3)}{2a}$\nB) $\\frac{(x-3)}{2a(x-2)}$\nC) $\\frac{(x-2)}{2a}$\nD) $\\frac{(x-2)(x+3)}{2a}$\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias 68 Código de aplicación 15211",
+   "id": "f0005"
+  },
+  {
+   "materia": "Matemáticas",
+   "tema_id": "t01",
+   "pag_ini": 71,
+   "pag_fin": 71,
+   "texto": "# Examen muestra\n51. La expresión $2x + 3 = 7$ es una \nA) inecuación. \nB) desigualdad. \nC) ecuación. \nD) identidad. \n52. Al resolver $3x + 2 = 4$, ¿cuál es el valor de $x$? \nA) $x = \\frac{2}{3}$ \nB) $x = \\frac{3}{6}$ \nC) $x = \\frac{3}{2}$ \nD) $x = \\frac{6}{3}$ \n53. Al resolver $-2x + 6 \\geq 16$, ¿cuál es el valor de $x$? \nA) $x < -5$ \nB) $x \\geq 5$ \nC) $x \\leq -5$ \nD) $x > 5$ \n54. A partir del siguiente sistema de ecuaciones obtén el valor de $x$. \n$5x - 4y = 19$ \n$7x + 3y = 18$ \nA) $x = -3$ \nB) $x = -1$ \nC) $x = 1$ \nD) $x = 3$ \n55. ¿Cuál de las siguientes funciones tienen un comportamiento creciente? \nA) $f(x) = -3x$ \nB) $f(x) = 3^{-x}$ \nC) $f(x) = \\frac{3}{x}$ \nD) $f(x) = x^3$ \n56. A cuánto equivale $45^\\circ$ en radianes. \nA) $\\frac{1}{4}\\pi$ \nB) $\\frac{2}{3}\\pi$ \nC) $\\frac{3}{4}\\pi$ \nD) $\\frac{4}{3}\\pi$ \n57. Selecciona la función que tiene un desplazamiento de fase de $\\pi$ unidades a la derecha. \nA) $f(x) = \\text{sen}(\\pi x)$ \nB) $f(x) = \\text{sen}(x + \\pi)$ \nC) $f(x) = \\text{sen}(x - \\pi)$ \nD) $f(x) = \\pi \\text{sen}(x)$ \n58. ¿Cuál es el dominio de la siguiente función? \n$f(x) = \\log(x - 1)$ \nA) $x \\leq 1$ \nB) $x < 1$ \nC) $x > 1$ \nD) $x \\geq 1$ \n69 Código de aplicación 15211",
+   "id": "f0006"
+  },
+  {
+   "materia": "Matemáticas",
+   "tema_id": "t01",
+   "pag_ini": 72,
+   "pag_fin": 72,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n59. Encuentra las coordenadas del punto medio entre los puntos P (0, 2) y Q (4, 6). \nA) (2, 3) \nB) (2, 4) \nC) (1, 4) \nD) (1, 5)\n[Gráfica con ejes x e y marcados de -8 a 8, puntos P(0,2), Q(4,6), R(-4,-6), S(-2,-2), T(2,2), U(6,8), V(8,10); recta que pasa por P y Q; otra recta perpendicular que pasa por Q₁(0,0) y Q₂]\n60. En la siguiente gráfica se observa la recta que va de P₁ a P₂. Los puntos por donde pasa una recta perpendicular a esta son Q₁ (0, 0) y \nA) Q₂ (-2, -3) \nB) Q₂ (-2, 1) \nC) Q₂ (1, -3) \nD) Q₂ (1, 3)\n61. Un triángulo está conformado por los vértices P (-7, 1), Q (9, 3) y R (3, 5), ¿cuál es la ecuación de la mediana que pasa por el vértice P? \nA) x - 8y + 15 = 0 \nB) 3x + 13y - 34 = 0 \nC) 3x - y + 22 = 0 \nD) 2x - 5y + 19 = 0\n62. ¿Cuál de las siguientes circunferencias tiene radio igual a 3? \nA) x² + y² - 2x - 6y + 1 = 0 \nB) x² + y² - 6x + 9y + 1 = 0 \nC) x² + y² - 4x + 2y + 4 = 0 \nD) x² + y² - 4x - 2y + 4 = 0\n63. La ecuación de la parábola cuyo eje focal es el eje y, con el parámetro p = -5 y vértice en el origen es \nA) x² - 20x = 0 \nB) y² - 20x = 0 \nC) y² + 20x = 0 \nD) x² + 20y = 0\n64. Determina la expresión algebraica que cumplen las coordenadas de los puntos P (x, y), si la suma de sus distancias a los puntos F₁ (0, -2) y F₂ (0, 2) es igual a 8. \nA) 3x² + 4y² - 48 = 0 \nB) 4x² + 3y² - 48 = 0 \nC) 16x² + 12y² - 19 = 0 \nD) 12x² + 16y² - 19 = 0\n65. La ecuación de la hipérbola centrada en el origen con lado recto igual a 10 y vértice en V (0, -9) es \nA) 9x² - 5y² = 405 \nB) 5y² - 9x² = 405 \nC) 9x² - 10y² = 90 \nD) 10x² - 9y² = 90\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías \nCódigo de aplicación 15211",
+   "id": "f0007"
+  },
+  {
+   "materia": "Matemáticas",
+   "tema_id": "t01",
+   "pag_ini": 73,
+   "pag_fin": 73,
+   "texto": "# Examen muestra\n66. A partir de la siguiente ecuación de segundo grado determina el criterio utilizado para representar una elipse.\n$Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$\nA) $C^2 - 4AB < 0$\nB) $B^2 - 4AC > 0$\nC) $C^2 - 4AB > 0$\nD) $B^2 - 4AC < 0$\n67. La función $f(x) = \\sqrt{\\frac{x}{4-x}}$, ¿en qué intervalo es continua?\nA) $[0, \\infty)$\nB) $[0, 4)$\nC) $(-\\infty, 4)$\nD) $[0, 4]$\n68. La función $f(x) = |x|$ es derivable en todo punto de su dominio, excepto en\nA) $-2$\nB) $-1$\nC) $0$\nD) $2$\n69. La pendiente de la tangente a la curva $f(x) = e^{3x}$ en el punto $P(0, 1)$ es igual a\nA) $0$\nB) $1$\nC) $2$\nD) $3$\n70. El punto máximo de $y = \\text{sen}(x)$ en el intervalo $(-\\infty, \\infty)$ es\nA) $1$\nB) $\\frac{\\sqrt{3}}{2}$\nC) $\\frac{1}{2}$\nD) $0$\n71. La $\\int (2x-1)^3 dx$ es igual a\nA) $\\frac{(2x-1)^4}{8} + C$\nB) $\\frac{(2x-1)^4}{4} + C$\nC) $\\frac{(2x-1)^2}{2} + C$\nD) $\\frac{(2x-1)^2}{6} + C$\n72. Si $\\int_a^b f(x) dx = \\frac{5}{2}$ y $\\int_a^b g(x) dx = \\frac{4}{3}$ entonces, el área bajo la curva $I = \\left[ \\int_a^b f(x) - \\int_a^b g(x) \\right] dx$ es igual a\nA) $-\\frac{7}{6}$\nB) $-\\frac{6}{7}$\nC) $\\frac{6}{7}$\nD) $\\frac{7}{6}$\n71. La $\\int (2x-1)^3 dx$ es igual a\nA) $\\frac{(2x-1)^4}{8} + C$\nB) $\\frac{(2x-1)^4}{4} + C$\nC) $\\frac{(2x-1)^2}{2} + C$\nD) $\\frac{(2x-1)^2}{6} + C$\n72. Si $\\int_a^b f(x) dx = \\frac{5}{2}$ y $\\int_a^b g(x) dx = \\frac{4}{3}$ entonces, el área bajo la curva $I = \\left[ \\int_a^b f(x) - \\int_a^b g(x) \\right] dx$ es igual a\nA) $-\\frac{7}{6}$\nB) $-\\frac{6}{7}$\nC) $\\frac{6}{7}$\nD) $\\frac{7}{6}$",
+   "id": "f0008"
+  },
+  {
+   "materia": "Física",
+   "tema_id": "t01",
+   "pag_ini": 20,
+   "pag_fin": 20,
+   "texto": "Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n15.5 Formas indeterminadas\n15.6 Continuidad en un punto y en un intervalo\n16. La derivada\n16.1 Definición de derivada y sus notaciones\n16.2 Obtención de derivadas\n16.3 Regla de la cadena\n16.4 Derivada de funciones implícitas\n16.5 Derivadas sucesivas de una función\n16.6 Interpretación geométrica y física\n16.7 Ecuaciones de la tangente y de la normal a una curva\n16.8 Cálculo de velocidad y aceleración de un móvil\n16.9 Máximos y mínimos relativos de una función\n16.10 Máximos y mínimos absolutos en un intervalo cerrado\n16.11 Puntos de inflexión y de concavidad en una curva\n16.12 Problemas de la vida cotidiana\n17. La integral\n17.1 Función integrable en un intervalo cerrado\n17.2 Teoremas que justifican las propiedades de la integral de una función\n17.3 Integral inmediata\n17.4 Tabla de fórmulas de integración\n17.5 Métodos de integración\n17.6 Integral definida y su notación\nFísica\n1. Cinemática\n1.1 Características de los fenómenos mecánicos\n1.2 Movimiento rectilíneo uniforme\n1.3 Movimiento uniformemente acelerado\n2. Fuerzas, leyes de Newton y Ley de la Gravitación Universal\n2.1 Factores que cambian la estructura o el estado de movimiento de objetos\n2.2 El concepto de fuerza\n2.3 El carácter vectorial de la fuerza\n2.4 Superposición de fuerzas\n2.5 Primera Ley de Newton\n2.6 Segunda Ley de Newton\n2.6.1 Concepto de peso\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 18",
+   "id": "f0009"
+  },
+  {
+   "materia": "Física",
+   "tema_id": "t01",
+   "pag_ini": 21,
+   "pag_fin": 21,
+   "texto": "# Temas fundamentales\n\n- 2.6.2 Concepto de masa\n\n- 2.7 Tercera Ley de Newton\n\n- 2.8 Equilibrio rotacional y traslacional. Fuerza y torca\n\n- 2.9 Ley de la Fuerza en un resorte (Ley de Hooke)\n\n- 2.10 Ley de la Gravitación Universal. Movimiento de planetas\n## 3. Trabajo y leyes de la conservación\n\n- 3.1 Concepto de trabajo mecánico\n\n- 3.2 Concepto de potencia\n\n- 3.3 Energía cinética\n\n- 3.4 Energía potencial\n\n- 3.5 Conservación de la energía mecánica\n\n- 3.6 Conservación del ímpetu (momento)\n\n- 3.7 Colisiones entre partículas en una dimensión\n\n- 3.8 Procesos disipativos (fricción y rozamiento)\n## 4. Termodinámica\n\n- 4.1 Calor y temperatura\n - 4.1.1 Diferencia entre calor y temperatura\n - 4.1.2 Equilibrio térmico\n - 4.1.3 Escalas termométricas absolutas\n - 4.1.4 Conductividad calorífica y capacidad térmica específica\n - 4.1.5 Leyes de la Termodinámica\n\n- 4.2 Teoría Cinética de los Gases\n - 4.2.1 Estructura de la materia (enfoque clásico)\n - 4.2.2 Temperatura según la Teoría Cinética de los Gases\n - 4.2.3 Ecuación de estado de los gases ideales\n## 5. Ondas\n\n- 5.1 Caracterización de ondas mecánicas\n\n- 5.2 Reflexión y refracción de ondas\n\n- 5.3 Difracción e interferencia de ondas\n\n- 5.4 Energía de una onda incidente y de las ondas transmitida y reflejada\n## 6. Electromagnetismo\n\n- 6.1 Efectos cualitativos entre cuerpos cargados eléctricamente\n\n- 6.2 Ley de Coulomb. Campo eléctrico\n\n- 6.3 Ley de Ohm y potencia eléctrica\n\n- 6.4 Circuitos\n - 6.4.1 Circuitos de resistencias\n - 6.4.2 Circuitos de condensadores\n[Figura o gráfica aquí]",
+   "id": "f0010"
+  },
+  {
+   "materia": "Física",
+   "tema_id": "t01",
+   "pag_ini": 22,
+   "pag_fin": 22,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n6.5 Campo magnético \n6.6 Inducción electromagnética \n6.7 Relación entre campo magnético y eléctrico \n6.8 Inducción de campos \n6.9 La luz como onda electromagnética \n6.10 Espectro electromagnético \n6.11 Leyes de Ampere–Maxwell \n6.12 Leyes de Faraday y Henry \n7. Fluidos \n7.1 Fluidos en reposo \n7.1.1 Presión atmosférica \n7.1.2 Principio de Pascal \n7.1.3 Principio de Arquímedes \n7.1.4 Presión hidrostática \n7.1.5 Tensión superficial y capilaridad \n7.2 Fluidos en movimiento \n7.2.1 Ecuación de continuidad \n7.2.2 Ecuación de Bernoulli \n7.2.3 Viscosidad \n8. Óptica \n8.1 Reflexión y refracción de la luz \n8.2 Espejos planos y esféricos \n8.3 Lentes convergentes y divergentes \n8.4 Punto de vista contemporáneo (dualidad) \n8.4.1 Modelo corpuscular \n8.4.2 Modelo ondulatorio \n9. Física contemporánea \n9.1 Estructura atómica de la materia \n9.1.1 Modelos atómicos \n9.1.2 El experimento de Rutherford \n9.1.3 Espectroscopía y el modelo atómico de Bohr \n9.2 Física nuclear \n9.2.1 El descubrimiento de la radiactividad \n9.2.2 Decaimiento radiactivo \n9.2.3 Detectores de radiactividad \n9.2.4 Fisión y fusión nucleares \n9.2.5 Aplicaciones de la radiactividad y la energía nuclear \nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias 20",
+   "id": "f0011"
+  },
+  {
+   "materia": "Física",
+   "tema_id": "t01",
+   "pag_ini": 63,
+   "pag_fin": 63,
+   "texto": "# FÍSICA\n1. El desplazamiento de un ferrocarril se describe en la siguiente gráfica (posición x – tiempo t). A partir de los datos mostrados se puede deducir que el movimiento es rectilíneo con [gráfico: línea recta ascendente desde (0,0) hasta (0.4,25)]\nA) aceleración constante.\nB) aceleración variable.\nC) velocidad constante.\nD) velocidad variable.\n2. En el análisis del movimiento de un velocista, se observa que pasa de $0$ a $1.6 \\frac{m}{s}$ en la primera zancada, alcanza los $3.2 \\frac{m}{s}$ en la segunda y en la tercer logra $4.8 \\frac{m}{s}$. Si cada zancada la realizó en $0.8 s$, ¿cuál fue su aceleración media?\nA) $1.6 \\frac{m}{s^2}$\nB) $4.0 \\frac{m}{s^2}$\nC) $6.0 \\frac{m}{s^2}$\nD) $2.0 \\frac{m}{s^2}$\n3. Con base en el siguiente sistema de vectores, indica la magnitud del vector resultante en N. [gráfico: tres vectores desde el origen con ángulos 30°, 45° y 75° respecto al eje x positivo; magnitudes 8N, 10N y 9N respectivamente]\n| Ángulo | Seno | Coseno |\nA) $\\sqrt{75.8}$\nB) $\\sqrt{23.8}$\nC) $\\sqrt{650}$\nD) $\\sqrt{88.7}$\n4. ¿Cuál de las siguientes frases está relacionada con la primera Ley de Newton?\nA) Para mantener la velocidad constante se requiere aplicar una fuerza constante.\nB) A toda fuerza de acción le corresponde otra de reacción.\nC) La aceleración tiene la misma dirección que la fuerza aplicada.\nD) Si la fuerza neta aplicada es cero entonces la velocidad es constante.\n61 Código de aplicación 15211",
+   "id": "f0012"
+  },
+  {
+   "materia": "Física",
+   "tema_id": "t05",
+   "pag_ini": 64,
+   "pag_fin": 64,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n5. Un objeto se suelta desde el reposo a una altura $H$ sobre el suelo. Determina la relación matemática que permita obtener la rapidez que tendrá el objeto al momento que ha caído una cierta distancia $h$.\nA) $v = (2gh)^{\\frac{1}{2}}$\nB) $v = [2g(H-h)]^{\\frac{1}{2}}$\nC) $v = (2gH)^{\\frac{1}{2}}$\nD) $v = [2g(h-H)]^{\\frac{1}{2}}$\n6. Un balín X de masa igual a 200 g rueda con velocidad $V$, con fricción despreciable y en posición horizontal sobre un riel recto. Otro balín Y de masa igual a 400 g rueda con velocidad $-V$ sobre el mismo riel, pero en sentido contrario (ver figura). ¿Cuál será la velocidad del balín X después del choque totalmente elástico, si Y queda inmóvil?\nConsidera:\nHay conservación de energía e ímpetu.\nLos balines se comportan como partículas.\n[Figura: Dos círculos etiquetados X y Y sobre una línea horizontal con flechas indicando dirección de desplazamiento]\nA) $V_x = 0$\nB) $V_x = -0.5 \\ V$\nC) $V_x = -V$\nD) $V_x = -0.25 \\ V$\n7. Un termómetro de gas a volumen constante es usado para medir la temperatura de un objeto. Cuando el termómetro está en contacto con el punto triple del agua (273.17 K), la presión en el termómetro es 8,500 X $10^4$ Pa. Cuando éste entra en contacto con otro objeto la presión es de 9,650 X $10^4$ Pa. ¿Cuál es la temperatura del objeto?\nConsidera:\nEl gas del termómetro se comporta como un gas ideal.\nA) 683 K\nB) 310 K\nC) 410 K\nD) 241 K\n8. En una receta se indica que la cocción de un platillo deberá ser a 220° C, ¿a cuántos °F equivalen?\nA) 454 °F\nB) 493 °F\nC) 428 °F\nD) 104 °F\n9. Se tienen dos recipientes iguales P y Q. P tiene el doble de gas que Q. En Q las partículas del gas se mueven más rápido, debido a que la\nA) temperatura del gas del recipiente P es mayor que la del Q.\nB) temperatura del gas del recipiente Q es mayor que la del P.\nC) presión interna del gas en el recipiente Q es menor que la del P.\nD) presión interna ejercida dentro de ambos recipientes es la misma.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 62 Código de aplicación 15211",
+   "id": "f0013"
+  },
+  {
+   "materia": "Física",
+   "tema_id": "t10",
+   "pag_ini": 65,
+   "pag_fin": 65,
+   "texto": "# Examen muestra\n10. Calcula la frecuencia de una luz de color rojo con una velocidad de $300,000 \\frac{\\text{km}}{\\text{s}}$ y una longitud de onda de $7 \\times 10^{-7} \\text{ m}$.\nA) $2.33 \\times 10^{-15} \\text{ Hz}$\nB) $2.10 \\times 10^{2} \\text{ Hz}$\nC) $4.76 \\times 10^{-3} \\text{ Hz}$\nD) $4.28 \\times 10^{14} \\text{ Hz}$\n11. Para explicar la interferencia constructiva o destructiva de dos ondas, se debe considerar ______ ambas ondas.\nA) la frecuencia entre\nB) la superposición entre\nC) que sean longitudinales\nD) que sean transversales\n[Figura: Un círculo con una carga +Q en el centro y 12 cargas +q distribuidas uniformemente sobre su perímetro]\n12. Una carga $+Q$ se encuentra en el centro de un círculo y sobre el perímetro, a una distancia $R$ están situadas 12 cargas $+q$ uniformemente distribuidas, como lo muestra la figura.\n¿Cuál es la fuerza neta que experimenta $+Q$ debida a las 12 cargas $+q$?\nA) $0F \\text{ N}$\nB) $3F \\text{ N}$\nC) $6F \\text{ N}$\nD) $9F \\text{ N}$\n13. Determina la resistencia total del circuito que se representa en la imagen.\n[Figura: Un circuito eléctrico con una batería de 6V, un resistor R1=2Ω en serie y dos resistores R2=4Ω y R3=6Ω en paralelo]\nA) $2.41 \\text{ } \\Omega$\nB) $4.4 \\text{ } \\Omega$\nC) $12 \\text{ } \\Omega$\nD) $1.90 \\text{ } \\Omega$\n63 Código de aplicación 15211",
+   "id": "f0014"
+  },
+  {
+   "materia": "Español",
+   "tema_id": null,
+   "pag_ini": 74,
+   "pag_fin": 74,
+   "texto": "# ESPAÑOL\n73. Elige la función de la lengua que predomina en el siguiente fragmento.\nNuestras madres eran muy amigas.\nNos llevaban juntas a la Alameda y a Chapultepec.\nA) Fática.\nB) Apelativa.\nC) Poética.\nD) Referencial.\n74. En el siguiente enunciado se ejemplifica la función _______ de la lengua.\nContra el silencio y el bullicio inventó\nla palabra, libertad que se inventa y\nme inventa cada día.\nA) referencial\nB) emotiva\nC) fática\nD) poética\n75. Identifica la forma del discurso que predomina en el siguiente párrafo.\nLos primeros prototipos de los platos biodegradables eran de piedra caliza, fécula de papa y papel reciclado, pero se fue perfeccionando la idea hasta que se logró una mezcla de almidón de papa, agua y un polímero orgánico.\nA) Argumentación.\nB) Narración.\nC) Exposición.\nD) Descripción.\n76. ¿Qué forma del discurso predomina en el siguiente párrafo?\nSi bien la educación básica no alcanza una cobertura universal en los estratos de menores ingresos, debe ponerse énfasis en los aspectos de calidad y equidad, otorgando mayores oportunidades educativas a los niños, niñas y adolescentes de los estratos bajos y medios. Ello implica dar continuidad al proceso educativo, mejorar la eficiencia interna del sistema —reduciendo el ingreso tardío y la reprobación—, y llevar a cabo políticas tendientes a aumentar la educación secundaria.\nA) Narración.\nB) Exposición.\nC) Argumentación.\nD) Descripción.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 72 Código de aplicación 15211",
+   "id": "f0015"
+  },
+  {
+   "materia": "Español",
+   "tema_id": null,
+   "pag_ini": 75,
+   "pag_fin": 75,
+   "texto": "# Examen muestra\n## Lee el siguiente texto y contesta de la pregunta 77 a la 81.\n### El misterio de las joyas de concha\nAl igual que la turquesa, las plumas de aves exóticas y el oro, la concha (lo que conocemos como concha de mar) era un material precioso en el México prehispánico (anterior a la conquista y colonización españolas). Así lo prueban los cientos de piezas elaboradas con diversos tipos de conchas recuperadas en las distintas excavaciones a lo largo de todo el país: solo en las excavaciones que se realizan desde 1978 en la zona arqueológica del Templo Mayor de Tenochtitlán se han recuperado más de 2,300 objetos hechos con concha. Las piezas, que han ido apareciendo en diferentes excavaciones, eran depositadas en las tumbas como ofrendas funerarias para recrear el inframundo acuático.\nPara los mexicas, así como para las diversas culturas de Mesoamérica, la concha tenía una connotación sagrada, pues al ser un elemento acuático se asociaba con ese líquido esencial en el desarrollo de la vida. Además, por lo difícil que resultaba su obtención, era considerada un material de lujo, al que, por ejemplo, en Tenochtitlán, solo tenía acceso la clase gobernante.\nEl arqueólogo Adrián Velázquez Castro busca desde hace quince años las huellas de las herramientas empleadas por los artesanos prehispánicos en la elaboración de los objetos de concha. Y es que, a pesar de la gran cantidad de piezas recuperadas, no se han encontrado hasta ahora en la zona del Templo Mayor de Tenochtitlán restos de ningún taller o del área de producción de estos adornos.",
+   "id": "f0016"
+  },
+  {
+   "materia": "Español",
+   "tema_id": null,
+   "pag_ini": 75,
+   "pag_fin": 75,
+   "texto": "Velázquez empezó a trabajar en la clasificación de la colección de objetos de concha del Templo Mayor, pero su interés por conocer las formas de elaboración de estas piezas lo llevó a crear un proyecto de arqueología experimental que se convertiría, con el tiempo, en un taller de fabricación de la concha. Con este taller se pretende conocer, mediante la reconstrucción de las piezas antiguas con conchas modernas, las técnicas\n[Figura: No hay figura o gráfica en esta página]\ncon las que se trabajó este material en la época prehispánica. Gracias al taller se ha podido saber, por ejemplo, que la producción del Templo Mayor fue muy estandarizada (se utilizaron la misma técnica y los mismos materiales), fue controlada por la clase gobernante y estuvo enfocada, casi exclusivamente, a la creación de objetos ornamentales.\nAl principio el taller se limitó a estudiar la colección de objetos de concha del Templo Mayor, pero poco a poco se extendió, y ya lleva realizados más de setecientos experimentos con otros objetos de concha del México prehispánico. «En gran parte gracias al trabajo de estudiantes de arqueología, tenemos ya un buen número de colecciones estudiadas, que van desde el norte de México hasta la zona maya, desde las etapas más tempranas, durante el periodo formativo, hasta el posclásico tardío, con la conquista española», comenta Adrián Velázquez Castro.\nEl Universal\n**77.** La idea principal del texto es que \nA) la concha fue un material precioso y lujoso para las culturas prehispánicas. \nB) el taller ha trabajado con distintas muestras de conchas prehispánicas. \nC) la arqueología estudia las manifestaciones culturales antiguas. \nD) el trabajo de los estudiantes ha contribuido a obtener información veraz.\n73 | Código de aplicación 15211",
+   "id": "f0017"
+  },
+  {
+   "materia": "Español",
+   "tema_id": "t01",
+   "pag_ini": 76,
+   "pag_fin": 76,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n78. La frase *inframundo acuático* se refiere a que _______ en el mundo de los muertos.\nA) el elemento fuego no es predominante \nB) el ser es sagrado \nC) existe el agua como expresión de vida \nD) hay ríos y lagos \n79. A partir del texto se infiere que la concha de mar tiene las siguientes características.\nA) Moldeables y duraderas. \nB) Maleables y efímeras. \nC) Lujosas y endebles. \nD) Exóticas e inefables. \n80. ¿Cuál es el interés del arqueólogo Adrián Velázquez Castro al crear el taller de fabricación de la concha?\nA) Dar a conocer los oficios prehispánicos. \nB) Continuar con la tradición mexicana. \nC) Perfeccionar el trabajo manual indígena. \nD) Rescatar la manufactura precolombina. \n81. ¿Cuál es la intención del autor al escribir este texto?\nA) Comparar los materiales usados por las culturas prehispánicas. \nB) Crear un taller para la fabricación de la concha de mar. \nC) Divulgar los avances arqueológicos sobre las culturas prehispánicas. \nD) Revelar el misterio de las joyas de la concha de mar. \n82. Identifica el objeto directo del siguiente párrafo.\nFue al minuto 20 cuando se abrió el marcador: en un tiro de esquina, la pelota le llegó a Ernesto Sánchez, quien conectó un fuerte disparo que se anidó en la red.\nA) en un tiro de esquina \nB) en la red \nC) un fuerte disparo \nD) al minuto 20 \n83. Identifica la opción que contenga los objetos circunstanciales de la siguiente oración.\nAnoche, la luna llena se veía increíble.\nA) anoche – llena \nB) anoche – increíble \nC) llena – increíble \nD) luna – llena \nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias 74 Código de aplicación 15211",
+   "id": "f0018"
+  },
+  {
+   "materia": "Español",
+   "tema_id": "t03",
+   "pag_ini": 77,
+   "pag_fin": 77,
+   "texto": "# Examen muestra\n84. Selecciona la opción que presenta una redacción adecuada.\n\n- A) En la reunión se abordarán tres asuntos: el diseño de un manual de operaciones; el seguimiento a los pedidos de los nuevos clientes; buscar proveedores más cumplidos; y también se harán propuestas para abrir nuevas sucursales.\n\n- B) En la reunión se abordarán tres asuntos: el diseño de un manual de operaciones; el seguimiento a los pedidos de los nuevos clientes y la búsqueda de proveedores más cumplidos. También se harán propuestas para abrir nuevas sucursales.\n\n- C) En la reunión se abordarán tres asuntos: diseñar un manual de operaciones; el seguimiento a los pedidos de los nuevos clientes; y buscar proveedores más cumplidos. También se harán propuestas para abrir nuevas sucursales.\n\n- D) En la reunión se abordarán tres asuntos: cómo diseñar un manual de operaciones; el seguimiento a los pedidos de los nuevos clientes y la búsqueda de proveedores más cumplidos. También, se harán propuestas para abrir nuevas sucursales.\n85. Elige el párrafo con la redacción apropiada.\n\n- A) Cuentan que en éste año hubieron muchos damnificados a consecuencia de las inundaciones.\n\n- B) Afirmaron que éste año habían muchos damnificados a consecuencia de las inundaciones.\n\n- C) Se afirmó que en este año hubieron muchos damnificados a consecuencia de las inundaciones.",
+   "id": "f0019"
+  },
+  {
+   "materia": "Español",
+   "tema_id": "t03",
+   "pag_ini": 77,
+   "pag_fin": 77,
+   "texto": "- D) Según los últimos datos, en este año ha habido muchos damnificados a consecuencia de las inundaciones.\n86. Selecciona el grupo de conectores que permite la coherencia del siguiente fragmento.\nEl Banco de México ya es autónomo _______ debe seguir siéndolo. El Congreso debe preocuparse por establecer la relación jurídica y política con esa institución, _______ su operación no esté disociada de los mecanismos de representación _______ son inherentes a la función pública.\n\n- A) por lo que – así – por ende\n\n- B) por ello – dado que – los cuales\n\n- C) así que – para que – pues\n\n- D) y – de modo que – que\n87. Frase que completa la siguiente analogía.\nLa hélice es al helicóptero lo que\n\n- A) los bigotes son al gato.\n\n- B) los cuernos son al ciervo.\n\n- C) las patas son a la jirafa.\n\n- D) las alas son al colibrí.\n75 Código de aplicación 15211",
+   "id": "f0020"
+  },
+  {
+   "materia": "Español",
+   "tema_id": "t03",
+   "pag_ini": 78,
+   "pag_fin": 78,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n88. Selecciona la opción que contenga el antónimo de la palabra BIZARRO.\nA) Audaz.\nB) Valiente.\nC) Normal.\nD) Pusilánime.\n91. Son estructuras presentes en la mitocondria.\nA) Matriz, crestas y membrana externa.\nB) Crestas, estroma y tilacoides.\nC) Crestas, gránulos de almidón y estroma.\nD) Membrana externa, matriz y tilacoides.\n92. Biocatalizadores que en el mundo vivo aceleran o retardan las velocidades de cualquier reacción química.\nA) Enzimas.\nB) Proteínas.\nC) Vitaminas.\nD) Carbohidratos.\n93. Productos finales fabricados durante la fase oscura de la fotosíntesis.\nA) Sacarosa y almidón.\nB) Sacarosa y ATP.\nC) Almidón y NADPH.\nD) Almidón y ATP.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias 76 Código de aplicación 15211",
+   "id": "f0021"
+  },
+  {
+   "materia": "Español",
+   "tema_id": "t03",
+   "pag_ini": 79,
+   "pag_fin": 79,
+   "texto": "# Examen muestra\n94. Relaciona las fases del ciclo celular con los procesos que ocurren en cada una de ellas.\nFases\nI. Mitosis.\nII. Interfase.\nProcesos\na. Duplicación del ADN.\nb. Crecimiento de la célula.\nc. Síntesis de proteínas.\nd. División celular.\nA) I: a – II: b, c, d\nB) I: d – II: a, b, c\nC) I: c, d – II: a, b\nD) I: b, c – II: a, d\n95. Etapa de la meiosis en la cual las cromátidas hermanas se separan de forma aleatoria hacia los polos del huso.\nA) Anafase II.\nB) Metafase I.\nC) Telfase II.\nD) Anafase I.\n96. Resultado de la cruza de una planta heterocigota de flores púrpuras y una homocigota de flores blancas, siendo púrpura el carácter dominante.\nA) 50 % púrpuras y 50 % blancas.\nB) 100 % blancas.\nC) 100 % púrpuras.\nD) 75 % púrpuras y 25 % blancas.\n97. La Teoría Quimiosintética formulada por Alexander Ivanovich Oparin y John Burdon Sanderson Haldane permitió\nA) el descubrimiento de la estructura tridimensional de los ácidos nucleicos.\nB) la apertura de un nuevo campo de conocimiento, la Biología Celular.\nC) comprobar de manera experimental que la materia orgánica evolucionó a partir de moléculas simples.\nD) demostrar la evolución biológica de las células eucariotes.\n98. Clasificación de los organismos de acuerdo con su similitud y origen evolutivo.\nA) Taxonomía.\nB) Ontogenia.\nC) Paleontología.\nD) Ecología.\n99. Conjunto de organismos de la misma especie que comparten una misma área geográfica y se reproducen entre sí.\nA) Población.\nB) Ecosistema.\nC) Bioma.\nD) Comunidad.\n100. Forman el primer eslabón en una cadena alimenticia.\nA) Productores.\nB) Consumidores.\nC) Descomponedores.\nD) Depredadores.\n77 Código de aplicación 15211",
+   "id": "f0022"
+  },
+  {
+   "materia": "Química",
+   "tema_id": "t01",
+   "pag_ini": 23,
+   "pag_fin": 23,
+   "texto": "# Temas fundamentales\n9.3 Otras formas de energía\n## Química\n### 1. Temas básicos\n\n- Sustancias químicas\n - Sustancias puras: elemento y compuesto\n - Mezclas: homogéneas y heterogéneas\n\n- Estructura atómica\n - Conceptos de átomo, protón, electrón, neutrón, número atómico y masa atómica\n\n- Tabla periódica\n - Clasificación de elementos: metales, no metales y metaloides\n - Regla del octeto de Lewis\n - Propiedades periódicas\n - Electronegatividad y tipos de enlace: iónico y covalente\n\n- Clasificación de los compuestos en óxidos básicos, óxidos ácidos (anhídridos), ácidos, bases y sales\n\n- Mol\n - Concepto\n - Cálculo de masa molar\n### 2. Agua\n\n- Composición del agua y estructura molecular\n - Polaridad y puentes de hidrógeno\n\n- Propiedades físicas: puntos de ebullición y de fusión, capacidad calorífica específica\n\n- Propiedades químicas: tipo de enlace, capacidad (poder) disolvente del agua\n\n- Ácidos y bases\n - Clasificación por su conductividad: fuertes y débiles\n - Diferenciación de las sustancias de acuerdo con su pH\n - Indicadores y pH\n\n- Soluciones o disoluciones\n - Concepto de soluto y disolvente\n\n- Contaminación del agua\n - Principales contaminantes: físicos, químicos y biológicos\n - Fuentes generadoras: industrial, urbana y agrícola\n\n- Importancia y aplicaciones del agua para la humanidad\n\n- Uso responsable y preservación del agua\n### 3. Aire\n\n- ¿Qué es el aire?\n\n- Composición porcentual del aire",
+   "id": "f0023"
+  },
+  {
+   "materia": "Química",
+   "tema_id": "t01",
+   "pag_ini": 68,
+   "pag_fin": 68,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n**26.** La paráfrasis es un proceso de carácter \nA) descriptivo. \nB) argumentativo. \nC) expositivo. \nD) interpretativo. \n## QUÍMICA\nLa tabla periódica de los elementos se encuentra en la página 83.\n**27.** La estructura interna de la materia se encuentra constituida por \nA) mezclas, elementos y compuestos. \nB) iones, moléculas y átomos. \nC) mezclas, átomos y compuestos. \nD) átomos, moléculas y coloides. \n**28.** El átomo de oxígeno tiene ___ protones, ___ electrones y ___ neutrones. \nA) 16, 16, 8 \nB) 8, 8, 8 \nC) 16, 8, 16 \nD) 8, 16, 16 \n**29.** Elementos que tienden a perder sus electrones por poseer bajo potencial de ionización. \nA) Ácidos. \nB) Metales. \nC) Bases. \nD) No metales. \n**30.** Las fórmulas del monóxido de carbono, hidróxido de magnesio y el sulfato de aluminio, respectivamente son \nA) $CO_2$, $MnOH$ y $Al_2(SO_4)_3$ \nB) $CO$, $Mg(OH)_2$ y $Al_2(SO_3)_2$ \nC) $CO_2$, $Mn(OH)_2$ y $AlSO_4$ \nD) $CO$, $Mg(OH)_2$ y $Al_2(SO_4)_3$ \n**31.** ¿Cuánta masa equivale a 0.1 mol de $Na_2SO_4$? \nA) 0.142 g \nB) 1.42 g \nC) 14.2 g \nD) 142 g \n**32.** El soluto de una disolución con pH de 11 es \nA) básico. \nB) un óxido no metálico. \nC) ácido. \nD) un óxido ácido. \n**33.** La estructura angular del agua ayuda a que \nA) sea menos densa en estado líquido que en estado sólido. \nB) la capacidad calorífica que posee sea baja. \nC) sea un buen disolvente de compuestos no polares. \nD) la formación de puentes de hidrógeno se lleve a cabo. \nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías | 66 | Código de aplicación 15211",
+   "id": "f0024"
+  },
+  {
+   "materia": "Biología",
+   "tema_id": "t01",
+   "pag_ini": 24,
+   "pag_fin": 24,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n3.3 Reacciones del oxígeno\n\n- 3.3.1 Reacciones de combustión\n\n- 3.3.2 Formación de óxidos básicos\n\n- 3.3.3 Formación de óxidos ácidos (nitrógeno, azufre y carbono) \n3.4 Reacciones de óxido–reducción \n3.5 Ciclos del oxígeno, nitrógeno y carbono \n3.6 Contaminantes del aire\n\n- 3.6.1 Contaminantes primarios del aire (óxidos de nitrógeno, carbono y azufre, partículas suspendidas e hidrocarburos)\n\n- 3.6.2 Principales fuentes generadoras (industriales, urbanas y agrícolas)\n\n- 3.6.3 Impacto ambiental: inversión térmica y lluvia ácida \n4. Alimentos\n\n- 4.1 Carbohidratos \n - 4.1.1 Estructura \n - 4.1.2 Fuente de energía de disponibilidad inmediata\n\n- 4.2 Lípidos \n - 4.2.1 Estructura \n - 4.2.2 Almacén de energía\n\n- 4.3 Proteínas \n - 4.3.1 Grupos funcionales presentes en aminoácidos \n - 4.3.2 Enlace peptídico\n\n- 4.4 Vitaminas y minerales: fuentes e importancia \n5. La energía y las reacciones químicas\n\n- 5.1 Reacciones químicas endotérmicas y exotérmicas \n## Biología\n### 1. Célula\n\n- 1.1 Teoría Celular \n - 1.1.1 Descubrimiento de las células \n - 1.1.2 Formulación y postulados de la Teoría Celular\n\n- 1.2 Estructura celular \n - 1.2.1 Moléculas orgánicas presentes en las células y su función \n - 1.2.2 Estructura y función de los organelos celulares \n - 1.2.3 Diferencias entre células procarióticas y eucarióticas \n### 2. Metabolismo celular\n\n- 2.1 Anabolismo y catabolismo \n - 2.1.1 Concepto de anabolismo y catabolismo \nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias",
+   "id": "f0025"
+  },
+  {
+   "materia": "Biología",
+   "tema_id": "t07",
+   "pag_ini": 25,
+   "pag_fin": 25,
+   "texto": "# Temas fundamentales\n\n- 2.1.2 Papel de las enzimas y del ATP en el metabolismo\n\n- 2.2 Fotosíntesis\n - 2.2.1 Aspectos generales de la fase luminosa\n - 2.2.2 Aspectos generales de la fase oscura\n - 2.2.3 Importancia\n\n- 2.3 Respiración anaerobia\n - 2.3.1 Aspectos generales de la glucólisis\n - 2.3.2 Fermentación láctica y fermentación alcohólica\n - 2.3.3 Balance energético\n\n- 2.4 Respiración aerobia\n - 2.4.1 Aspectos generales del Ciclo de Krebs\n - 2.4.2 Aspectos generales de la cadena respiratoria\n - 2.4.3 Balance energético\n\n- 3. Reproducción\n - 3.1 Ciclo celular\n - 3.1.1 Fases del ciclo celular\n - 3.1.2 Estructura y funciones del ADN\n - 3.1.3 Estructura y funciones del ARN\n - 3.2 Reproducción celular\n - 3.2.1 Fases e importancia de la mitosis\n - 3.2.2 Fases e importancia de la meiosis\n - 3.3 Reproducción a nivel de organismo\n - 3.3.1 Aspectos generales de la reproducción asexual\n - 3.3.2 Aspectos generales de la reproducción sexual\n\n- 4. Mecanismos de la herencia\n - 4.1 Trabajos de Mendel y sus principios de la herencia\n - 4.2 Teoría cromosómica de la herencia\n - 4.2.1 Formulación de la teoría cromosómica de la herencia\n - 4.2.2 Herencia ligada al sexo\n - 4.2.3 Concepto e importancia de las mutaciones\n - 4.3 Ingeniería genética\n - 4.3.1 Aspectos generales de la tecnología del ADN recombinante y sus aplicaciones\n\n- 5. Evolución\n - 5.1 Teorías para explicar el origen de la vida\n - 5.1.1 Teoría quimiosintética de Oparin-Haldane\n - 5.1.2 Teoría endosimbiótica de Margulis\n - 5.2 Teorías para explicar el proceso evolutivo\n - 5.2.1 Teoría de Lamarck\n[Figura o gráfica descrita en una sola línea]",
+   "id": "f0026"
+  },
+  {
+   "materia": "Literatura",
+   "tema_id": "t01",
+   "pag_ini": 28,
+   "pag_fin": 28,
+   "texto": "Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n3.3 La situación económica\n3.4 La lucha entre federalismo y centralismo\n4. La Reforma liberal y la resistencia de la República (1854 – 1876)\n4.1 La Revolución de Ayutla\n4.2 El Congreso Constituyente y la Constitución de 1857\n4.3 El gobierno de Benito Juárez y las Leyes de Reforma\n4.4 La Intervención Francesa en México y el Imperio de Maximiliano\n4.5 La Restauración de la República: los gobiernos de Benito Juárez y Sebastián Lerdo de Tejada\n5. El Porfiriato (1876 – 1911)\n5.1 Los gobiernos de Porfirio Díaz: el estado liberal oligárquico y la dictadura\n5.2 Los aspectos económicos, sociales y culturales del régimen porfirista\n5.3 Los movimientos de oposición al régimen porfirista\n6. La Revolución Mexicana (1910 – 1920)\n6.1 Los antecedentes de la Revolución Mexicana\n6.2 Las etapas de la lucha armada: maderaismo, constitucionalismo y lucha de facciones\n6.3 El Congreso Constituyente y la Constitución de 1917\n6.4 El gobierno de Venustiano Carranza\n7. La reconstrucción nacional (1920 – 1940)\n7.1 Del caudillismo al presidencialismo\n7.2 El Maximato\n7.3 El Plan Sexenal y el Cardenismo\n8. México contemporáneo (1940 – 2000)\n8.1 Las políticas de Unidad Nacional (1940 – 1952)\n8.2 El desarrollo estabilizador y el \"Milagro Mexicano\" (1952 – 1970)\n8.3 La política del desarrollo compartido (1970 – 1982)\n8.4 La política neoliberal en México y la globalización (1982 – 2000)\nLiteratura\n1. El texto\n1.1 Propiedades del texto: propósito, adecuación, cabalidad, coherencia, organización textual y disposición espacial\n1.2 Relación entre la función lingüística y su organización textual\n1.3 El texto periodístico\n1.3.1 Propósito\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias 26",
+   "id": "f0027"
+  },
+  {
+   "materia": "Literatura",
+   "tema_id": "t08",
+   "pag_ini": 66,
+   "pag_fin": 66,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n### 14. El Principio de Arquímedes se refiere a la\n\n- A) ganancia en fuerza que hay entre dos émbolos de diferente área transversal cuando a uno de ellos se le aplica una fuerza.\n\n- B) velocidad de un fluido que circula a través de un conducto que se va estrechando en su área transversal.\n\n- C) fuerza de empuje hacia arriba que recibe todo objeto que es sumergido total o parcialmente en un fluido.\n\n- D) fuerza que es aplicada en un punto de un fluido y se distribuye uniformemente en todas direcciones.\n### 15. ¿Qué tipo de imagen forma un espejo convexo?\n\n- A) Virtual, derecha y menor que el objeto.\n\n- B) Real, invertida y mayor que el objeto.\n\n- C) Real, invertida y menor que el objeto.\n\n- D) Virtual, derecha y mayor que el objeto.\n### 16. El modelo atómico de Thomson establece que\n\n- A) los electrones son partículas con carga negativa distribuidos uniformemente dentro de un medio homogéneo de carga positiva, haciendo que el átomo sea eléctricamente neutro.\n\n- B) existe un átomo formado por una corteza constituida por electrones que giran alrededor de un núcleo donde se concentra la carga eléctrica positiva y la masa del átomo.\n\n- C) los electrones se encuentran en regiones específicas a diferentes distancias del núcleo, vibrando alrededor de éste como lo hacen los planetas alrededor del Sol.\n\n- D) existe un átomo distinto para cada elemento cuyas masas y tamaños son diferentes, que se pueden combinar en diversas proporciones para formar más de un compuesto.\n## LITERATURA\n### 17. Al escribir un texto es importante tener claro quién será el receptor del mismo. Esta propiedad se conoce como\n\n- A) adecuación.\n\n- B) claridad.\n\n- C) originalidad.",
+   "id": "f0028"
+  },
+  {
+   "materia": "Literatura",
+   "tema_id": "t08",
+   "pag_ini": 66,
+   "pag_fin": 66,
+   "texto": "- D) cohesión.\n### 18. Además del diálogo, dos características del texto dramático son\n\n- A) acotaciones y prescindir de narrador.\n\n- B) descripción y escenografías.\n\n- C) actos y necesitar un narrador.\n\n- D) vestuario y personajes.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias | 64 | Código de aplicación 15211",
+   "id": "f0029"
+  },
+  {
+   "materia": "Literatura",
+   "tema_id": "t08",
+   "pag_ini": 67,
+   "pag_fin": 67,
+   "texto": "# Examen muestra\n19. Selecciona la opción que resume las características de la comedia.\n\n- A) Forma dramática de temática variada en la que los personajes representan las bajas pasiones humanas, y cuyo desenlace, algunas veces, es de carácter alternativo.\n\n- B) Forma dramática de origen griego cuyos personajes viven las adversidades de la vida cotidiana evidenciando las debilidades humanas, su desenlace es feliz.\n\n- C) Género dramático cuyo origen se encuentra en los rituales para el dios Dionisio, sus personajes son aristócratas y cuenta con un final funesto.\n\n- D) Género dramático de origen griego cuyos personajes representan el conflicto entre dioses y los hombres; su final puede ser feliz.\n20. Elige la opción que incluye dos características del poema lírico.\n\n- I. Presenta hazañas de guerra.\n\n- II. Objetividad.\n\n- III. Subjetividad.\n\n- IV. Presenta personajes nobles.\n\n- V. Introspección.\n\n- A) I y V\n\n- B) II y IV\n\n- C) III y V\n\n- D) I y II\n21. Género literario que aborda asuntos heroicos, sus personajes se inspiran en figuras históricas y simbolizan valores universales de la colectividad.\n\n- A) Lírico.\n\n- B) Épico.\n\n- C) Dramático.\n\n- D) Narrativo.\n22. Los autores que conforman una corriente literaria\n\n- A) comparten características en cuanto a su forma de escribir y el interés por desarrollar temas similares; además, viven en una misma época.\n\n- B) heredan el estilo de quienes los precedieron, comparten una forma de escribir y abordan un género determinado, como la dramaturgia o la novela.\n\n- C) heredan el estilo de quienes los precedieron, comparten una forma de escribir y muestran interés por desarrollar temas similares.",
+   "id": "f0030"
+  },
+  {
+   "materia": "Literatura",
+   "tema_id": "t08",
+   "pag_ini": 67,
+   "pag_fin": 67,
+   "texto": "- D) abordan un género determinado, como la dramaturgia o la novela, comparten el interés por desarrollar temas similares y viven en una misma época.\n23. Autor representativo del llamado \"Realismo Mágico\".\n\n- A) Julio Cortázar.\n\n- B) José Agustín.\n\n- C) Horacio Quiroga.\n\n- D) Rafael F. Muñoz.\n24. Narración breve que da forma a las fantasías del ser humano.\n\n- A) Crónica.\n\n- B) Comedia.\n\n- C) Novela.\n\n- D) Cuento.\n25. La novela pertenece al género _______ está escrita en _______ y suele tener una estructura _______.\n\n- A) narrativo – prosa – compleja\n\n- B) épico – verso – complicada\n\n- C) dramático – verso – escueta\n\n- D) lírico – prosa – simple\n65 Código de aplicación 15211",
+   "id": "f0031"
+  },
+  {
+   "materia": "Historia Universal",
+   "tema_id": "t01",
+   "pag_ini": 26,
+   "pag_fin": 26,
+   "texto": "- Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n5.2.2 Teoría de Darwin-Wallace\n5.2.3 Teoría sintética\n5.3 Evidencias de la evolución: paleontológicas, anatómicas, embriológicas, genéticas y biogeográficas\n5.4 Consecuencias de la evolución: adaptación y biodiversidad\n5.4.1 Criterios para la clasificación de los organismos\n5.4.2 Características generales de los cinco reinos\n6. Los seres vivos y su ambiente\n6.1 Estructura del ecosistema\n6.1.1 Niveles de organización ecológicos: población, comunidad y ecosistema\n6.1.2 Características de los componentes abióticos y bióticos\n6.2 Dinámica del ecosistema\n6.2.1 Flujo de energía en las cadenas y tramas alimenticias\n6.2.2 Ciclos biogeoquímicos\n6.2.3 Relaciones inter e intraespecíficas\n6.3 Deterioro ambiental\nHistoria universal\n1. La Historia\n1.1 Definición y utilidad de la Historia\n1.2 Periodización de la Historia\n2. Las revoluciones burguesas\n2.1 Las ideas de la Ilustración\n2.2 El fortalecimiento de la burguesía\n2.2.1 La independencia de las Trece Colonias\n2.2.2 La Revolución Francesa y el Imperio napoleónico\n2.2.3 La Independencia de Hispanoamérica\n2.2.4 La Revolución Industrial\n2.3 El liberalismo económico y político del siglo XIX\n3. Pensamiento y movimientos sociales y políticos del siglo XIX\n3.1 La lucha entre el liberalismo y el conservadurismo\n3.2 Los movimientos obreros y el pensamiento socialista\n3.3 El nacionalismo y los procesos de unificación nacional de Italia y Alemania\n4. El imperialismo\n4.1 La revolución científico-tecnológica\n4.2 La expansión colonial y las rivalidades imperialistas (1870 - 1914)\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias 24",
+   "id": "f0032"
+  },
+  {
+   "materia": "Historia Universal",
+   "tema_id": "t08",
+   "pag_ini": 58,
+   "pag_fin": 58,
+   "texto": "Historia Universal\nEstas preguntas son de opción múltiple y contienen cuatro opciones de respuesta, de las cuales sólo una\nes la correcta.\nEn las siguientes páginas te proporcionaremos una hoja de instrucciones y otra de respuestas similares a\nlas que recibirás el día del examen. Familiarízate con las instrucciones que contiene cada una de ellas.",
+   "id": "f0033"
+  },
+  {
+   "materia": "Historia Universal",
+   "tema_id": "t08",
+   "pag_ini": 59,
+   "pag_fin": 59,
+   "texto": "INSTRUCCIONES\nLas respuestas a las preguntas del examen de selección se anotarán en una hoja de respuestas.\nTu hoja de respuestas está personalizada, es decir ya trae anotados tu(s) nombres(s), apellidos y el número de\ncomprobante que te asignó la Dirección General de Administración Escolar de la UNAM. Cuando el\naplicador te entregue tu hoja verifica que los datos sean correctos.\nLa hoja de respuestas será examinada por un lector óptico y una computadora, por lo que es indispensable:\n1) no doblarla ni arrugarla, 2) verificar que la hoja no esté rota, mutilada o presente defectos de impresión\n(tales como manchas, alveolos incompletos y blancos), 3) no hacer marcas o anotaciones en cualquier parte\nde la hoja y 4) llenar correctamente el área y la versión de tu cuaderno de preguntas.\n1. En el espacio reservado para CÓDIGO DE APLICACIÓN, copia el número de 5 dígitos que aparece en todos los\npies de página de tu cuadernillo. Es importante que anotes el número y llenes el alveolo que le\ncorresponde.\n2. En el espacio reservado para el ÁREA, llena el alveolo que corresponda al número romano que aparece en la\nportada de tu cuaderno de preguntas. El número I corresponde a las Ciencias Físico Matemáticas y de las\nIngenierías, el II a las Ciencias Biológicas, Químicas y de la Salud, el III a las Ciencias Sociales y el IV a\nlas Humanidades y las Artes.\n3. En el espacio destinado a la VERSIÓN, llena el alveolo que corresponda al número arábigo que aparece en\nla portada de tu cuaderno de preguntas.\n4. Anota en el anverso las respuestas de las preguntas 1 a 42 y en su reverso, las respuestas de las preguntas\n43 a 120, utilizando exclusivamente lápiz del número 2 ó 2½.\n5. Llena por completo pero sin rebasar, el alveolo que se considere como respuesta correcta, en el renglón\ncorrespondiente a cada pregunta (ver ejemplos en la hoja de respuestas).\n6. Llenar más de un alveolo para responder la misma pregunta se considerará como pregunta no contestada.\n7. Borra completamente cualquier respuesta que quieras cambiar. Si la hoja llega a sufrir algún daño,\ncomunícalo al aplicador.\n8. Como el tiempo para resolver el examen es limitado, es preferible no detenerse demasiado en las preguntas que parezcan muy difíciles.\n9. Todas las respuestas correctas tienen el mismo valor y aportan un punto a la suma global, por lo que es importante contestar el mayor número de preguntas de todas las asignaturas que se evalúan en el examen.\n10. Tu hoja de respuestas será examinada por un lector óptico y una computadora, por lo que es muy importante\nque llenes correctamente cada opción de respuesta y la información que se te solicita.",
+   "id": "f0034"
+  },
+  {
+   "materia": "Historia Universal",
+   "tema_id": "t08",
+   "pag_ini": 60,
+   "pag_fin": 60,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n[UNIVERSIDAD NACIONAL AUTÓNOMA DE MÉXICO SECRETARÍA GENERAL DIRECCIÓN GENERAL DE ADMINISTRACIÓN ESCOLAR CONCURSO DE INGRESO A NIVEL LICENCIATURA HOJA DE RESPUESTAS]\nNÚM. DE COMPROBANTE\n| NOMBRE | APELLIDO PATERNO | APELLIDO MATERNO | NOMBRE |\n**NÚMERO DE COMPROBANTE**\n**CÓDIGO DE APLICACIÓN**\n**INSTRUCCIONES**\n1. NO MALTRATE, DOBLE O ENGRAPE ESTA FORMA.\n2. USE SOLAMENTE LÁPIZ DEL 2 Ø 2 1/2. NO USE PLUMA NI MARCADOR.\n3. EN CASO DE ERROR BORRE COMPLETA Y LIMPIAMENTE.\n4. MARQUE ÚNICA Y COMPLETAMENTE EN LOS ÓVALOS. EJEMPLO: A B D \n5. NO MARQUE ASÍ: \n**I M P O R T A N T E** \nDEBE ANOTAR EL ÁREA Y VERSIÓN DEL EXAMEN\n| ÁREA | I | II | III | IV |\n| **RESPUESTAS** | | | | |\n| **VERSÓN** | 1 | 2 | 3 | 4 | 5 |",
+   "id": "f0035"
+  },
+  {
+   "materia": "Historia Universal",
+   "tema_id": "t08",
+   "pag_ini": 61,
+   "pag_fin": 61,
+   "texto": "# Examen muestra\n[Figura: Hoja de respuestas con números del 43 al 120 y opciones A, B, C, D]\n**IMPORTANTE** \nESTE DOCUMENTO NO TENDRÁ VALIDEZ SIN LA FIRMA DEL INTERESADO\n\n- FIRMA DEL APLICADOR\n\n- FIRMA DEL ASPIRANTE",
+   "id": "f0036"
+  },
+  {
+   "materia": "Historia Universal",
+   "tema_id": "t08",
+   "pag_ini": 62,
+   "pag_fin": 62,
+   "texto": "Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nACTIVIDAD:\nPractica con tu examen muestra\n\n- Responde el examen muestra tratando de simular las condiciones que se presentarán el día del examen de selección, teniendo sólo lápices del 2 ó $2^{1/2}$, goma de borrar, sacapuntas, tu hoja de respuestas y el examen.\n\n- Mide el tiempo que tardes en contestarlo (tendrás un máximo de 3 horas el día del examen).\n\n- Cuando hayas concluido tu examen muestra, califica tus resultados con las claves de respuesta que aparecen al final de la guía.\n\n- Completa la siguiente tabla que te permitirá analizar tu desempeño con mayor precisión.\nTiempo de trabajo: hrs. min.\n| Asignaturas | Número de preguntas | Respuestas correctas |\n| Español | 18 | |\n| Física | 16 | |\n| Matemáticas | 26 | |\n| Literatura | 10 | |\n| Geografía | 10 | |\n| Biología | 10 | |\n| Química | 10 | |\n| Historia Universal | 10 | |\n| Historia de México | 10 | |\n| TOTAL | 120 | |\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 60",
+   "id": "f0037"
+  },
+  {
+   "materia": "Historia Universal",
+   "tema_id": "t09",
+   "pag_ini": 80,
+   "pag_fin": 80,
+   "texto": "# HISTORIA UNIVERSAL\n101. ¿Cuáles son los periodos en los que el positivismo clasifica la Historia?\nA) Comunidades Primitivas, Esclavismo, Feudalismo, Capitalismo y Socialismo.\nB) Comunidades Primitivas, Modo de Producción Asiático, Feudalismo, Capitalismo y Comunismo.\nC) Prehistoria, Edad Antigua, Edad Media, Edad Moderna y Edad Contemporánea.\nD) Prehistoria, Antigüedad Clásica, Baja Edad Media, Alta Edad Media y Capitalismo.\n102. Uno de los factores que propició el origen de la Revolución Industrial en Inglaterra, fue que\nA) desarrolló la industria textil.\nB) publicó la *Riqueza de las Naciones*.\nC) triunfó la Guerra de Siete Años.\nD) diseñó y construyó el ferrocarril.\n103. ¿Qué movimiento obrero planteó al parlamento inglés los derechos de los trabajadores, su representatividad y su participación política?\nA) Ludismo.\nB) Socialismo.\nC) Cartismo.\nD) Sindicalismo.\n104. Relaciona los países con las colonias que conquistaron durante el Imperialismo de finales del siglo XIX.\nPaíses\nI. Inglaterra.\nII. Francia.\nIII. Alemania.\nIV. Japón.\nV. Estados Unidos.\nColonias\na. Unión Sudafricana.\nb. Indochina.\nc. Filipinas.\nd. Tanganica.\ne. Corea.\nA) I: a – II: b – III: d – IV: e – V: c\nB) I: b – II: d – III: e – IV: c – V: a\nC) I: d – II: e – III: b – IV: a – V: c\nD) I: e – II: a – III: c – IV: d – V: b\n105. Acuerdos que se firman para dar fin a la Primera Guerra Mundial.\nA) Los Catorce Puntos de Wilson y el Tratado de Versalles.\nB) La política de Apaciguamiento y el Tratado Sykes–Picot.\nC) La Conferencia de Berlín y el Cairo.\nD) La doctrina Truman y la Conferencia de Teherán.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 78 Código de aplicación 15211",
+   "id": "f0038"
+  },
+  {
+   "materia": "Historia Universal",
+   "tema_id": "t14",
+   "pag_ini": 81,
+   "pag_fin": 81,
+   "texto": "# Examen muestra\n106. La crisis de 1929 en Estados Unidos de América se produjo debido a\nA) el auge del sistema keynesiano.\nB) la caída de la Bolsa de Valores.\nC) la rivalidad con Alemania.\nD) el surgimiento del fascismo.\n107. Selecciona las acciones tomadas por los países del Eje para establecer su ofensiva.\nI. El desembarco de Normandía.\nII. La invasión de Polonia.\nIII. La guerra hacia el Este.\nIV. La invasión contra el norte de África.\nV. El ataque a Hiroshima y Nagasaki.\nA) I y IV\nB) II y IV\nC) III y V\nD) IV y V\n108. En el marco de la Guerra Fría, estalló la Guerra de los Seis Días, un conflicto que surgió en Medio Oriente entre\nA) Egipto y la URSS.\nB) Israel y la URSS.\nC) Israel y Palestina.\nD) Palestina y Egipto.\n109. Relaciona los movimientos independentistas de Asia y África ocurridos a mediados del siglo XX, con sus características.\nMovimientos\nI. Asia.\nII. África.\nCaracterísticas\na. Resultó de la disputa entre Estados Unidos y la Unión Soviética por marcar su predominio en la región.\nb. Reaccionó al nacionalismo caracterizado por la discriminación racial y la explotación colonial.\nc. Dirigido por líderes autóctonos que estudiaron en universidades de Inglaterra y Estados Unidos.\nd. Consistió en transiciones pacíficas del poder, en algunas de sus regiones.\ne. Provocó la división en dos territorios con sistemas socioeconómicos diferentes.\nf. Resquebrajó el sistema colonial al término de la Segunda Guerra Mundial.\nA) I: b, c, d – II: a, e, f\nB) I: a, e, f – II: b, c, d\nC) I: b, d, e – II: a, c, f\nD) I: a, d, e – II: b, c, f\n79 Código de aplicación 15211",
+   "id": "f0039"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t01",
+   "pag_ini": 27,
+   "pag_fin": 27,
+   "texto": "# Temas fundamentales\n\n- 5. La Primera Guerra Mundial\n - 5.1 Los antecedentes inmediatos y el desarrollo\n - 5.2 La Revolución Socialista Rusa y las consecuencias de la Primera Guerra Mundial\n\n- 6. El mundo entre guerras\n - 6.1 La Crisis de 1929\n - 6.2 Los regímenes totalitarios\n\n- 7. La Segunda Guerra Mundial\n - 7.1 El origen y el desarrollo\n - 7.2 Las consecuencias\n\n- 8. El conflicto entre el capitalismo y el socialismo\n - 8.1 Los bloques de poder\n - 8.2 La Guerra Fría\n - 8.3 Luchas de liberación nacional en Asia y África\n\n- 9. El mundo actual\n - 9.1 La caída del bloque soviético\n - 9.2 La globalización económica y política\n - 9.3 El desarrollo científico y tecnológico\n## Historia de México\n### 1. La Nueva España (siglos XVI a XIX)\n\n- 1.1 Los antecedentes: Mesoamérica, áreas culturales\n\n- 1.2 Descubrimiento y conquista militar y espiritual de México\n\n- 1.3 La organización política\n\n- 1.4 La estructura económica y social\n\n- 1.5 Las Reformas Borbónicas\n\n- 1.6 Las ciencias y las artes\n### 2. El movimiento de Independencia de la Nueva España (1810 – 1821)\n\n- 2.1 Causas y antecedentes\n\n- 2.2 Etapas del movimiento: iniciación, organización, resistencia y consumación\n### 3. México independiente (1821 – 1854)\n\n- 3.1 Los primeros proyectos de organización política\n\n- 3.2 Los conflictos internacionales",
+   "id": "f0040"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t02",
+   "pag_ini": 82,
+   "pag_fin": 82,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n## 110. La globalización económica\n\n- refuerza la soberanía de los países,\n\n- facilita el comercio mundial,\n\n- es promovida principalmente por las naciones desarrolladas,\n\n- impide la competencia entre las empresas de los países avanzados,",
+   "id": "f0041"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t02",
+   "pag_ini": 82,
+   "pag_fin": 82,
+   "texto": "- se asocia con el estallido de frecuentes crisis económicas,\nA) I, II y III \nB) I, II y IV \nC) II, III y V \nD) III, IV y V \n## HISTORIA DE MÉXICO\n### 111. Es una de las reformas borbónicas de tipo administrativo que restó poder al virrey, buscó terminar con el abuso de alcaldes mayores y fomentó el comercio en la Nueva España.\nA) Abolición de la alcabala. \nB) Expulsión de los jesuitas. \nC) Supresión de los consulados. \nD) Creación de las doce intendencias. \n### 112. Objetivo de la Conspiración de Querétaro.\nA) Constituir una junta gubernativa que tomara el poder a nombre de Fernando VII. \nB) Llevar al poder al corregidor Don Miguel Domínguez. \nC) Desconocer la soberanía de la Corona Española. \nD) Establecer una república independiente gobernada por Agustín de Iturbide. \n### 113. En el Tratado de Guadalupe-Hidalgo, el gobierno mexicano reconoció\nA) la anexión de Texas a Estados Unidos de América. \nB) el pago completo de la deuda externa a Estados Unidos de América. \nC) la independencia de Yucatán. \nD) el establecimiento de Santa Anna como presidente. \n### 114. Identifica una de las consecuencias de la promulgación de las Leyes de Reforma.\nA) Promoción de las relaciones económicas con Europa. \nB) Límites de la extensión de la propiedad agraria. \nC) Ratificación de la soberanía del Estado sobre las instituciones eclesiásticas. \nD) Respaldo a los derechos de las comunidades campesinas. \n### 115. El Círculo Liberal organizado por Camilo Arriaga en 1901 tuvo como finalidad\nA) fundar un movimiento de oposición a la dictadura de Porfirio Díaz. \nB) impulsar la reelección del general Porfirio Díaz. \nC) limitar la participación de los maderaistas en la política. \nD) construir un movimiento favorable a la candidatura de Francisco I. Madero. \nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias | 80 | Código de aplicación 15211",
+   "id": "f0042"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t08",
+   "pag_ini": 83,
+   "pag_fin": 83,
+   "texto": "# Examen muestra\n116. Relaciona los planes con la característica que le corresponde.\n\n- **Planes**\n - I. San Luis.\n - II. Guadalupe.\n - III. Empacadora.\n - IV. Ayala.\n\n- **Características**\n - a. Promulgado por Pascual Orozco en el que se desconoce a Francisco I. Madero y se busca mejorar la situación de obreros y campesinos.\n - b. Publicado por Emiliano Zapata en el que se desconoce a Francisco I. Madero y se hace un llamado a tomar las armas para restituir la tierra a los campesinos.\n - c. Proclamado por Venustiano Carranza en el que se desconoce el gobierno de Victoriano Huerta y se hace un llamado a defender la Constitución de 1857.\n - d. Dictado por Francisco I. Madero en el que se hace un llamado al levantamiento armado en contra del gobierno de Porfirio Díaz.\n\n- **Opciones**\n - A) I: a – II: b – III: c – IV: d\n - B) I: b – II: a – III: c – IV: d\n - C) I: c – II: b – III: d – IV: a\n - D) I: d – II: c – III: a – IV: b\n117. Acciones llevadas a cabo durante el gobierno de Álvaro Obregón.\n\n- I. Redacción de la Carta Magna.\n\n- II. Creación de la Secretaría de Educación Pública.\n\n- III. Estallido de la Guerra Cristera.\n\n- IV. Restablecimiento de relaciones diplomáticas con Estados Unidos de América.\n\n- **Opciones**\n - A) II y IV\n - B) I y III\n - C) I y IV\n - D) I y II\n118. Una de las acciones del gobierno de Lázaro Cárdenas fue la\n\n- A) creación del ejido colectivo.\n\n- B) firma del Tratado de Libre Comercio.\n\n- C) instauración del Banco de México.\n\n- D) fundación de la comisión de carreteras.\n81 Código de aplicación 15211",
+   "id": "f0043"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t11",
+   "pag_ini": 84,
+   "pag_fin": 84,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n## 119. Relaciona a cada presidente con las acciones de su gobierno.\n### Presidentes\n\n- I. Luis Echeverría Álvarez.\n\n- II. José López Portillo.\n### Acciones\n\n- a. Creó el INFONAVIT.\n\n- b. Nacionalizó la banca privada.\n\n- c. Creó el Colegio de Bachilleres, el Colegio de Ciencias y Humanidades y la Universidad Autónoma Metropolitana.\n\n- d. Obtuvo un préstamo del Fondo Monetario Internacional para sufragar la crisis en México, a cambio de una política de no incremento de salarios.\n**Opciones:**\n\n- A) I: b, d – II: a, c\n\n- B) I: a, c – II: b, d\n\n- C) I: a, d – II: b, c\n\n- D) I: b, c – II: a, d \n## 120. ¿Qué eventos ocurrieron durante el sexenio de Carlos Salinas de Gortari?\n### Eventos\n\n- I. Entrega de El Chamizal a los Estados Unidos de América.\n\n- II. Firma del Tratado de Libre Comercio de América del Norte.\n\n- III. Reforma de los artículos 27, sobre la propiedad de la tierra y 130, acerca de la personalidad jurídica de la Iglesia.\n\n- IV. La creación del Congreso del Trabajo.\n**Opciones:**\n\n- A) I y II\n\n- B) II y III\n\n- C) I y IV\n\n- D) III y IV \nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías | 82 | Código de aplicación 15211",
+   "id": "f0044"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t11",
+   "pag_ini": 85,
+   "pag_fin": 85,
+   "texto": "# Examen muestra\n[La tabla periódica es una adaptación de la publicada por la IUPAC el 8 de enero del 2016.]\n## Tabla periódica de los elementos\n\n- H $1$ $1.008$\n\n- Li $3$ $6.941$\n\n- Na $11$ $22.99$\n\n- K $19$ $39.1$\n\n- Rb $37$ $85.47$\n\n- Cs $55$ $132.9$\n\n- Fr $87$\n\n- Be $4$ $9.012$\n\n- Mg $12$ $24.31$\n\n- Ca $20$ $40.08$\n\n- Sr $38$ $87.62$\n\n- Ba $56$ $137.3$\n\n- Ra $88$\n\n- B $5$ $10.8$\n\n- Al $13$ $26.98$\n\n- Ga $31$ $69.72$\n\n- In $49$ $114.8$\n\n- Tl $81$ $204.4$\n\n- C $6$ $12.01$\n\n- Si $14$ $28.09$\n\n- Ge $32$ $72.63$\n\n- Sn $50$ $118.7$\n\n- Pb $82$ $207.2$\n\n- N $7$ $14.01$\n\n- P $15$ $30.97$\n\n- As $33$ $74.92$\n\n- Sb $51$ $121.8$\n\n- Bi $83$ $209$\n\n- O $8$ $16.00$\n\n- S $16$ $32.06$\n\n- Se $34$ $78.97$\n\n- Te $52$ $127.6$\n\n- Po $84$\n\n- F $9$ $19.00$\n\n- Cl $17$ $35.45$\n\n- Br $35$ $79.9$\n\n- I $53$ $126.9$\n\n- At $85$\n\n- Ne $10$ $20.18$\n\n- Ar $18$ $39.95$\n\n- Kr $36$ $83.80$\n\n- Xe $54$ $131.3$\n\n- Rn $86$\n\n- Uuo $118$\n\n- He $2$ $4.003$\n\n- Sc $21$ $44.96$\n\n- Y $39$ $88.91$\n\n- La $57$ $138.9$\n\n- Ac $89$ $227$\n\n- Ti $22$ $47.88$\n\n- Zr $40$ $91.22$\n\n- Hf $72$ $178.5$\n\n- Rf $104$\n\n- V $23$ $50.94$\n\n- Nb $41$ $92.91$\n\n- Ta $73$ $180.9$\n\n- Db $105$\n\n- Cr $24$ $52.00$\n\n- Mo $42$ $95.95$\n\n- W $74$ $183.8$\n\n- Sg $106$\n\n- Mn $25$ $54.94$\n\n- Tc $43$ $98.00$\n\n- Re $75$ $190.2$\n\n- Bh $107$\n\n- Fe $26$ $55.85$\n\n- Ru $44$ $101.1$\n\n- Os $76$ $190.2$\n\n- Hs $108$\n\n- Co $27$ $58.93$\n\n- Rh $45$ $102.9$\n\n- Ir $77$ $192.2$\n\n- Mt $109$\n\n- Ni $28$ $58.69$\n\n- Pd $46$ $106.4$\n\n- Pt $78$ $195.1$\n\n- Ds $110$\n\n- Cu $29$ $63.55$\n\n- Ag $47$ $107.9$\n\n- Au $79$ $197$\n\n- Rg $111$\n\n- Zn $30$ $65.39$\n\n- Cd $48$ $112.4$\n\n- Hg $80$ $200.6$\n\n- Cn $112$\n\n- Ga $31$ $69.72$\n\n- In $49$ $114.8$\n\n- Tl $81$ $204.4$\n\n- Uut $113$\n\n- Ge $32$ $72.63$\n\n- Sn $50$ $118.7$\n\n- Pb $82$ $207.2$\n\n- Fl $114$\n\n- As $33$ $74.92$\n\n- Sb $51$ $121.8$",
+   "id": "f0045"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t11",
+   "pag_ini": 85,
+   "pag_fin": 85,
+   "texto": "- Bi $83$ $209$\n\n- Lv $116$\n\n- Se $34$ $78.97$\n\n- Te $52$ $127.6$\n\n- Po $84$\n\n- Uup $115$\n\n- Br $35$ $79.9$\n\n- I $53$ $126.9$\n\n- At $85$\n\n- Uus $117$\n\n- Kr $36$ $83.80$\n\n- Xe $54$ $131.3$\n\n- Rn $86$\n\n- Uuo $118$\n\n- Rb $37$ $85.47$\n\n- Cs $55$ $132.9$\n\n- Fr $87$\n\n- Sr $38$ $87.62$\n\n- Ba $56$ $137.3$\n\n- Ra $88$\n\n- La $57$ $138.9$\n\n- Ac $89$ $227$\n\n- Ce $58$ $140.1$\n\n- Pr $59$ $140.9$\n\n- Nd $60$ $144.2$\n\n- Pm $61$ $130.4$\n\n- Sm $62$ $150.4$\n\n- Eu $63$ $152$\n\n- Gd $64$ $157.3$\n\n- Tb $65$ $158.9$\n\n- Dy $66$ $162.5$\n\n- Ho $67$ $164.9$\n\n- Er $68$ $167.3$\n\n- Tm $69$ $168.9$\n\n- Yb $70$ $173$\n\n- Lu $71$\n\n- Hf $72$ $178.5$\n\n- Ta $73$ $180.9$\n\n- W $74$ $183.8$\n\n- Re $75$ $190.2$\n\n- Os $76$ $190.2$\n\n- Ir $77$ $192.2$\n\n- Pt $78$ $195.1$\n\n- Au $79$ $197$\n\n- Hg $80$ $200.6$\n\n- Tl $81$ $204.4$\n\n- Pb $82$ $207.2$\n\n- Bi $83$ $209$\n\n- Rf $104$\n\n- Db $105$\n\n- Sg $106$\n\n- Bh $107$\n\n- Hs $108$\n\n- Mt $109$\n\n- Ds $110$\n\n- Rg $111$\n\n- Cn $112$\n\n- Nh $113$\n\n- Fl $114$\n\n- Mc $115$\n\n- Lv $116$\n\n- Ts $117$\n\n- Og $118$\n\n- Uut $113$\n\n- Flerovium $114$\n\n- Moscovium $115$\n\n- Livermorium $116$\n\n- Tennessine $117$\n\n- Oganesson $118$",
+   "id": "f0046"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t11",
+   "pag_ini": 86,
+   "pag_fin": 86,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n## CLAVE DE RESPUESTAS DEL EXAMEN MUESTRA\n| Pregunta | Asignatura | Tema | Respuesta correcta | Tu respuesta |\n| 1 | Física | 1.1 | C | |\n| 2 | Física | 1.3 | D | |\n| 3 | Física | 2.4 | D | |\n| 4 | Física | 2.5 | D | |\n| 5 | Física | 3.5 | A | |\n| 6 | Física | 3.7 | C | |\n| 7 | Física | 4.1.2| B | |\n| 8 | Física | 4.1.3| C | |\n| 9 | Física | 4.2.2| B | |\n| 10 | Física | 5.1 | D | |\n| 11 | Física | 5.3 | B | |\n| 12 | Física | 6.2 | A | |\n| 13 | Física | 6.4.1| B | |\n| 14 | Física | 7.1.3| C | |\n| 15 | Física | 8.2 | A | |\n| 16 | Física | 9.1.1| A | |\n| 17 | Literatura | 1.1 | A | |\n| 18 | Literatura | 1.4 | A | |\n| 19 | Literatura | 1.4.5| B | |\n| 20 | Literatura | 1.5 | C | |\n| 21 | Literatura | 2.1 | B | |\n| 22 | Literatura | 2.2 | A | |\n| 23 | Literatura | 2.2.2| A | |\n| 24 | Literatura | 2.3.1| D | |\n| 25 | Literatura | 2.3.2| A | |\n| 26 | Literatura | 3.1 | D | |\n| 27 | Química | 1.1 | B | |\n| 28 | Química | 1.2.1| B | |\n| 29 | Química | 1.3.1| B | |\n| 30 | Química | 1.4 | D | |\n| 31 | Química | 1.5.2| C | |\n| 32 | Química | 2.4.2| A | |\n| 33 | Química | 2.2 | D | |\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias",
+   "id": "f0047"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t11",
+   "pag_ini": 87,
+   "pag_fin": 87,
+   "texto": "# Examen muestra\n| Pregunta | Asignatura | Tema | Respuesta correcta | Tu respuesta |\n| 34 | Química | 3.3.1 | C | |\n| 35 | Química | 4.3 | B | |\n| 36 | Química | 5.1 | D | |\n| 37 | Geografía | 1.3.1 | A | |\n| 38 | Geografía | 1.3.1.1 | D | |\n| 39 | Geografía | 1.3.1.2 | A | |\n| 40 | Geografía | 1.3.2.2 | B | |\n| 41 | Geografía | 2.2 | A | |\n| 42 | Geografía | 2.2.3 | D | |\n| 43 | Geografía | 2.3 | C | |\n| 44 | Geografía | 2.3.3.1 | A | |\n| 45 | Geografía | 2.4.2.1 | A | |\n| 46 | Geografía | 2.5.1.1 | D | |\n| 47 | Matemáticas | 1.1.2 | A | |\n| 48 | Matemáticas | 1.3.3 | C | |\n| 49 | Matemáticas | 2.1 | C | |\n| 50 | Matemáticas | 2.3 | C | |\n| 51 | Matemáticas | 3.1 | C | |\n| 52 | Matemáticas | 3.2 | A | |\n| 53 | Matemáticas | 4.1 | C | |\n| 54 | Matemáticas | 5.1.1 | D | |\n| 55 | Matemáticas | 6.5 | D | |\n| 56 | Matemáticas | 7.1.1 | A | |\n| 57 | Matemáticas | 7.2.2.3 | C | |\n| 58 | Matemáticas | 8.2 | A | |\n| 59 | Matemáticas | 9.2 | B | |\n| 60 | Matemáticas | 9.5 | B | |\n| 61 | Matemáticas | 9.7 | B | |\n| 62 | Matemáticas | 10.3 | A | |\n| 63 | Matemáticas | 11.2 | D | |\n| 64 | Matemáticas | 12.1 | B | |\n| 65 | Matemáticas | 13.3 | B | |\n| 66 | Matemáticas | 14.3 | D | |\n| 67 | Matemáticas | 15.6 | B | |",
+   "id": "f0048"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t11",
+   "pag_ini": 88,
+   "pag_fin": 88,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n| Pregunta | Asignatura | Tema | Respuesta correcta | Tu respuesta |\n| 68 | Matemáticas | 16.1 | C | |\n| 69 | Matemáticas | 16.7 | D | |\n| 70 | Matemáticas | 16.9 | A | |\n| 71 | Matemáticas | 17.4 | A | |\n| 72 | Matemáticas | 17.6 | D | |\n| 73 | Español | 1.1 | D | |\n| 74 | Español | 1.3 | D | |\n| 75 | Español | 2.1 | D | |\n| 76 | Español | 2.3 | C | |\n| 77 | Español | 3.2 | A | |\n| 78 | Español | 3.3 | C | |\n| 79 | Español | 3.4 | A | |\n| 80 | Español | 3.5 | D | |\n| 81 | Español | 3.6 | C | |\n| 82 | Español | 4.3 | C | |\n| 83 | Español | 4.3 | B | |\n| 84 | Español | 5.0 | B | |\n| 85 | Español | 5.0 | D | |\n| 86 | Español | 5.0 | D | |\n| 87 | Español | 6.1 | D | |\n| 88 | Español | 6.3 | D | |\n| 89 | Español | 7.6 | B | |\n| 90 | Español | 7.7 | A | |\n| 91 | Biología | 1.2.2 | A | |\n| 92 | Biología | 2.1.2 | A | |\n| 93 | Biología | 2.2.2 | A | |\n| 94 | Biología | 3.1.1 | B | |\n| 95 | Biología | 3.2.2 | A | |\n| 96 | Biología | 4.1 | A | |\n| 97 | Biología | 5.1.1 | C | |\n| 98 | Biología | 5.4.1 | A | |\n| 99 | Biología | 6.1.1 | A | |\n| 100 | Biología | 6.2.1 | A | |\n| 101 | Historia Universal | 1.2 | C | |\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías",
+   "id": "f0049"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t11",
+   "pag_ini": 89,
+   "pag_fin": 89,
+   "texto": "Examen muestra\n| Pregunta | Asignatura | Tema | Respuesta correcta | Tu respuesta |\n| 102 | Historia Universal | 2.2.4 | A | |\n| 103 | Historia Universal | 3.2 | C | |\n| 104 | Historia Universal | 4.2 | A | |\n| 105 | Historia Universal | 5.1 | A | |\n| 106 | Historia Universal | 6.1 | B | |\n| 107 | Historia Universal | 7.1 | B | |\n| 108 | Historia Universal | 8.2 | C | |\n| 109 | Historia Universal | 8.3 | B | |\n| 110 | Historia Universal | 9.2 | C | |\n| 111 | Historia de México | 1.5 | D | |\n| 112 | Historia de México | 2.1 | A | |\n| 113 | Historia de México | 3.2 | A | |\n| 114 | Historia de México | 4.3 | C | |\n| 115 | Historia de México | 5.3 | A | |\n| 116 | Historia de México | 6.2 | D | |\n| 117 | Historia de México | 7.1 | A | |\n| 118 | Historia de México | 7.3 | A | |\n| 119 | Historia de México | 8.3 | B | |\n| 120 | Historia de México | 8.4 | B | |",
+   "id": "f0050"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t13",
+   "pag_ini": 90,
+   "pag_fin": 90,
+   "texto": "# Guía de Estudio\n\n- **Tema 1: Introducción a la Química**\n - Definición de química\n - Importancia en la vida cotidiana\n - Historia breve de la química\n\n- **Tema 2: Estructura Atómica**\n - Modelo atómico de Dalton\n - Modelo de Rutherford\n - Modelo de Bohr\n - Mecánica cuántica y orbitales\n\n- **Tema 3: Tabla Periódica**\n - Organización de los elementos\n - Propiedades periódicas\n - Tendencias en la tabla periódica\n\n- **Tema 4: Enlaces Químicos**\n - Enlace iónico\n - Enlace covalente\n - Enlace metálico\n - Geometría molecular\n\n- **Tema 5: Reacciones Químicas**\n - Tipos de reacciones\n - Balanceo de ecuaciones\n - Cinética química\n\n- **Tema 6: Termodinámica Química**\n - Energía y trabajo\n - Primera ley de la termodinámica\n - Entropía y segunda ley\n - Equilibrio químico\n\n- **Tema 7: Soluciones**\n - Concentración de soluciones\n - Propiedades coligativas\n - Solubilidad\n\n- **Tema 8: Ácidos y Bases**\n - Teoría ácido-base de Arrhenius\n - Teoría ácido-base de Brønsted-Lowry\n - pH y pOH\n - Equilibrio ácido-base\n\n- **Tema 9: Cinética Química**\n - Velocidad de reacción\n - Factores que afectan la velocidad\n - Mecanismos de reacción\n\n- **Tema 10: Electroquímica**\n - Celdas galvánicas\n - Celdas electrolíticas\n - Potenciales estándar\n\n- **Tema 11: Química Orgánica Básica**\n - Hidrocarburos\n - Funciones orgánicas\n - Reacciones orgánicas fundamentales\n\n- **Tema 12: Química Inorgánica Avanzada**\n - Complejos metálicos\n - Reacciones de coordinación\n - Propiedades magnéticas\n\n- **Tema 13: Química Analítica**\n - Técnicas de análisis\n - Espectroscopía\n - Cromatografía\n\n- **Tema 14: Química Ambiental**\n - Contaminantes atmosféricos\n - Tratamiento de aguas\n - Impacto ambiental de la química\n\n- **Tema 15: Química Industrial**\n - Procesos industriales\n - Catálisis industrial\n - Síntesis de compuestos",
+   "id": "f0051"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t13",
+   "pag_ini": 90,
+   "pag_fin": 90,
+   "texto": "- **Tema 16: Química Médica**\n - Fármacos y su acción\n - Bioquímica básica\n - Enzimas y metabolismo\n\n- **Tema 17: Química de los Materiales**\n - Polímeros\n - Cerámicas\n - Metales y aleaciones\n\n- **Tema 18: Química Nuclear**\n - Radioactividad\n - Reacciones nucleares\n - Aplicaciones médicas y energéticas\n\n- **Tema 19: Química Sostenible**\n - Principios de la química verde\n - Reducción de residuos\n - Uso eficiente de recursos\n\n- **Tema 20: Química Moderna**\n - Nuevos descubrimientos\n - Investigación actual\n - Perspectivas futuras",
+   "id": "f0052"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t13",
+   "pag_ini": 91,
+   "pag_fin": 91,
+   "texto": "# Recomendaciones para el día del examen\n## Objetivo\nAsegurar que se han realizado todos los preparativos necesarios para presentarse al examen.\n## Importancia\nPrepárate para:\n\n- Evitar contratiempos y el olvido de documentos el día del examen.\n\n- Llevar todos los materiales necesarios.\n\n- Evitar errores, retardos y otros inconvenientes que puedan presentarse por falta de información.",
+   "id": "f0053"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t13",
+   "pag_ini": 92,
+   "pag_fin": 92,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nEs conveniente que unos días antes del examen hayas verificado el lugar, la fecha y la hora en que debes presentarlo. De ser posible, visita el lugar de aplicación para estar seguro de su localización, ruta de acceso y tiempo estimado para llegar.\nEl día del examen asegúrate de:\n1. Haber ingerido alimentos ligeros antes del examen\n2. Traer contigo:\n - Boleta-credencial que te entregaron el día que te registraste\n - Varios lápices del número 2 ó $2^{1/2}$\n - Goma de borrar blanda\n - Sacapuntas\n - Otra identificación (recomendable)\n - Reloj\n3. No llevar absolutamente nada más contigo (mochilas, esta guía, libros, calculadoras, radios, teléfonos celulares, etcétera)\n4. Llegar al examen cuando menos con una hora de anticipación\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias 90",
+   "id": "f0054"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t13",
+   "pag_ini": 93,
+   "pag_fin": 93,
+   "texto": "Coordinación de Desarrollo Educativo e Innovación Curricular,\nDirección de Evaluación Educativa. Se tiraron XXX ejemplares en offset tradicional,\ninteriores en papel bond de 75 grs., portada en cartulina couché brillante de 220 grs.\nEl cuidado de la edición estuvo a cargo del Dr. Melchor Sánchez Mendiola\nSe terminó de imprimir el XXX/XXXXIXXXX en los talleres de:",
+   "id": "f0055"
+  },
+  {
+   "materia": "Historia de México",
+   "tema_id": "t13",
+   "pag_ini": 94,
+   "pag_fin": 94,
+   "texto": "# UNAM\n[Figura: pirámide triangular en perspectiva]",
+   "id": "f0056"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": null,
+   "pag_ini": 29,
+   "pag_fin": 29,
+   "texto": "Temas fundamentales\n1.3.2 Función referencial\n1.3.3 Elementos de la nota informativa\n1.3.4 La selección, jerarquización, omisión y reiteración de la información\n1.4 El texto dramático\n1.4.1 Organización dialógica\n1.4.2 Acción: desarrollo, nudo y desenlace\n1.4.3 Los personajes\n1.4.4 Tragedia. Características\n1.4.5 Comedia. Características\n1.5 El texto poético\n1.5.1 El poema\n1.5.2 Análisis intratextual del poema\n1.5.2.1 Metro\n1.5.2.2 Rima\n1.5.2.3 Ritmo\n1.5.2.4 Metáfora y otras figuras retóricas\n1.5.3 Análisis contextual\n2. Géneros y corrientes literarias\n2.1 Géneros literarios: épico, lírico y dramático\n2.2 Corrientes literarias\n2.2.1 Realismo. Características y autores representativos\n2.2.2 Contemporánea. Características y autores representativos\n2.3 Texto narrativo\n2.3.1 El cuento. Características y corrientes\n2.3.2 La novela. Características y corrientes\n3. Redacción y técnicas de investigación documental\n3.1 El resumen, la paráfrasis, la cita textual y el comentario\n3.2 Registro de las fuentes\n3.2.1 Fichas bibliográficas y hemerográficas\n3.2.2 Fichas de trabajo\nGeografía\n1. La Tierra, base del desarrollo del hombre\n1.1 La Geografía, una ciencia natural y social: relación del hombre con la naturaleza\n1.2 La ubicación espacial y temporal\n1.2.1 Coordenadas geográficas: latitud y longitud, ejercicios de localización\n1.2.2 Los husos horarios y el cambio de fecha: ejercicios de aplicación",
+   "id": "f0057"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": null,
+   "pag_ini": 30,
+   "pag_fin": 30,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n## 1.3 Geografía física: el paisaje natural\n### 1.3.1 La tectónica global\n\n- **1.3.1.1** Zonas de riesgo volcánico y sísmico en el mundo y en México, en relación con las placas tectónicas\n\n- **1.3.1.2** Distribución de las llanuras, mesetas y montañas más representativas del mundo y de México\n\n- **1.3.1.3** Relación de las formas del relieve con la distribución de la población y las actividades económicas\n\n- **1.3.1.4** Distribución de los minerales preciosos, industriales y energéticos en el mundo y en México\n### 1.3.2 El agua como recurso fundamental\n\n- **1.3.2.1** El ciclo hidrológico como conjunto de procesos que relaciona la hidrosfera, con la atmósfera, la litósfera y la biosfera\n\n- **1.3.2.2** Distribución de los principales ríos y lagos del mundo y de México\n\n- **1.3.2.3** Relación de los ríos, los lagos y las aguas subterráneas con la distribución de la población y las actividades económicas\n\n- **1.3.2.4** Importancia del mar: aprovechamiento de las mareas y las corrientes marinas; efectos climáticos de las corrientes y su relación con las actividades económicas\n\n- **1.3.2.5** Los recursos pesqueros y minerales del mar y su aprovechamiento: banco de especies de aguas frías y cálidas; petróleo, gas y concentrados polimetálicos\n## 2. Geografía humana: el paisaje cultural (espacio geográfico)\n### 2.1 Las regiones naturales\n\n- **2.1.1** Su distribución en el mundo y en México\n\n- **2.1.2** Sus recursos naturales renovables y no renovables y su relación con las actividades económicas\n\n- **2.1.3** La alteración de las regiones naturales como resultado de la actividad humana y las concentraciones de población",
+   "id": "f0058"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": null,
+   "pag_ini": 30,
+   "pag_fin": 30,
+   "texto": "- **2.1.4** Zonas de riesgo por fenómenos meteorológicos en México: los ciclones\n### 2.2 Problemas de deterioro ambiental: causas y consecuencias\n\n- **2.2.1** El cambio climático global: el \"efecto invernadero\"\n\n- **2.2.2** Adelgazamiento de la capa de ozono\n\n- **2.2.3** Contaminación, sobreexplotación y desperdicio de las aguas por la actividad agropecuaria e industrial, así como el uso doméstico\n\n- **2.2.4** Zonas de riesgo por la explotación y transporte de petróleo: la marea negra\n### 2.3 La población mundial y de México\n\n- **2.3.1** Áreas de concentración y vacíos de la población en el mundo y en México\n\n- **2.3.2** El crecimiento acelerado de la población: causas y consecuencias\n\n- **2.3.3** Movimientos migratorios actuales: causas y consecuencias\n - **2.3.3.1** Migraciones internacionales: sur-norte\n - **2.3.3.2** Migraciones nacionales: campo-ciudad\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierias 28",
+   "id": "f0059"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": null,
+   "pag_ini": 31,
+   "pag_fin": 31,
+   "texto": "# Temas fundamentales\n\n- 2.4 La economía mundial\n - 2.4.1 Contrastes entre países desarrollados y subdesarrollados\n - 2.4.1.1 Indicadores socioeconómicos: natalidad, alfabetismo, ingreso $per\\ cápita$, esperanza de vida, etcétera\n - 2.4.2 La globalización de la economía\n - 2.4.2.1 Papel de las trasnacionales y del Fondo Monetario Internacional\n - 2.4.2.2 Los bloques económicos regionales: liderazgo de los Estados Unidos de América, Alemania y Japón\n\n- 2.5 Organización política actual del mundo y de México\n - 2.5.1 La desintegración y unificación de los Estados\n - 2.5.1.1 Los nuevos países de Europa\n - 2.5.1.2 Principales zonas de tensión política en el mundo\n - 2.5.2 División política de México, límites y fronteras\n\n- 2.6 México, aspectos económicos\n - 2.6.1 Principales áreas de producción agropecuaria y pesquera\n - 2.6.2 Distribución de los principales productos mineros y energéticos\n - 2.6.3 Principales áreas industriales del país\n - 2.6.4 Comercio exterior: productos de importación y exportación\n - 2.6.5 Importancia de las vías de comunicación y de los transportes",
+   "id": "f0060"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t01",
+   "pag_ini": 32,
+   "pag_fin": 32,
+   "texto": "Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nACTIVIDAD:\nOrganización del tiempo que debes dedicar al estudio\n1. Determina cuántos días faltan para el examen.\nFaltan _______ días.\n2. Define el número de días a la semana que realmente vas a dedicar al estudio.\nVoy a estudiar _______ días.\n3. Decide cuántas horas vas a estudiar en cada día, sin interrumpir tus otras obligaciones.\nEstudiaré _______ horas, los días _______.\n4. Suma todas las horas que dedicarás al estudio.\nEstudiaré _______ horas en total.\n5. Clasifica los temas de la guía por el grado de conocimiento que tienes de ellos y lo difíciles que te resultan. Ubícalos en los cuadros que les corresponden de acuerdo con la siguiente tabla:\n| Temas que conozco bien | Temas que conozco parcialmente y me parecen | | Temas que no conozco y me parecen | |\n| | Difíciles | Fáciles | Difíciles | Fáciles |\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 30",
+   "id": "f0061"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t02",
+   "pag_ini": 33,
+   "pag_fin": 33,
+   "texto": "# Temas fundamentales\n6. Distribuye el total de horas que estudiarás entre cada uno de los temas que no conoces o sólo conoces parcialmente.\nDestina más tiempo para los temas que te resultan difíciles y que no conoces. En principio puedes reservar, para los difíciles el doble de tiempo que para los fáciles.\n7. Si te das cuenta de que no te alcanza el tiempo para cubrir todos los temas, deja sin estudiar algunos de los que no conoces y te resultan difíciles.\nTe recomendamos estudiar primero aquéllos que conoces parcialmente, después los que no conoces y te parecen fáciles y al final los que no conoces y te parecen difíciles. Para estos últimos te conviene buscar ayuda.",
+   "id": "f0062"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t03",
+   "pag_ini": 34,
+   "pag_fin": 34,
+   "texto": "# Guía de Estudio: Introducción a la Química Orgánica\n## 1. Conceptos Básicos\n\n- **Definición**: La química orgánica es el estudio de los compuestos que contienen carbono, generalmente unidos con hidrógeno y otros elementos como oxígeno, nitrógeno o azufre.\n\n- **Importancia**: Es fundamental en la biología, medicina, industria y tecnología.\n## 2. Estructura del Carbono\n\n- **Valencia**: El carbono tiene cuatro electrones de valencia, lo que le permite formar enlaces covalentes con otros átomos.\n\n- **Isomería**: Existen compuestos con la misma fórmula molecular pero diferentes estructuras (isómeros).\n## 3. Tipos de Enlaces\n\n- **Enlace Simple**: Un solo par de electrones compartido entre dos átomos.\n\n- **Enlace Doble**: Dos pares de electrones compartidos.\n\n- **Enlace Triple**: Tres pares de electrones compartidos.\n## 4. Funciones Orgánicas Comunes\n\n- **Alcanos**: Hidrocarburos saturados (solo enlaces simples).\n\n- **Alquenos**: Hidrocarburos con al menos un doble enlace.\n\n- **Alquinós**: Hidrocarburos con al menos un triple enlace.\n\n- **Alofanoles**: Compuestos con grupos hidroxilo (-OH).\n\n- **Ácidos Carboxílicos**: Compuestos con grupo carboxilo (-COOH).\n## 5. Reacciones Típicas\n\n- **Reacción de Sustitución**: Un átomo o grupo es reemplazado por otro.\n\n- **Reacción de Adición**: Dos moléculas se combinan para formar una sola.\n\n- **Reacción de Eliminación**: Una molécula se divide en dos, liberando un pequeño fragmento.\n## 6. Aplicaciones Prácticas\n\n- **Industria**: Producción de plásticos, combustibles y materiales sintéticos.\n\n- **Medicina**: Desarrollo de fármacos y vacunas.\n\n- **Agroindustria**: Pesticidas y fertilizantes.\n## 7. Ejercicios Prácticos\n\n- Identificar isómeros dados una fórmula molecular.\n\n- Predecir el producto de una reacción específica.",
+   "id": "f0063"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t03",
+   "pag_ini": 34,
+   "pag_fin": 34,
+   "texto": "- Dibujar estructuras moleculares complejas.\n*Nota: Esta guía es un resumen básico para iniciar el estudio de la química orgánica.*",
+   "id": "f0064"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t04",
+   "pag_ini": 35,
+   "pag_fin": 35,
+   "texto": "# Web app Pruébate UNAM\n## Objetivo\nComplementar, con apoyo en línea, tu preparación para el examen de ingreso a las licenciaturas de la UNAM.\n## Importancia\nEl sitio es útil para:\n\n- Proporcionar un apoyo al practicar en exámenes análogos al de selección.\n\n- Recibir orientación que favorezca la superación de los errores cometidos al contestar los exámenes.",
+   "id": "f0065"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t04",
+   "pag_ini": 36,
+   "pag_fin": 36,
+   "texto": "demás de repasar esta guía, te sugerimos mejorar tu preparación para el examen de selección en el sitio\nhttp://www.pruebate.unam.mx que se llama Pruéb@te UNAM.\nEsta Web app contiene, tres módulos principales:\na) Temarios y bibliografía.\nb) Práctica de exámenes.\nc) Práctica de materia.\nEn Temarios y bibliografía encontrarás el temario de cada una de las materias incluidas en el examen, así\ncomo la bibliografía sugerida para el estudio de cada tema y subtema.\nEn Práctica de exámenes podrás autoevaluarte al responder varias versiones de la prueba con características similares a la que responderás en el Concurso de Selección para el Ingreso a las Licenciaturas de la UNAM.\nAl término de cada una se genera un reporte con los resultados, que te permitirán conocer tu avance\nen el dominio de los temas y aquellos a los que debes dedicar más tiempo de estudio.\nEn Práctica de materia encontrarás los temas de las asignaturas que conforman el examen y estudiarás a\ntravés de reactivos de opción múltiple, si respondes correcta o incorrectamente cada uno de ellos, inmediatamente aparecerá una realimentación de la opción seleccionada. Todo lo anterior, tiene la finalidad de ayudarte\na mejorar tu proceso de estudio para el examen de selección.",
+   "id": "f0066"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t04",
+   "pag_ini": 37,
+   "pag_fin": 37,
+   "texto": "# Estrategias de estudio\n## Objetivo\nMejorar tu preparación para el examen mediante procedimientos de aprendizaje probados.\n## Importancia\nUtilizar los procedimientos sugeridos te permitirá:\n\n- Comprender mejor lo que estudias.\n\n- Hacer tuyos los conocimientos, de manera que no los olvides en poco tiempo.\n\n- Hacer más eficiente el tiempo que dediques a estudiar.\n\n- Sentirte más seguro el día del examen.",
+   "id": "f0067"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t04",
+   "pag_ini": 38,
+   "pag_fin": 38,
+   "texto": "Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nEn este apartado encontrarás algunos procedimientos sencillos pero efectivos para que al estudiar logres un aprendizaje duradero.\nAl inicio encontrarás recomendaciones generales aplicables a todas las materias. Después se explicarán los procedimientos de aprendizaje para los distintos temas, según la naturaleza de su contenido.\nSi nunca antes estudiaste de la manera que te proponemos, date un tiempo para comprender y emplear varias veces los procedimientos. Puede ser que al principio te parezcan difíciles y tengas la sensación de que pierdes el tiempo, pero si eres persistente y los dominas, comprobarás sus beneficios.\nExisten además, otros procedimientos como elaborar resúmenes o cuadros sinópticos, subrayar las ideas importantes y elaborar mapas conceptuales; usa aquellos que te sean más útiles y no sólo los que se describen en esta guía.\n## Recomendaciones generales\n1. Al iniciar una sesión de estudio disponte a aprender. Esto lo puedes hacer si:\nEmpiezas con ánimo. Los resultados de aprendizaje se deben a tu esfuerzo, pero en gran parte también a la actitud que tienes hacia el estudio. Dedica un tiempo para pensar en las consecuencias positivas de prepararte y en cómo fomentar tu propia motivación.\nEstimulas tu atención. Si tienes muchas cosas qué pensar, dedica un tiempo breve a eliminar los pensamientos que te distraen y concéntrate en la idea de que vas a estudiar y que lo vas a hacer con ánimo.\n2. Prepara el terreno para integrar los conocimientos nuevos o mejorar los que ya tienes. Para lograrlo:\nLee en la guía el título del tema y los subtemas que contiene y repasa mentalmente lo que ya sabes de ellos, al hacerlo identifica los aspectos que no conoces y aquellos en los cuales tienes dudas o confusiones.\nLocaliza en tu libro el tema y las páginas en las que aparece la información relativa a los subtemas que se incluyeron en la guía, sobre todo de los que no conoces. Antes de empezar a estudiar conviene que te formes una idea de lo que vas a aprender. Para ello:",
+   "id": "f0068"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t04",
+   "pag_ini": 38,
+   "pag_fin": 38,
+   "texto": "- Lee los títulos y subtítulos del capítulo.\n\n- Ojea las ilustraciones.\n\n- Fíjate en la información que se resalta con negritas.\n\n- Revisa el resumen, cuando se incluye.\n\n- Lee las preguntas al final del capítulo, si aparecen.\n3. Al estudiar asegúrate de entender el significado de las palabras y de no seguir adelante cuando no comprendas lo que lees. Busca en un diccionario las palabras que no conoces.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 36",
+   "id": "f0069"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t04",
+   "pag_ini": 39,
+   "pag_fin": 39,
+   "texto": "# Procedimientos de aprendizaje para temas de naturaleza distinta\n\n- **Procedimientos para aprender Matemáticas, Física y Química o temas que incluyen algún método para hacer algo o resolver problemas**\nTe proponemos adaptar tu forma de aprender a las características particulares de las asignaturas. Matemáticas, Física y Química se caracterizan por basarse en conceptos especializados, reglas, unidades de medida o sistemas de medición y métodos para resolver problemas. A continuación te mostramos cómo aprender cada uno.\n**Conceptos especializados.** Son precisos, casi siempre se sustentan en ideas y definiciones más generales y muchas veces incluyen una fórmula. Su aprendizaje es indispensable, para estudiarlos puedes elaborar cuadros de definiciones en la forma que se te sugiere más adelante. Al terminar de estudiar el tema, revisa si en el cuadro incluíste todos los conceptos y si los entendiste.\nEn el caso de que no hayas comprendido alguno, identifica los conceptos previos en los que se basa y révisalos. No avances hasta tenerlos todos claros, pues éstos serán el fundamento de otros contenidos que se aprenderán después. Una vez que los hayas entendido puedes realizar asociaciones personales que te ayuden a recordarlos, sin perder de vista que éstas no reflejan el conocimiento en forma válida, pues sólo son una estrategia de memorización.\nPara estudiar los conceptos especializados de Matemáticas, Física y Química lo mejor es analizarlos y si es posible representarlos gráficamente como se muestra en el siguiente ejemplo:",
+   "id": "f0070"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t04",
+   "pag_ini": 39,
+   "pag_fin": 39,
+   "texto": "- EJEMPLO DE MATEMÁTICAS: Uno de los conceptos básicos de la geometría es el de *circunferencia*; su definición dice que es el lugar geométrico de los puntos que equidistan de un punto interior llamado centro. Para comprender este concepto es necesario que primero entiendas a qué se refieren las nociones de *lugar geométrico* y *equidistancia*, una vez que hayas aprendido el significado de estos términos te puedes apoyar en la siguiente imagen para comprender y recordar más fácilmente cómo se define la *circunferencia*.\n[Figura: círculo con centro C, puntos A y B sobre la circunferencia, y la fórmula $\\overline{CA} = \\overline{CB}$]",
+   "id": "f0071"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t05",
+   "pag_ini": 40,
+   "pag_fin": 40,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n\n- EJEMPLO DE FÍSICA: Cuando estudies el tema de la caída libre utilizando la Segunda Ley de Newton, te darás cuenta que se basa en los conceptos de peso, fuerza, masa, aceleración y aceleración de la gravedad. Tales conceptos, con excepción del peso, se revisan por primera vez en temas previos y todos están íntimamente relacionados; de manera que si no comprendes alguno, será difícil que entiendas los demás. Al estudiar el tema elabora un cuadro de definiciones, como el que te presentamos enseguida. Al hacerlo comprobarás lo indispensable de los conceptos antecedentes.\n| Concepto | Definición | Fórmula | Ejemplo |\n| Peso | Es la fuerza que atrae los objetos hacia el centro de la Tierra. | $P = mg$ | Al cargar una cubeta llena de agua se siente que jala hacia abajo, debido a su peso. |\nReglas que señalan lo que es válido. Igual que en el fútbol, el ajedrez o el aprendizaje de un idioma, en materias como Matemáticas, Física y Química existen reglas que te indican lo que se permite y lo que no; ellas dirigen tu actuación para alcanzar un resultado y en algunos casos te ayudan a prever los efectos que se derivan de una acción específica. Para aprenderlas puedes tomar como referencia el siguiente ejemplo:\nAnalízalas hasta comprender los conceptos que incluye.",
+   "id": "f0072"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t05",
+   "pag_ini": 40,
+   "pag_fin": 40,
+   "texto": "- EJEMPLO DE MATEMÁTICAS: el tema de secciones planas de pirámides y prismas incluye las siguientes reglas: \"Las secciones planas que se forman en cualquier pirámide recta, al cortarla por planos paralelos a su base son figuras semejantes a la misma base [...]. Las secciones planas que se forman, en cualquier prisma recto, al cortarlo por planos paralelos a sus bases, son figuras congruentes a las mismas bases\".\nEn estas reglas, aparecen los conceptos de secciones planas, la pirámide recta, planos paralelos, figuras semejantes, base, prisma recto, figuras congruentes, los cuales debes comprender. Puedes usar cuadros de definiciones como los que se revisaron previamente y si el tema en cuestión no contiene la definición que buscas, localízala en otras partes del libro o en otros libros pero no pases a lo siguiente sin entender todos los conceptos. Puede ser que en alguna definición aparezcan conceptos que no conoces, también tienes que definirlos para entenderlos. A continuación se incluye un ejemplo para las reglas que se presentaron.\n1 Almaguer, G., Bazaldúa, J. M., Cantú, F. y Rodríguez, L. (1995). Matemáticas 3. México: Limusa\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías",
+   "id": "f0073"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t07",
+   "pag_ini": 41,
+   "pag_fin": 41,
+   "texto": "# Estrategias de estudio\n## EJEMPLO DE CUADRO DE DEFINICIONES\n| Conceptos | Definiciones | Ejemplos |\n| Secciones planas | Figuras que se forman al cortar un sólido geométrico por planos. | [Figura mostrando cortes planos en un prisma] |\n| Pirámide recta | Sólido que tiene como base un polígono cualquiera, sus caras (tantas en número como lados de aquél) son triángulos que se juntan en un sólo punto llamado vértice y forman un ángulo poliedro. Si la base es un cuadrilátero la pirámide se llama cuadrangular, si es un pentágono, pentagonal, etcétera. | Pirámides de Egipto. |\n| Planos paralelos | Elementos geométricos con dos dimensiones formados por puntos cuya distancia entre cualquiera de los puntos de uno y otro es la misma. | [Figura mostrando dos planos paralelos con una distancia de 1 cm] |\n| Figuras semejantes | Dos o más figuras u objetos son semejantes entre sí cuando tienen la misma forma. | Las hojas de los árboles, los frutos, las figuras geométricas. |\n| Base | Línea o superficie en que se supone que inside una figura. En algunas de éstas como el trapecio, cilindro, etc., se llama también base a la línea o superficie paralela a aquélla. | La parte de un mueble que está junto al piso. |\n| Prisma recto | Cuerpo terminado por dos caras planas, paralelas e iguales, que se llaman bases, y por tantos paralelogramos cuantos lados tenga cada base. Si éstas son triángulos, el prisma se llama triangular, si son pentágonos, pentagonal, etc. | Edificios o casas convencionales de dos o más pisos. |\n| Figuras congruentes | Dos o más objetos o figuras son congruentes cuando tienen la misma forma y el mismo tamaño. | Las tazas de una vajilla, un par de calcetines, dos figuras geométricas idénticas. |",
+   "id": "f0074"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t07",
+   "pag_ini": 42,
+   "pag_fin": 42,
+   "texto": "Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nUna vez que comprendiste todos los conceptos, analiza sus relaciones. Para ello, puedes utilizar esquemas y dibujos, como en el caso de las secciones planas de las pirámides y prismas rectos.\n[Figuras de pirámide y prisma recto con cortes paralelos]\nPosteriormente, resuelve problemas en los que pongas en práctica o uses las reglas. Para el ejemplo que se ha señalado, puedes hacer figuras de plastilina y cortarlas en planos paralelos para confirmar lo que dice la regla.\nLas reglas jamás deben aprenderse de memoria sin haberlas comprendido. Una vez que estés seguro de haber entendido la regla, usa asociaciones personales o parafrasea para que se te facilite recordarla pero sólo después de que sea clara para ti.",
+   "id": "f0075"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t07",
+   "pag_ini": 42,
+   "pag_fin": 42,
+   "texto": "- EJEMPLO DE FÍSICA: Esta disciplina más que en reglas, se basa en leyes, las cuales relacionan conceptos físicos para describir hechos o fenómenos de la naturaleza. Las leyes se expresan de manera resumida en expresiones matemáticas conocidas como fórmulas. Por ejemplo, la Segunda Ley de Newton se expresa mediante la siguiente fórmula: $F=ma$. Si se aplica a un cuerpo en caída libre da como resultado $p=mg$. Después de haber analizado y comprendido las relaciones que se expresan en las leyes, podrás resolver los problemas del campo particular al que pertenecen. El recuerdo de las fórmulas se facilita por medio de asociaciones. Así, para recordar la Segunda Ley de Newton, puedes imaginarte corriendo porque te persigue aceleradamente un hombre fuerte de gran masa corporal. De la misma forma, para recordar la ley de Ohm $V=RI$, puedes asociarla con la frase Victoria, Reina de Inglaterra. (Para recordar las reglas de un tema busca asociarlas con frases, imágenes, acrónimos o cualquier otra cosa que se te ocurra).\nUnidades de medida o sistemas de medición. Estos sistemas sirven para asignar valores numéricos a las variables u objetos que se estudian y así determinar la magnitud que presenta un fenómeno determinado. Este tipo de contenidos también se pueden recordar fácilmente si los asocias con imágenes, palabras o frases.\n\n- EJEMPLO DE FÍSICA: Cuando estudies la Segunda Ley de Newton deberás aprender que la fuerza y el peso se miden en newtons, la masa en kilogramos y la aceleración en segundos $(m/seg^2)$. Para recordar esta información puedes asociarla con lo que tú quieras para que te sea significativa.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 40",
+   "id": "f0076"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t08",
+   "pag_ini": 43,
+   "pag_fin": 43,
+   "texto": "# Estrategias de estudio\n## Métodos para resolver problemas. Es muy importante que el aspecto metodológico de las Matemáticas, la Física y la Química lo revises con mayor cuidado a como lo haces con otros textos. Un procedimiento que puedes seguir es el siguiente:\n\n- a. Da un vistazo para observar cuáles son los conceptos que se incluyen. Marca los que no conoces para que los estudies con más atención.\n\n- b. Lee sin prisa tratando de comprender; analizando —no sólo memorizando— cada cosa que se explica. Normalmente los temas incluyen un \"problema tipo\" que representa a todos aquellos que se pueden solucionar mediante ese mismo procedimiento. Detente ahí y razonalo con detenimiento. Si contiene algún concepto que no conoces, analízalo hasta que lo entiendas y regresa a capítulos anteriores si fuera necesario.\nDespués de que comprendiste la estructura del \"problema tipo\", resuelve otros problemas similares. Seguramente en el mismo capítulo de tus libros de consulta se presentan varios de ellos, observa cómo éstos se solucionan usando la misma lógica que en el ejercicio que se presentó como muestra.\n\n- c. Descansa unos minutos. Cuando retomes tu sesión de estudio revisa los problemas que aparecen en los ejercicios localizados en el interior o al final del capítulo; analízalos y resuélvelos. Si tienes dificultades con alguno regresa otra vez a la explicación del procedimiento y localiza en el texto un \"problema tipo\" semejante. Estúdialo y repite las actividades que se indican en el párrafo anterior.\n\n- d. Expresa en voz alta cada uno de los pasos del procedimiento y para recordarlos elabora las estrategias de asociación que necesites. Recuerda que la solución de problemas implica el uso de métodos sistemáticos.",
+   "id": "f0077"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t08",
+   "pag_ini": 43,
+   "pag_fin": 43,
+   "texto": "- EJEMPLO DE MATEMÁTICAS: Para recordar los pasos que se siguen al multiplicar dos binomios cuyos términos no son semejantes, puedes inventar la frase PePe PaSó SiemPre muchos SuStos con la multiplicación de binomios.\nEsa frase te plantea la necesidad de multiplicar el Primer término del primer binomio por el Primero del otro; después el Primer término del primero por el Segundo del otro; el Segundo término del primer binomio por el Primero del otro y el Segundo término de uno por el Segundo del otro (P x P, P x S, S x P, S x S), tal como se muestra enseguida.\n\\begin{aligned}\n(x+a)(y+b) &= xy + bx + ay + ab \\\\\n& \\text{P S P S}\n\\end{aligned}\n\n- EJEMPLO DE QUÍMICA: En el tema de oxidación y reducción se enseña a balancear ecuaciones por el método de los números de oxidación.² Al balancear reacciones químicas se debe tener presente la Ley de la Conservación de la Masa tal como se ha señalado, en el sentido de que el aprendizaje de cualquier contenido, ya sean conceptos, principios, leyes, teorías, procedimientos, se basa en otros elementos previos que se tienen que comprender. Esa ley indica que la suma total de las masas de los reactivos debe ser igual a la suma total de las masas de los productos. El procedimiento de balanceo se describe a continuación al desarrollar un ejemplo.\n² Romo, H., Delgado, V. y Terrazas, J. B. (1998). *Química 3. Educación secundaria*. México: Ediciones Castillo.",
+   "id": "f0078"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t09",
+   "pag_ini": 44,
+   "pag_fin": 44,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n## Balancear la siguiente ecuación\n$Zn + HCl \\rightarrow ZnCl_2 + H_2$\n### 1. Escribir los números de oxidación de cada elemento en las fórmulas de la ecuación.\n\\overset{0}{Zn} + \\overset{1+}{H}\\overset{1-}{Cl} \\rightarrow \\overset{2+}{Zn}\\overset{1-}{Cl}_2 + \\overset{0}{H_2}\n### 2. Tachar los números de oxidación en los elementos que no sufrieron cambios, en ambos lados de la ecuación.\n\\overset{0}{Zn} + \\overset{1+}{H}\\overset{1-}{Cl} \\rightarrow \\overset{2+}{Zn}\\overset{1-}{Cl}_2 + \\overset{0}{H_2}\n### 3. Escribir debajo de la ecuación los elementos que sufrieron cambios en su número de oxidación e indicar qué elemento se oxida, cuál se reduce y cuánto.\n\\overset{0}{Zn} + \\overset{1+}{H}\\overset{1-}{Cl} \\rightarrow \\overset{2+}{Zn}\\overset{1-}{Cl}_2 + \\overset{0}{H_2}\n$\\overset{0}{Zn}$ pasa a $\\overset{2+}{Zn}$ se oxida en 2\n$\\overset{1+}{H}$ pasa a $\\overset{0}{H_2}$ se reduce en 1\n\\overset{0}{Zn} \\rightarrow \\overset{2+}{Zn}\n[Gráfica con ejes numéricos y flechas indicando cambios de oxidación]\n### 4. Los números encontrados que nos indican los cambios en el estado de oxidación y reducción, los escribimos debajo de cada fórmula que tenga los átomos oxidados y reducidos en mayor número. En el lado derecho hay un átomo de zinc y dos de hidrógeno, total: tres.\nEn el lado izquierdo hay un átomo de Zn y uno de hidrógeno, total: dos, por lo que los escribimos en el lado derecho, que es donde hay más.\n\\begin{array}{ccc}\n1 & + & 1 = \\textcircled{2} \\\\\n\\overset{0}{Zn} & + & \\overset{1+}{HCl} \\rightarrow \\frac{\\overset{2+}{Zn}\\overset{1-}{Cl}_2}{2} + \\frac{\\overset{0}{H_2}}{1} \\\\\n\\textcircled{1} & + & \\textcircled{2} = \\textcircled{3}\n\\end{array}\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías",
+   "id": "f0079"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t10",
+   "pag_ini": 45,
+   "pag_fin": 45,
+   "texto": "# Estrategias de estudio\n5. Multiplicar los números escritos abajo por el número de átomos de arriba que sufrió cambio.\n$Zn^0 + HCl \\rightarrow (ZnCl_2) + (H_2)$\n$\\begin{array}{ll} 1+1- & 2+1- \\\\ 2 \\times 1 = 2 & 1 \\times 2 = 2 \\end{array}$\nEl 2 se multiplicó por 1 porque es un solo átomo de Zn.\nEl 1 en el hidrógeno se multiplica por 2, ya que hay dos átomos de hidrógeno.\n6. Los productos obtenidos indican los electrones ganados y perdidos. Para balancearlos los intercambiamos. El número de electrones que perdió el $Zn^0$, (dos) se le escribe como coeficiente al $H_2$ y el número de electrones que ganó el $H_2$ (dos) se lo escribimos como coeficiente al $ZnCl_2$\n$Zn + HCl \\rightarrow 2ZnCl_2 + 2H_2$\n7. Con estos coeficientes como base se procede a equilibrar la ecuación, tomando en cuenta que en los reactivos como en los productos debe haber la misma cantidad de átomos.\n$2Zn + HCl \\rightarrow 2ZnCl_2 + 2H_2$\nComo hay dos Zn a la derecha colocamos el número 2 en el Zn de la izquierda, a la derecha tenemos cuatro hidrógenos (dos de coeficiente por dos de subíndice) por lo que se escribe el número 4 como coeficiente del HCl.\n$2Zn + 4HCl \\rightarrow 2ZnCl_2 + 2H_2$\nSi la ecuación queda con coeficientes que son múltiplos entre sí, se procede a simplificarlos dividiendo entre el más pequeño. En este caso, la ecuación se divide entre 2 y la ecuación queda de la siguiente manera.\n$Zn + 2HCl \\rightarrow ZnCl_2 + H_2$\n8. Comprobación: Escribir debajo de la ecuación el número de átomos de cada lado, si las cantidades resultan iguales la ecuación está correctamente balanceada.\n$[Zn + 2HCl \\rightarrow ZnCl_2 + H_2]$\n1 Zn = 1 Zn\n2 H = 2 H\n2 Cl = 2 Cl",
+   "id": "f0080"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t11",
+   "pag_ini": 46,
+   "pag_fin": 46,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nRecuerda que para aprender los métodos de resolución de problemas, tienes que analizar los conceptos que se incluyen en la descripción del procedimiento, con el fin de asegurarte que los comprendes.\nEn el ejercicio descrito se presentan conceptos como: balanceo de ecuaciones, número de oxidación, reducción, átomos, electrones, coeficiente, reactivos, productos, múltiplo y simplificación, entre otros. ¿Sabes a qué se refiere cada uno de estos términos? Si no es así, puedes elaborar un cuadro de definiciones como el que se te mostró en el apartado de conceptos especializados.\nUna vez que entiendas los conceptos básicos, lee con cuidado cada paso que se describe y analizalo. Trata de no memorizar, sino de comprender. Repasa el procedimiento completo para que te quede claro cuál es el \"problema tipo\" o \"procedimiento modelo\" que puedes utilizar con otros problemas similares.\nFinalmente, realiza varios ejercicios en los que apliques el procedimiento hasta que lo domines. Al final puedes asociarlo con cualquier cosa que te recuerde los pasos y su secuencia.\nPodrías tal vez inventar una frase como la que sigue, a partir de las palabras clave de cada paso: \"no tacha cambios. Al mayor se le multiplica e intercambian bajo la conservación de la masa y al final simplificar\".\nNo = Números de oxidación. Paso 1.\ntacha = Tachar los que no sufrieron cambios. Paso 2.\ncambios = Escribir los que cambiaron en oxidación o reducción. Paso 3.\nAl mayor = Escribir los cambios en la fórmula con mayor número de átomos. Paso 4.\nse le multiplica = Multiplicar los de abajo por el número de átomos. Paso 5.\ne intercambian = Intercambiar los electrones ganados y perdidos. Paso 6.\nbajo la conservación de la masa y al final simplificar = Reactivos y productos deben tener la misma cantidad de la masa y al final átomos. Simplificar si existen coeficientes múltiplos. Paso 7.\nLas asociaciones son arbitrarias y sólo son útiles para que recuerdes cuáles son los pasos del procedimiento y su secuencia, para ello puedes utilizar frases, dibujos, esquemas o cualquier otra cosa que te sirva para ese fin. Memoriza estos contenidos sólo después de que hayas comprendido muy bien las actividades que implica el procedimiento.\nAntes de trabajar de la manera que te señalamos:",
+   "id": "f0081"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t11",
+   "pag_ini": 46,
+   "pag_fin": 46,
+   "texto": "- Lee el tema completo de manera rápida.\n\n- Lee una segunda vez más detenidamente, para que identifiques conceptos especializados, reglas, sistemas de medida y métodos para solucionar problemas.\n\n- Estudia con atención cada uno de estos aspectos, usando las técnicas correspondientes.",
+   "id": "f0082"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t11",
+   "pag_ini": 47,
+   "pag_fin": 47,
+   "texto": "# Estrategias de estudio\nProcedimientos para aprender la mayor parte de los temas de Biología, Historia, Geografía, Filosofía, Literatura o cualquiera que contenga conceptos, principios, teorías, hechos y/o acontecimientos\nConceptos. Puedes definirlos como los términos que se usan en cada materia. Frecuentemente son menos precisos de los que se utilizan en Matemáticas. Para aprenderlos puedes elaborar cuadros de tres columnas. En la primera escribe el concepto que debes aprender, en la segunda su definición y en la tercera algunos ejemplos. Si conviene, incluye otras columnas en las que puedas escribir más información que te ayude a comprenderlos. Una vez hecho esto, asocia los conceptos con palabras, frases o imágenes que te permitan memorizarlos más fácilmente. También puedes relacionar entre sí los conceptos de un mismo tema.",
+   "id": "f0083"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t11",
+   "pag_ini": 47,
+   "pag_fin": 47,
+   "texto": "- EJEMPLO DE GEOGRAFÍA: En el tema de movimientos de las aguas oceánicas de la materia de geografía física y política encontraremos varios conceptos. Para aprenderlos puedes elaborar un cuadro como el que te presentamos a continuación. En la columna de ejemplos es posible hacer dibujos de los diferentes conceptos o escribir los que te sean familiares.\n| Conceptos | Definiciones | Ejemplos |\n| Olas | Movimiento superficial de las aguas marinas, debido a la fricción que produce el viento al entrar en contacto con ellas. Se manifiesta como una ondulación. Existen dos tipos, de oscilación y de traslación. | Como en las playas de Acapulco. |\n| Olas de oscilación | Las que tienen un movimiento ondulatorio. Se dividen en olas forzadas o “mar de viento” y olas libres o “mar tendida”. | Como las de alta mar. |\n| Olas forzadas o “mar de viento” | Se generan por vientos locales. | Las que se producen al caer la tarde cuando el viento aumenta. |\n| Olas libres o “mar tendida” | Se provocan por el viento de lugares distantes, pero su efecto se propaga abarcando extensas áreas. | Las que llevan a la playa objetos de lugares lejanos. |\n| Olas de traslación | Las que llegan a la playa y rompen sobre acantilados y playas. | Las que mojan los pies cuando caminamos en la playa. |\n| Corrientes marinas planetarias | Las de mayor magnitud en influencia. Son grandes volúmenes de agua que se desplazan en una trayectoria definida con temperatura y velocidad uniformes. | Las corrientes cálidas que nos llegan de América del Sur. |\n| Mareas | Ascenso y descenso periódicos del nivel del agua por las fuerzas de atracción del sol y de la luna. El límite máximo al que llega se le llama pleamar y el límite inferior al que baja bajamar. | La playa sube y baja a lo largo del día. |\nAndrade, V., Valle, H., Sánchez, H. y García, N. (1995). Geografía física y política. México: Trillas.",
+   "id": "f0084"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t11",
+   "pag_ini": 48,
+   "pag_fin": 48,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nDespués de que elaboraste el cuadro puedes imaginar que te encuentras acostado en la playa sobre un colchón y que sientes los efectos de cada una de las olas, así como de las corrientes marinas y mareas y que las tocas con tu mano al mismo tiempo que las identificas.\n**Principios.** Son enunciados acerca de relaciones entre conceptos que explican cómo se espera que los hechos, fenómenos u objetos se muestren o comporten. También describen el funcionamiento de las cosas o la forma en que están estructuradas. Por ejemplo, en el tema de *Componentes abióticos y bióticos del ecosistema*, tenemos el siguiente principio: el tipo de ecosistema depende de la interacción entre los factores bióticos y abióticos.\nSi al estudiar te topas con algún principio, subraya los conceptos que incluye (en el ejemplo: factores bióticos, factores abióticos, ecosistema), asegúrate de comprenderlos todos y desarrolla ejemplos en los cuales se manifieste dicho principio.\n**Teorías.** Para estudiar una teoría lee toda la información que encuentres al respecto, después vuelve a revisarla y contesta las siguientes preguntas: ¿cuáles son sus conceptos fundamentales?, ¿cuáles son sus principios?, ¿qué fenómenos o procesos explica?, ¿cómo los explica?, ¿quién la formuló?, ¿sustituyó a una teoría previa?, ¿a cuál?, ¿en qué consistieron los cambios?\nSi tus textos de consulta no incluyen la información suficiente para responder a estas preguntas, contesta las que puedas y formula otras que consideres importantes para lograr un conocimiento completo e integrado. Posteriormente estudia las respuestas (ya no el texto completo) y trata de explicarlas con tus propias palabras. Repasa las respuestas cuantas veces sea necesario y vuelve a consultar en el libro las partes que no puedes explicar.",
+   "id": "f0085"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t11",
+   "pag_ini": 48,
+   "pag_fin": 48,
+   "texto": "- EJEMPLO DE BIOLOGÍA: Después de leer la teoría de las nubes de polvo se pudieron plantear y responder las siguientes preguntas:\n - a) ¿Qué fenómeno explica? Explica el origen de los planetas y sus satélites.\n - b) ¿Cuáles son sus conceptos fundamentales?\n - Nube de polvo,\n - Protoplaneta,\n - Atracción de la gravedad,\n - Leyes del movimiento y de la gravitación.\n - c) ¿Cuáles son sus principios?\n - Los planetas surgieron a partir de masas pequeñas formadas por nubes de partículas de polvo y gas.\n - Los satélites se formaron desde el estado de protoplaneta.\n - d) ¿Cómo explica el origen de los planetas y satélites? Explica que las nubes de polvo y gas que se desprendieron de las estrellas recién formadas se mantuvieron\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 46",
+   "id": "f0086"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t11",
+   "pag_ini": 49,
+   "pag_fin": 49,
+   "texto": "# Estrategias de estudio\nunidas por la atracción de la gravedad. Esas nubes fueron creciendo al reunir cada vez más partículas sólidas de polvo a base de óxidos de hierro, silicatos y cristales de agua. Los cuerpos pequeños fueron capturados por los más grandes hasta formar otros de mayor tamaño llamados protoplanetas. Éstos giraron alrededor de los astros siguiendo las leyes del movimiento y de la gravitación hasta condensarse y formar los planetas. Cuando los planetas se condensaron al formar planetas en fusión, el material periférico de las nubes de polvo pudo haberse reunido por separado y originar los satélites.\ne) ¿Qué evidencia confirma la teoría?\nLa existencia de nubes gigantescas de gas y polvo en los espacios interestelares.\nf) ¿Existe otra teoría alternativa?\nSí, la Teoría Planetesimal, sin embargo, es improbable.\ng) ¿Cómo explica la creación de los planetas?\nUn astro que pasó cerca del sol, o chocó con él, provocó que se desprendieran enormes mareas de gas en ignición. Esas masas se enfriaron lentamente, se licuaron, luego se condensaron y al hacerse coalescentes formaron los planetas.\nh) ¿Cuál es su crítica?\nLa improbabilidad física de que masas ígneas relativamente pequeñas liberadas repentinamente de la fuerza gravitacional del sol se enfriaran y condensaran en lugar de expandirse explosivamente.\nTal como lo hicimos en el ejemplo, cuando estudies una teoría, formula preguntas que te ayuden a analizar y comprender la información.\n**Hechos o acontecimientos.** Aunque pueden ser sinónimos, consideraremos un hecho como aquello que indica un dato o un registro válido y como un acontecimiento algo que sucedió.",
+   "id": "f0087"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t11",
+   "pag_ini": 49,
+   "pag_fin": 49,
+   "texto": "Por ejemplo, son solamente hechos que el agua hierve a los 100 grados Celsius y que Ciudad Victoria es la capital del estado de Tamaulipas, mientras que el descubrimiento de América por Cristóbal Colón es propiamente un acontecimiento, que también podría ser calificado como un hecho histórico.\nSi lo que aparece en el tema que estudias son hechos, la mejor forma de aprenderlos es asociarlos con cualquier cosa, frase o imagen que inventes o también por medio de cuadros que tú elabores.\nSi lo que estudias se basa en acontecimientos, te sugerimos: leer el tema completo; volverlo a leer para contestar las siguientes preguntas: ¿qué pasó?, ¿cuándo pasó?, ¿dónde?, ¿quiénes participaron?, ¿por qué pasó?, ¿cuáles fueron las razones de que sucediera en esa forma?, ¿cuál es su importancia?, ¿qué consecuencias tuvo? Finalmente, después analizar las preguntas y respuestas, debes regresar al texto si consideras que algo no concuerda o no está claro. Si la información disponible no es suficiente para contestar todas las preguntas, de cualquier forma contesta tantas como te sea posible.",
+   "id": "f0088"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t12",
+   "pag_ini": 50,
+   "pag_fin": 50,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n\n- EJEMPLO DE HISTORIA DE MÉXICO: El siguiente texto puedes aprenderlo mejor siguiendo las sugerencias que te hemos ofrecido para estudiar los acontecimientos.\nEl periodo histórico conocido como Porfiriato, pues la figura dominante durante él fue el general Porfirio Díaz, abarcó los años de 1876 a 1911. La primera etapa de este periodo se desdobla en las administraciones de Porfirio Díaz (1876-1880) y de Manuel González (1880-1884). Se le denomina \"tuxtepecana\" porque se sustentó en el Plan de Tuxtepec, que fue la bandera esgrimida por Díaz para combatir al gobierno de Lerdo de Tejada.\n¿Qué pasó? El periodo conocido como porfiriato o tuxtepecana.\n¿Cuándo pasó? Entre los años 1876 y 1911. De 1876 a 1880 gobernó Porfirio Díaz y de 1880 a 1884 Manuel González.\n¿Quiénes participaron? Porfirio Díaz, Manuel González y Lerdo de Tejada.\n¿Por qué pasó? Porque Porfirio Díaz combatió al gobierno de Lerdo de Tejada poniendo como bandera el Plan de Tuxtepec.\nOtra forma en la que puedes estudiarlo es acomodar primero los periodos cuando sucedieron los acontecimientos en lo que se conoce como línea del tiempo. Es decir, primero responde a la pregunta ¿cuándo pasó? para cada periodo responde las demás: ¿qué pasó?, ¿dónde?, ¿quiénes participaron?, ¿por qué pasó?, ¿qué consecuencias tuvo?, y otras que consideres importantes para organizar la información.",
+   "id": "f0089"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t12",
+   "pag_ini": 50,
+   "pag_fin": 50,
+   "texto": "- EJEMPLO DE HISTORIA DE MÉXICO: Al aplicar el procedimiento que te sugerimos en los temas sobre la Revolución de Ayutla, la Reforma, la Constitución de 1857 y la Guerra de Tres Años quedará algo semejante a la siguiente tabla:\n## ¿CUÁNDO PASÓ?\n| ¿Qué pasó?<br>Revolución de Ayutla<br>y caída de Santa Anna.<br><br>¿Dónde?<br>Guerrero.<br><br>¿Quiénes participaron?<br>Juan Álvarez,<br>Florencio Villarreal<br>e Ignacio Comonfort. | ¿Qué pasó?<br>Leyes de Reforma y Constitución de 1857.<br><br>¿Dónde?<br>Cd. de México y Puebla.<br><br>¿Quiénes participaron?<br>Juan Álvarez, Luis Gonzaga Osollo,<br>Ignacio Comonfort, Miguel Miramón,<br>Francisco Zarco, Guillermo Prieto,<br>Benito Juárez y Félix Zuloaga. | ¿Qué pasó?<br>Guerra de Reforma o Guerra de Tres Años.<br><br>¿Dónde?<br>Guanajuato y Veracruz.<br><br>¿Quiénes participaron?<br>Benito Juárez, Félix Zuloaga,<br>Miguel Miramón y<br>Jesús González Ortega. |\n4 González de Lemoine, G. et al. (1997). Atlas de Historia de México. México: UNAM-Limusa.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 48",
+   "id": "f0090"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t13",
+   "pag_ini": 51,
+   "pag_fin": 51,
+   "texto": "¿Por qué pasó y cómo?\nAl caer Santa Anna los liberales se\nenfrentaron con los conservadores\npara imponer su proyecto de nación.\nEn octubre de 1855, se eligió el\nCongreso Constituyente que\npromulgó la Ley Juárez que suprimió\nlos fueros militar y eclesiástico. Juan\nÁlvarez renunció el 11 de diciembre y\nen su lugar quedó Ignacio Comonfort,\nquien no tuvo mucha aceptación. En\nespecial se le opuso el coronel Luis\nGonzaga Osollo en Puebla. Para\nsometer la rebelión se promulgaron\nlas Leyes de Lerdo e Iglesias fundamentalmente en contra de la Iglesia.\nLos conservadores se levantaron con\nMiguel Miramón a la cabeza. El 14 de\nfebrero se reunió el Congreso Constituyente, el cual promulgó la Constitución de 1857 con la participación\ndestacada de Francisco Zarco y\nGuillermo Prieto, quienes se opusieron a la iniciativa de los conservadores a restablecer la Constitución de\n1824. De acuerdo con la nueva\nConstitución se llevaron a cabo\nelecciones. Benito Juárez fue nombrado presidente de la Suprema\nCorte, eventual sustituto del presidente. Ignacio Comonfort, convencido de no enfrentar los problemas\nque se le presentaron, se unió al\nconservador Félix Zuluaga bajo el\nPlan de Tacubaya que abolía la\nConstitución de 1857 y confirmaba a\nIgnacio Comonfort como presidente.\nSe encarceló a Benito Juárez. Zuloaga\nexigió la abolición de todas las leyes\nliberales. Ignacio Comonfort se dio\ncuenta de su error al aliarse con los\nconservadores y liberó a Benito\nJuárez, quien asumió la presidencia, estableciendo el gobierno\nde la República el 19 de\nenero de 1858 en Guanajuato.",
+   "id": "f0091"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t14",
+   "pag_ini": 52,
+   "pag_fin": 52,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\n\n- ¿Qué consecuencias tuvo?\n - Santa Anna expidió un decreto el 8 de agosto de 1855, en el cual dejaba la presidencia en manos de los generales Mariano Salas y Martín Carrera. Se nombró a Juan Álvarez como presidente interino quien integró su gabinete con liberales como Melchor Ocampo, Benito Juárez, Guillermo Prieto e Ignacio Comonfort.\n\n- ¿Qué consecuencias tuvo?\n - El triunfo de la Revolución de Ayutla puso fin a la era santannista e inició la Reforma.\n\n- Por otro lado, una junta militar nombró presidente a Zuloaga, con lo cual se tuvieron dos presidentes y dos gobiernos, uno liberal y otro conservador.\n\n- ¿Qué consecuencias tuvo?\n - La Guerra de Reforma o Guerra de Tres Años.\n\n- ¿Qué consecuencias tuvo?\n - La derrota de los conservadores no los llevó a abandonar su lucha por una Monarquía.\nTe recomendamos que primero leas el tema completo. Después lo hagas por segunda ocasión para que identifiques cuáles son sus conceptos, principios, teorías, hechos y/o acontecimientos. Finalmente, estudia cada uno de la manera que te sugerimos, en función de su naturaleza.\nÁrea de las Ciencias Físico Matemáticas y de las Ingenierías 50",
+   "id": "f0092"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t14",
+   "pag_ini": 53,
+   "pag_fin": 53,
+   "texto": "# Sugerencias para responder el examen\n## Objetivo\nAdquirir estrategias para enfrentar exámenes de opción múltiple.\n## Importancia\nPara la resolución de exámenes te ayudará conocer y aplicar lo siguiente:\n\n- Evitar distracciones mientras resuelves el examen.\n\n- Analizar la estructura general del examen.\n\n- Saber cómo resolver las preguntas.\n\n- Utilizar adecuadamente la hoja de respuestas.",
+   "id": "f0093"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t14",
+   "pag_ini": 54,
+   "pag_fin": 54,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nEl examen de selección consiste en una prueba de opción múltiple. Por ello, además de estudiar los contenidos que se incluyen en el examen, es importante que emplees estrategias adecuadas para responder este tipo de evaluación escrita.\nEn este apartado de la guía se presentan sugerencias para responder un examen de opción múltiple.\n## Durante el examen\nUna vez que estás sentado frente al examen y tu hoja de respuestas, cuentas con un tiempo determinado para responder todas las preguntas. Para trabajar con mayor eficacia considera las siguientes recomendaciones:\n### Ignora a los demás concursantes\nNo te distraigas observando a otros concursantes. Considera el examen como una prueba atlética. En el momento que un atleta se detiene a observar cómo lo están haciendo los demás, pierde concentración y efectividad. Concéntrate en tu desempeño, evita contagiarte con la ansiedad o la falta de concentración de los demás.\n### Toma unos segundos para revisar todo el examen\nLa estructura del examen oficial será similar a la del examen muestra que se presenta en esta guía. De cualquier forma, tómame unos segundos para hacer una revisión general. La idea es que tengas una primera impresión de la tarea que tienes enfrente. No te angusties si encuentras contenidos que no sepas.\n### Escucha con atención las instrucciones que te proporciona el aplicador\nEscucha atentamente las instrucciones de los aplicadores para que posteriormente no tengas necesidad de solicitarles que te las repitan, ya que esto te quitaría tiempo para resolver el examen.\n### Trabaja lo más rápida y cuidadosamente posible sin invertir mucho tiempo en cada pregunta\nEl examen se califica de acuerdo con el número de aciertos. Todas las preguntas tienen el mismo valor. Por lo tanto, es preferible que respondas todo el examen en el tiempo disponible a que, por ser más preciso en tus respuestas, dejes reactivos sin responder.\n### Examina todas las opciones antes de hacer tu elección final\nPor lo general, las opciones de respuesta a una pregunta de opción múltiple pueden parecer correctas. No te apresures a seleccionar una opción sin haber leído cuidadosamente todas las demás.",
+   "id": "f0094"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t14",
+   "pag_ini": 55,
+   "pag_fin": 55,
+   "texto": "Tu hoja de respuestas será examinada por un lector óptico y una computadora, por ello es muy importante que\nllenes correctamente los alveolos con tus respuestas. Las tachaduras, los llenados parciales y otras marcas\nprovocan errores de lectura ocasionando que se califique como incorrecta una respuesta que puede ser\ncorrecta. Lo mismo puede suceder si llenas incorrectamente el área y/o la versión del cuaderno que te fue\nasignado.",
+   "id": "f0095"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t14",
+   "pag_ini": 56,
+   "pag_fin": 56,
+   "texto": "# Guía para preparar el examen de selección para ingresar a la licenciatura • UNAM-2019\nVerifica periódicamente que estás contestando las preguntas en los renglones correspondientes de la hoja de respuestas\nSi te saltas alguna pregunta para responderla más tarde, debes cuidarte de no perder el orden en la hoja de respuestas.\nRevisa la hoja de respuestas antes de entregarla\nFinalmente, verifica que no hayas dejado preguntas sin contestar y que estén correctos: tu número de comprobante, tu nombre, el área que corresponde a la carrera de tu elección y la versión del examen y tu firma.",
+   "id": "f0096"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t14",
+   "pag_ini": 57,
+   "pag_fin": 57,
+   "texto": "# Examen muestra\n**Objetivo**\nResponder preguntas parecidas a las del examen de selección.\n**Importancia**\nResolver el examen muestra te ayudará a:\n\n- Identificar cómo son las preguntas del examen.\n\n- Saber cuántas preguntas se presentan por asignatura.\n\n- Estimar el tiempo que necesitas para resolverlo.\n\n- Examinar tus conocimientos.",
+   "id": "f0097"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t14",
+   "pag_ini": 69,
+   "pag_fin": 69,
+   "texto": "# Examen muestra\n34. ¿Cuál es la opción que representa la reacción del bióxido de carbono con el agua para formar ácido carbónico?\n\n- A) $H_2O + CO \\rightarrow H_2CO_2$\n\n- B) $H_2O + CO \\rightarrow H_2CO_3$\n\n- C) $CO_2 + H_2O \\rightarrow H_2CO_3$\n\n- D) $H_2O + CO_2 \\rightarrow 2HCO_3$\n35. Una proteína está formada por\n\n- A) un polímero de glúcidos.\n\n- B) una cadena de aminoácidos.\n\n- C) un conjunto de triglicéridos.\n\n- D) una serie de enzimas.\n36. A partir de los siguientes valores de entalpía, ¿cuál es la reacción exotérmica que desprendió mayor cantidad de energía?\n\n- A) $CO \\Delta H^\\circ = -110.5 \\frac{kJ}{mol}$\n\n- B) $NO_2 \\Delta H^\\circ = +33.2 \\frac{kJ}{mol}$\n\n- C) $C_2H_4 \\Delta H^\\circ = +52.5 \\frac{kJ}{mol}$\n\n- D) $SO_3 \\Delta H^\\circ = -395.7 \\frac{kJ}{mol}$\nGEOGRAFÍA\n37. Se conoce como _________ a la separación de las placas tectónicas impulsadas por las corrientes convectivas.\n\n- A) divergencia\n\n- B) convergencia\n\n- C) transformación\n\n- D) subducción\n38. Ciudades que se localizan en una zona de riesgo volcánico y sísmico en el continente americano.\n\n- A) Sao Paulo y Buenos Aires.\n\n- B) Houston y Asunción.\n\n- C) Nueva York y Monterrey.\n\n- D) Puerto Príncipe y Santiago de Chile.\n39. Al viajar de Chihuahua a Sinaloa, la cadena montañosa que se recorre, es la Sierra\n\n- A) Madre Occidental.\n\n- B) De la Breña.\n\n- C) Madre Oriental.\n\n- D) Volcánica Transversal.\n40. Es el río que comunica a Moscú con el mar Caspio.\n\n- A) Ural.\n\n- B) Volga.\n\n- C) Lena.\n\n- D) Duina.\n41. El aumento de bióxido de carbono en la atmósfera es ocasionado principalmente por la\n\n- A) combustión del petróleo.\n\n- B) utilización de aerosoles.\n\n- C) destrucción de la capa de ozono.\n\n- D) presencia de lluvia ácida.\n42. Es la causa que genera hundimientos en áreas de la Ciudad de México.",
+   "id": "f0098"
+  },
+  {
+   "materia": "Geografía",
+   "tema_id": "t14",
+   "pag_ini": 69,
+   "pag_fin": 69,
+   "texto": "- A) Fractura del subsuelo.\n\n- B) Aumento del asentamiento humano.\n\n- C) Ubicación en zona sísmica.\n\n- D) Sobreexplotación de mantos acuíferos.\n67 Código de aplicación 15211",
+   "id": "f0099"
+  }
+ ],
+ "version": 1,
+ "huella": "b952cb862f65bf0af2721a8099d1362af3e669e5"
+}

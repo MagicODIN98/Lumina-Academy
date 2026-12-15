@@ -68,7 +68,15 @@ def _leer_pdf_texto(ruta: str) -> List[str]:
         raise IngestaError("Falta una librería para leer PDFs: pip install pdfplumber")
 
 
-def _renderizar_pagina_pdf(ruta: str, indice: int, lado_max: int = 1800) -> bytes:
+def _lado_max() -> int:
+    """Lado mayor (px) de las imágenes que se mandan al modelo. Menos = más rápido y menos atascos."""
+    try:
+        return max(600, int(os.environ.get("GUIA_IMAGEN_LADO", "1800")))
+    except ValueError:
+        return 1800
+
+
+def _renderizar_pagina_pdf(ruta: str, indice: int, lado_max: Optional[int] = None) -> bytes:
     """Página del PDF → JPEG (para transcribirla con visión)."""
     try:
         import pypdfium2 as pdfium
@@ -82,7 +90,8 @@ def _renderizar_pagina_pdf(ruta: str, indice: int, lado_max: int = 1800) -> byte
     return _a_jpeg(img, lado_max)
 
 
-def _a_jpeg(img, lado_max: int = 1800) -> bytes:
+def _a_jpeg(img, lado_max: Optional[int] = None) -> bytes:
+    lado_max = lado_max or _lado_max()
     if max(img.size) > lado_max:
         k = lado_max / max(img.size)
         img = img.resize((int(img.width * k), int(img.height * k)))
@@ -95,17 +104,40 @@ PROMPT_TRANSCRIBIR = (
     "Transcribe TODO el texto de esta página de una guía de estudio, tal como aparece y en el mismo orden. "
     "Usa Markdown simple (títulos con #, listas con -). Escribe las fórmulas en LaTeX entre $...$. "
     "Si hay una figura o gráfica, descríbela en una sola línea entre corchetes. "
+    "Omite las líneas de puntos (.....), las rayas (-----) y los espacios decorativos: no los copies. "
     "No resumas, no corrijas y no agregues comentarios: devuelve únicamente la transcripción."
 )
+
+
+def colapsar_repeticiones(texto: str) -> str:
+    """Puntos, rayas o guiones bajos en cadena (índices, tablas) y líneas idénticas seguidas se reducen:
+    son lo que hace que el modelo se atore repitiendo."""
+    texto = re.sub(r"([^\w\s])\1{4,}", r"\1\1\1", texto)
+    texto = re.sub(r"(?m)^(.{1,80})\n(?:\1\n){3,}", r"\1\n", texto)
+    return re.sub(r"(?:\. ){5,}", "... ", texto)
 
 
 def transcribir_imagen(imagen: bytes, mime: str, proveedor: str, modelo: Optional[str]) -> str:
     r = llm.completar(
         [{"rol": "usuario", "texto": PROMPT_TRANSCRIBIR}], proveedor, modelo,
-        temperatura=0.0, max_tokens=3500,
+        temperatura=0.2, max_tokens=3500,          # a 0 el modelo cae más en bucles de repetición
         imagenes=[{"mime": mime, "b64": base64.b64encode(imagen).decode("ascii")}],
     )
-    return r["texto"]
+    return colapsar_repeticiones(r["texto"])
+
+
+def _transcribir_pagina(contexto: str, imagen: bytes, proveedor: str, modelo: Optional[str],
+                        avisos: list) -> Optional[str]:
+    """Transcribe una página. Si el modelo se atora repitiendo (tras sus reintentos) se OMITE esa página con
+    un aviso en vez de abortar toda la guía. Cualquier otro error (servidor caído, sin clave…) sí aborta."""
+    try:
+        return transcribir_imagen(imagen, "image/jpeg", proveedor, modelo)
+    except llm.LLMError as e:
+        if llm.es_repeticion(e):
+            avisos.append(f"{contexto}: el modelo se atoró repitiendo texto y se omitió. "
+                          "Prueba con otro modelo o agrégala a mano.")
+            return None
+        raise IngestaError(f"{contexto}: {e}") from e
 
 
 def _paginas_virtuales(texto: str, tam: int = 3500) -> List[str]:
@@ -124,13 +156,14 @@ def _paginas_virtuales(texto: str, tam: int = 3500) -> List[str]:
 
 
 def leer_paginas(ruta: str, vision: str, proveedor: str, modelo: Optional[str], progreso: dict,
-                 guardar: Callable, cb: Callable, cancelar: Callable) -> List[str]:
+                 guardar: Callable, cb: Callable, cancelar: Callable, avisos: Optional[list] = None) -> List[str]:
     """
     Devuelve el texto de cada página (índice 0 = página 1).
     vision: "auto" (sólo páginas sin texto) | "siempre" | "nunca"
     """
     ext = os.path.splitext(ruta)[1].lower()
     cache_v = progreso.setdefault("paginas_vision", {})
+    avisos = avisos if avisos is not None else []
 
     # ── Imágenes sueltas o carpeta de imágenes ───────────────────────
     if os.path.isdir(ruta) or ext in EXT_IMAGEN:
@@ -143,7 +176,7 @@ def leer_paginas(ruta: str, vision: str, proveedor: str, modelo: Optional[str], 
             archivos = [ruta]
         if not archivos:
             raise IngestaError("La carpeta no tiene imágenes (.jpg, .png, .webp).")
-        paginas = []
+        paginas, fallidas = [], 0
         for i, f in enumerate(archivos):
             if cancelar():
                 raise IngestaCancelada()
@@ -151,9 +184,16 @@ def leer_paginas(ruta: str, vision: str, proveedor: str, modelo: Optional[str], 
             if str(i) not in cache_v:
                 from PIL import Image
                 with Image.open(f) as im:
-                    cache_v[str(i)] = transcribir_imagen(_a_jpeg(im.convert("RGB")), "image/jpeg", proveedor, modelo)
+                    texto = _transcribir_pagina(f"Imagen «{os.path.basename(f)}»", _a_jpeg(im.convert("RGB")),
+                                                proveedor, modelo, avisos)
+                if texto is None:
+                    fallidas += 1                      # no se guarda: al reanudar se vuelve a intentar
+                    paginas.append("")
+                    continue
+                cache_v[str(i)] = texto
                 guardar()
             paginas.append(cache_v[str(i)])
+        _verificar_fallidas(fallidas, len(archivos))
         return paginas
 
     # ── Texto plano ──────────────────────────────────────────────────
@@ -172,15 +212,29 @@ def leer_paginas(ruta: str, vision: str, proveedor: str, modelo: Optional[str], 
         pendientes = []
     else:
         pendientes = list(range(len(paginas))) if vision == "siempre" else escasas
+    fallidas = 0
     for n, i in enumerate(pendientes):
         if cancelar():
             raise IngestaCancelada()
         cb("Transcribiendo páginas con visión", n, len(pendientes), f"página {i + 1}")
         if str(i) not in cache_v:
-            cache_v[str(i)] = transcribir_imagen(_renderizar_pagina_pdf(ruta, i), "image/jpeg", proveedor, modelo)
+            texto = _transcribir_pagina(f"Página {i + 1}", _renderizar_pagina_pdf(ruta, i), proveedor, modelo, avisos)
+            if texto is None:
+                fallidas += 1                          # no se guarda: al reanudar se vuelve a intentar
+                paginas[i] = ""
+                continue
+            cache_v[str(i)] = texto
             guardar()
         paginas[i] = cache_v[str(i)]
+    _verificar_fallidas(fallidas, len(pendientes))
     return paginas
+
+
+def _verificar_fallidas(fallidas: int, total: int) -> None:
+    if total and fallidas > 0.3 * total:
+        raise IngestaError(
+            f"El modelo se atoró repitiendo texto en {fallidas} de {total} páginas. Prueba con otro modelo "
+            "con visión (o con la nube: gemini) o reduce el tamaño de las imágenes.")
 
 
 # ═════════════════════════════════════════════════════════════════════
@@ -191,7 +245,7 @@ def limpiar_paginas(paginas: List[str]) -> List[str]:
     limpias = []
     for t in paginas:
         t = re.sub(r"(\w)-\n(\w)", r"\1\2", t)
-        t = re.sub(r"[ \t]+", " ", t)
+        t = re.sub(r"[ \t]+", " ", colapsar_repeticiones(t))
         limpias.append(t.replace("\r", "").strip())
     if len(paginas) >= 5:
         veces = Counter()
@@ -452,7 +506,7 @@ def ingerir_guia(
     avisos = []
 
     # ── 1) Páginas ───────────────────────────────────────────────────
-    crudas = leer_paginas(ruta, vision, proveedor, modelo, progreso, guardar_progreso, cb, cancelar)
+    crudas = leer_paginas(ruta, vision, proveedor, modelo, progreso, guardar_progreso, cb, cancelar, avisos)
     paginas = limpiar_paginas(crudas)
     con_texto = sum(1 for t in paginas if len(t) >= PAGINA_MIN_CHARS)
     if con_texto < max(1, int(0.3 * len(paginas))):
@@ -497,9 +551,16 @@ def ingerir_guia(
                     break
                 except ValueError as e:
                     ultimo_error = e
+                except llm.LLMError as e:
+                    if not llm.es_repeticion(e):
+                        raise IngestaError(f"{m}, páginas {nums[0]}–{nums[-1]}: {e}") from e
+                    ultimo_error = "el modelo se atoró repitiendo texto"
+                    break
             if temas is None:
                 avisos.append(f"{m}, páginas {nums[0]}–{nums[-1]}: la IA no devolvió temas válidos ({ultimo_error}).")
                 temas = []
+                temas_por_materia[m].extend(temas)
+                continue                                # no se guarda: al reanudar se vuelve a intentar
             progreso["ventanas"][clave] = temas
             guardar_progreso()
         temas_por_materia[m].extend(progreso["ventanas"][clave])

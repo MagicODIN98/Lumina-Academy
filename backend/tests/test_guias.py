@@ -44,6 +44,8 @@ class MockIA:
     """Imita al modelo: lee el prompt de temas y devuelve JSON; para visión devuelve una 'transcripción'."""
     def __init__(self):
         self.llamadas, self.fallar_en = [], None
+        self.repeticion_en = set()            # nº de llamada (1, 2, …) que falla como en Ollama: "token repeat limit"
+        self.repeticion_siempre_con_imagenes = False
 
     def __call__(self, mensajes, proveedor, modelo=None, sistema=None, temperatura=0.3, max_tokens=2500, imagenes=None):
         from backend import llm
@@ -51,6 +53,9 @@ class MockIA:
         self.llamadas.append({"imagenes": imagenes, "texto": texto})
         if self.fallar_en is not None and len(self.llamadas) == self.fallar_en:
             raise llm.LLMError("servidor caído", 503)
+        if len(self.llamadas) in self.repeticion_en or (imagenes and self.repeticion_siempre_con_imagenes):
+            raise llm.LLMError('El proveedor de IA respondió con error 500. {"error":"prediction aborted, '
+                               'token repeat limit reached"}', 502, 500)
         if imagenes:
             return {"texto": "Química\nTema 1. Mol y masa molar\n" + RELLENO * 2, "proveedor": proveedor, "modelo": modelo}
         temas, pagina = [], None
@@ -131,8 +136,10 @@ class TestIngesta(Base):
 
     def test_reanudable(self):
         self.mock.fallar_en = 2                                # la 2ª llamada a la IA falla
-        with self.assertRaises(self.llm.LLMError):
+        with self.assertRaises(self.ing.IngestaError) as cm:
             self.ingerir()
+        self.assertIn("servidor caído", str(cm.exception))
+        self.assertIn("Física, páginas 6–7", str(cm.exception))        # dice en qué parte falló
         hechas = len(self.mock.llamadas)
         self.assertEqual(hechas, 2)
         self.assertTrue(os.path.exists(self.ing._ruta_progreso("unam-area-1-2026")))
@@ -158,6 +165,66 @@ class TestIngesta(Base):
         g = self.guias.cargar_guia(r["guia"]["id"])
         # cada materia detectada queda con un solo tema "genérico" para que el tutor tenga algo
         self.assertEqual([t["titulo"] for t in g["materias"][0]["temas"]], ["Matemáticas"])
+
+    def test_ventana_atorada_no_aborta_y_se_reintenta_al_reanudar(self):
+        self.mock.repeticion_en = {1}                          # la 1ª llamada de temas se atora
+        r = self.ingerir()
+        self.assertTrue(any("se atoró repitiendo" in a for a in r["avisos"]))
+        g = self.guias.cargar_guia(r["guia"]["id"])
+        self.assertEqual({m["materia"] for m in g["materias"]}, {"Matemáticas", "Física"})   # la guía se arma igual
+        self.assertEqual(g["materias"][0]["temas"][0]["titulo"], "Matemáticas")              # sin temas: tema genérico
+
+    def test_pagina_atorada_se_omite_con_aviso(self):
+        ruta = os.path.join(self.tmp, "mixta.pdf")
+        crear_pdf(ruta, PAGINAS + [[], [], [], []])            # +4 páginas escaneadas (8 a 11)
+        self.mock.repeticion_en = {1}                          # la primera transcripción se atora (1 de 4 = 25%)
+        r = self.ingerir(ruta=ruta, rangos="Química=9-11")
+        self.assertTrue(any("Página 8" in a and "se omitió" in a for a in r["avisos"]))
+        g = self.guias.cargar_guia(r["guia"]["id"])
+        self.assertIn("Química", {m["materia"] for m in g["materias"]})                      # las demás sí entraron
+
+    def test_muchas_paginas_atoradas_abortan_con_consejo(self):
+        ruta = os.path.join(self.tmp, "escaneada3.pdf")
+        crear_pdf(ruta, [[], [], []])
+        self.mock.repeticion_siempre_con_imagenes = True
+        with self.assertRaises(self.ing.IngestaError) as cm:
+            self.ingerir(ruta=ruta)
+        self.assertIn("3 de 3 páginas", str(cm.exception))
+        self.assertIn("otro modelo", str(cm.exception))
+
+    def test_error_de_servidor_en_vision_aborta_con_la_pagina(self):
+        ruta = os.path.join(self.tmp, "escaneada1.pdf")
+        crear_pdf(ruta, PAGINAS + [[]])
+        self.mock.fallar_en = 1
+        with self.assertRaises(self.ing.IngestaError) as cm:
+            self.ingerir(ruta=ruta)
+        self.assertIn("Página 8", str(cm.exception))
+        self.assertIn("servidor caído", str(cm.exception))
+
+    def test_colapsar_repeticiones(self):
+        c = self.ing.colapsar_repeticiones
+        self.assertEqual(c("Álgebra ..................... 12"), "Álgebra ... 12")
+        self.assertEqual(c("Título\n-----------------\ntexto"), "Título\n---\ntexto")
+        self.assertEqual(c("a\nlínea\nlínea\nlínea\nlínea\nlínea\nb"), "a\nlínea\nb")
+        self.assertEqual(c("Todo normal. Con puntos, y comas..."), "Todo normal. Con puntos, y comas...")
+        self.assertEqual(c("1. 2. 3. 4. 5. 6. 7."), "1. 2. 3. 4. 5. 6. 7.")
+
+    def test_tamano_de_imagen_configurable(self):
+        from PIL import Image
+        img = Image.new("RGB", (3000, 2000), "white")
+        grande = Image.open(io.BytesIO(self.ing._a_jpeg(img)))
+        self.assertEqual(max(grande.size), 1800)
+        os.environ["GUIA_IMAGEN_LADO"] = "1000"
+        try:
+            chica = Image.open(io.BytesIO(self.ing._a_jpeg(img)))
+            self.assertEqual(max(chica.size), 1000)
+            os.environ["GUIA_IMAGEN_LADO"] = "basura"
+            self.assertEqual(self.ing._lado_max(), 1800)
+        finally:
+            os.environ.pop("GUIA_IMAGEN_LADO", None)
+
+    def test_el_prompt_de_transcripcion_pide_omitir_puntos(self):
+        self.assertIn("Omite las líneas de puntos", self.ing.PROMPT_TRANSCRIBIR)
 
     def test_txt(self):
         ruta = os.path.join(self.tmp, "guia.txt")

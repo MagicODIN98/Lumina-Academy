@@ -1,0 +1,115 @@
+{
+  "clave": {
+    "v": 2,
+    "fuente": "libre",
+    "uni": "IPN",
+    "area": "Ingeniería y Ciencias Físico-Matemáticas",
+    "materia": "matematicas"
+  },
+  "proveedor": "groq",
+  "modelo": "openai/gpt-oss-120b",
+  "creado": "2026-12-15T17:55:55.614056+00:00",
+  "datos": {
+    "materia": "Matemáticas",
+    "temas": [
+      {
+        "titulo": "Álgebra básica",
+        "descripcion": "Operaciones con expresiones algebraicas y resolución de ecuaciones",
+        "puntos": [
+          "Simplificación de polinomios",
+          "Factorización por factor común y trinomios",
+          "Ecuaciones lineales de una variable",
+          "Ecuaciones cuadráticas por factorización y fórmula general",
+          "Sistemas de ecuaciones lineales 2x2"
+        ],
+        "id": "t01"
+      },
+      {
+        "titulo": "Funciones y gráficas",
+        "descripcion": "Conceptos de función, dominio, rango y representación gráfica",
+        "puntos": [
+          "Identificación de funciones lineales y cuadráticas",
+          "Interpretación de intersecciones con los ejes",
+          "Traslaciones y reflexiones de gráficas",
+          "Crecimiento y decrecimiento",
+          "Puntos críticos y valores máximos y mínimos"
+        ],
+        "id": "t02"
+      },
+      {
+        "titulo": "Geometría analítica",
+        "descripcion": "Estudio de la recta y la circunferencia en el plano cartesiano",
+        "puntos": [
+          "Ecuación punto-pendiente de la recta",
+          "Ecuación general de la recta",
+          "Distancia entre dos puntos",
+          "Distancia de un punto a una recta",
+          "Ecuación de la circunferencia y radio"
+        ],
+        "id": "t03"
+      },
+      {
+        "titulo": "Trigonometría básica",
+        "descripcion": "Relaciones trigonométricas en triángulos rectángulos y circulo unitario",
+        "puntos": [
+          "Definiciones de seno, coseno y tangente",
+          "Identidades pitagóricas",
+          "Ángulos notables (30,45,60 grados)",
+          "Resolución de triángulos rectángulos",
+          "Uso de la regla de signos"
+        ],
+        "id": "t04"
+      },
+      {
+        "titulo": "Probabilidad y estadística descriptiva",
+        "descripcion": "Cálculo de probabilidades y análisis de datos simples",
+        "puntos": [
+          "Espacio muestral y eventos",
+          "Probabilidad de eventos simples y compuestos",
+          "Media, mediana y moda",
+          "Desviación estándar y varianza",
+          "Representación con histogramas y diagramas de barras"
+        ],
+        "id": "t05"
+      },
+      {
+        "titulo": "Números y operaciones",
+        "descripcion": "Propiedades y operaciones con números reales y racionales",
+        "puntos": [
+          "Propiedades de la potencia y raíz",
+          "Operaciones con fracciones y decimales",
+          "MCD y MCM",
+          "Números enteros y su representación en la recta numérica",
+          "Redondeo y estimaciones"
+        ],
+        "id": "t06"
+      },
+      {
+        "titulo": "Funciones exponenciales y logarítmicas",
+        "descripcion": "Comportamiento y aplicaciones de funciones exponenciales y logaritmos",
+        "puntos": [
+          "Propiedades de la función exponencial",
+          "Cambio de base de logaritmos",
+          "Ecuaciones exponenciales y logarítmicas simples",
+          "Aplicaciones en crecimiento y decaimiento",
+          "Gráficas y asintotas"
+        ],
+        "id": "t07"
+      },
+      {
+        "titulo": "Cálculo de áreas y volúmenes",
+        "descripcion": "Cálculo de áreas de figuras planas y volúmenes de sólidos básicos",
+        "puntos": [
+          "Área de triángulo, cuadrilátero y círculo",
+          "Volumen de prismas, cilindros y pirámides",
+          "Uso de fórmulas de área lateral y total",
+          "Problemas de aplicación en contextos reales",
+          "Relación entre área y perímetro"
+        ],
+        "id": "t08"
+      }
+    ],
+    "fuente": "libre",
+    "aviso": "Contenido generado por IA sin guía oficial: puede contener errores o no coincidir exactamente con el temario de este año. Verifícalo con la guía de tu universidad."
+  }
+}

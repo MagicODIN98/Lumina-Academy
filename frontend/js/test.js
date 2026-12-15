@@ -13,6 +13,8 @@ import {
 
 // ── Estado global ────────────────────────────────────────────────────────
 let preguntas = [];
+let contextoExamen = { universidad: null, area: null };   // lo necesita "Explícame esta"
+const LETRAS = ["A", "B", "C", "D"];
 
 const estado = {
   preguntaActual:  0,
@@ -132,6 +134,8 @@ function cargarPregunta() {
     });
   }
 
+  renderRevision(pregunta);
+
   // Barra de progreso
   const pct = ((estado.preguntaActual + 1) / preguntas.length) * 100;
   const fill = $("progressFill");
@@ -146,6 +150,73 @@ function cargarPregunta() {
   if (btnNext) btnNext.disabled = estado.preguntaActual === preguntas.length - 1;
 
   actualizarIndicadores();
+}
+
+// ── Revisión después de terminar: "Explícame esta" ────────────────────────
+function renderRevision(pregunta) {
+  let caja = $("reviewBox");
+  if (!estado.testCompletado) {
+    if (caja) caja.remove();
+    return;
+  }
+  if (!caja) {
+    caja = document.createElement("div");
+    caja.id = "reviewBox";
+    caja.className = "review-box";
+    $("optionsContainer").insertAdjacentElement("afterend", caja);
+  }
+  caja.innerHTML = "";
+  const res = estado.resultadosIA.find((r) => r.id === pregunta.id);
+  const msg = document.createElement("div");
+  msg.className = "review-msg";
+  caja.append(msg);
+
+  if (res && !res.correcto) {
+    msg.classList.add("mal");
+    msg.textContent = `Fallaste esta pregunta. La correcta era la ${res.respuesta_correcta}.`;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn-explain";
+    b.textContent = "🎓 Explícame esta";
+    b.addEventListener("click", () => explicarEnTutor(pregunta, res));
+    caja.append(b);
+  } else if (res) {
+    msg.classList.add("bien");
+    msg.textContent = "¡Correcta!";
+  } else {
+    msg.textContent = "No respondiste esta pregunta.";
+  }
+  const r = document.createElement("button");
+  r.type = "button";
+  r.className = "btn-resumen";
+  r.textContent = "Ver resumen";
+  r.addEventListener("click", () => abrirModal("modalResult"));
+  caja.append(r);
+}
+
+/** Lleva la pregunta fallada al tutor (por sessionStorage, para no exponerla en la URL). */
+function explicarEnTutor(pregunta, res) {
+  const idx = estado.preguntaActual;
+  const marcada = estado.respuestas[idx];
+  const carga = {
+    id: pregunta.id,
+    pregunta: String(pregunta.pregunta || ""),
+    opciones: (pregunta.opciones || []).map(String),
+    marcada: marcada !== null && marcada !== undefined ? LETRAS[marcada] : null,
+    correcta: res.respuesta_correcta,
+    materia: pregunta.materia || null,
+    tema: pregunta.tema || null,
+    universidad: contextoExamen.universidad,
+    area: contextoExamen.area,
+    creado: Date.now(),
+  };
+  try {
+    sessionStorage.setItem("tutor_explicar_v1", JSON.stringify(carga));
+  } catch (_) {
+    mostrarToast("No se pudo abrir el tutor desde aquí. Ábrelo desde el dashboard.");
+    return;
+  }
+  window.location.href = "tutor.html";
 }
 
 // ── Selección de respuesta ────────────────────────────────────────────────
@@ -277,6 +348,7 @@ async function inicializarTest() {
   const total       = parseInt(params.get("total") ?? "10", 10);
   const nivel       = params.get("nivel")       || "mixto";
   const modo        = params.get("modo")        || "practica";
+  contextoExamen = { universidad, area };
 
   // Actualizar título si se pasan parámetros
   const titleEl = document.querySelector(".test-title");
@@ -391,6 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
   $("btnExit")?.addEventListener("click", () => abrirModal("modalExitConfirm"));
 
   $("btnConfirmCancel")?.addEventListener("click", () => cerrarModal("modalExitConfirm"));
+  $("btnReview")?.addEventListener("click", () => cerrarModal("modalResult"));
 
   $("btnConfirmExit")?.addEventListener("click", () => {
     detenerCronometro();

@@ -243,6 +243,13 @@ def _extra_razonamiento(modelo: str) -> dict:
     return {}
 
 
+def es_repeticion(e: "LLMError") -> bool:
+    """Ollama / llama.cpp abortan la generación cuando el modelo se queda repitiendo el mismo texto:
+    «prediction aborted, token repeat limit reached» (HTTP 500)."""
+    msg = str(e).lower()
+    return e.estado == 500 and ("repeat" in msg or "aborted" in msg)
+
+
 def completar(
     mensajes: list,
     proveedor: str,
@@ -251,6 +258,42 @@ def completar(
     temperatura: float = 0.3,
     max_tokens: int = 2500,
     imagenes: Optional[list] = None,
+    opciones_local: Optional[dict] = None,
+) -> dict:
+    """
+    Igual que _completar, pero con los modelos LOCALES reintenta si se atoran repitiendo texto:
+    sube la temperatura y la penalización por repetición en cada intento (3 intentos en total).
+    """
+    intentos = [(temperatura, opciones_local)]
+    if PROVEEDORES.get(proveedor, {}).get("local"):
+        base = dict(opciones_local or {})
+        intentos += [
+            (min(temperatura + 0.3, 1.0), {**base, "repeat_penalty": 1.2}),
+            (min(temperatura + 0.6, 1.0), {**base, "repeat_penalty": 1.3, "repeat_last_n": 256}),
+        ]
+    ultimo = None
+    for temp, extra in intentos:
+        try:
+            return _completar(mensajes, proveedor, modelo, sistema, temp, max_tokens, imagenes, extra)
+        except LLMError as e:
+            if not es_repeticion(e):
+                raise
+            ultimo = e
+    raise LLMError(f"El modelo se atoró repitiendo texto en {len(intentos)} intentos seguidos. {ultimo}", 502, 500)
+
+
+_OPCIONES_LOCAL_OK = ("repeat_penalty", "repeat_last_n", "top_p", "top_k")
+
+
+def _completar(
+    mensajes: list,
+    proveedor: str,
+    modelo: Optional[str] = None,
+    sistema: Optional[str] = None,
+    temperatura: float = 0.3,
+    max_tokens: int = 2500,
+    imagenes: Optional[list] = None,
+    opciones_local: Optional[dict] = None,
 ) -> dict:
     """
     mensajes: [{"rol": "usuario" | "asistente", "texto": "..."}]
@@ -304,6 +347,9 @@ def completar(
                     "num_ctx": int(os.environ.get("LOCAL_LLM_NUM_CTX", "8192")),
                 },
             }
+            for k in _OPCIONES_LOCAL_OK:                        # sólo opciones conocidas
+                if opciones_local and k in opciones_local:
+                    payload["options"][k] = opciones_local[k]
             cab = {"Content-Type": "application/json"}
             try:
                 data = _peticion(f"{base}/api/chat", payload, cab, timeout)
