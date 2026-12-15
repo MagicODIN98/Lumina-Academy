@@ -150,7 +150,9 @@ document.addEventListener('DOMContentLoaded', function () {
       const result = await updateUserEmail(newEmail);
       showMessage('emailMessage', result.message, result.success ? 'success' : 'error');
       if (result.success) {
-        document.getElementById('profileEmail').value = newEmail;
+        if (!result.pendingVerification) {
+          document.getElementById('profileEmail').value = newEmail;
+        }
         emailForm.reset();
       }
     } else {
@@ -161,8 +163,8 @@ document.addEventListener('DOMContentLoaded', function () {
   // ── Password ─────────────────────────────────────────────────────
   passwordForm?.addEventListener('submit', async function (e) {
     e.preventDefault();
-    const newPassword     = newPasswordInput.value.trim();
-    const confirmPassword = confirmNewPasswordInput.value.trim();
+    const newPassword = newPasswordInput.value;
+    const confirmPassword = confirmNewPasswordInput.value;
     if (!newPassword || !confirmPassword) {
       showMessage('passwordMessage', 'Completa todos los campos', 'error'); return;
     }
@@ -209,9 +211,9 @@ document.addEventListener('DOMContentLoaded', function () {
         alert('Error: ' + result.message);
       }
     } else {
-      localStorage.removeItem('userId');
-      localStorage.removeItem('currentUser');
-      window.location.href = 'login.html';
+      alert(
+        'No se pudo verificar la cuenta o el servicio de eliminacion no esta disponible.'
+      );
     }
   });
 });

@@ -1,0 +1,107 @@
+{
+  "clave": {
+    "v": 2,
+    "fuente": "libre",
+    "uni": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "materia": "matematicas"
+  },
+  "proveedor": "groq",
+  "modelo": "openai/gpt-oss-120b",
+  "creado": "2026-12-11T21:57:40.367921+00:00",
+  "datos": {
+    "materia": "Matemáticas",
+    "temas": [
+      {
+        "titulo": "Álgebra básica",
+        "descripcion": "Operaciones con expresiones algebraicas y ecuaciones lineales",
+        "puntos": [
+          "simplificacion de polinomios",
+          "factorizacion de trinomios",
+          "resolucion de ecuaciones de primer grado",
+          "sistemas de dos ecuaciones lineales"
+        ],
+        "id": "t01"
+      },
+      {
+        "titulo": "Funciones y gráficas",
+        "descripcion": "Conceptos de función, dominio, rango y representación gráfica",
+        "puntos": [
+          "identificacion de funciones lineales y cuadraticas",
+          "interpretacion de graficas",
+          "cambio de variable",
+          "propiedades de la funcion inversa"
+        ],
+        "id": "t02"
+      },
+      {
+        "titulo": "Geometría plana",
+        "descripcion": "Propiedades y cálculo de áreas y perímetros de figuras básicas",
+        "puntos": [
+          "area y perimetro de triangulo, rectangulo y circulo",
+          "teorema de pitagoras",
+          "propiedades de los paralelogramos",
+          "cuerpos semejantes"
+        ],
+        "id": "t03"
+      },
+      {
+        "titulo": "Trigonometría elemental",
+        "descripcion": "Relaciones trigonométricas en triángulos rectángulos y circulo unitario",
+        "puntos": [
+          "definicion de seno, coseno y tangente",
+          "relaciones de ángulos complementarios",
+          "uso del teorema del seno y del coseno",
+          "resolucion de problemas de altura y distancia"
+        ],
+        "id": "t04"
+      },
+      {
+        "titulo": "Funciones cuadráticas",
+        "descripcion": "Estudio de parábolas, vértice y factorización",
+        "puntos": [
+          "forma general y canonica de la parabola",
+          "calculo del vertice",
+          "cero de la funcion cuadratica",
+          "aplicaciones a problemas de movimiento"
+        ],
+        "id": "t05"
+      },
+      {
+        "titulo": "Probabilidad y estadística básica",
+        "descripcion": "Cálculo de probabilidades y análisis de datos simples",
+        "puntos": [
+          "probabilidad de eventos simples",
+          "regla de la suma y del producto",
+          "media, mediana y moda",
+          "desviacion estandar simple"
+        ],
+        "id": "t06"
+      },
+      {
+        "titulo": "Números y operaciones",
+        "descripcion": "Propiedades de los números reales y operaciones con fracciones y decimales",
+        "puntos": [
+          "operaciones con fracciones y decimales",
+          "potencias y radicaciones",
+          "propiedades de los numeros enteros y racionales",
+          "redondeo y estimaciones"
+        ],
+        "id": "t07"
+      },
+      {
+        "titulo": "Geometría analítica",
+        "descripcion": "Uso del plano cartesiano para resolver problemas de distancia y pendiente",
+        "puntos": [
+          "distancia entre dos puntos",
+          "pendiente de una recta",
+          "ecuacion punto-pendiente",
+          "interseccion de rectas"
+        ],
+        "id": "t08"
+      }
+    ],
+    "fuente": "libre",
+    "aviso": "Contenido generado por IA sin guía oficial: puede contener errores o no coincidir exactamente con el temario de este año. Verifícalo con la guía de tu universidad."
+  }
+}

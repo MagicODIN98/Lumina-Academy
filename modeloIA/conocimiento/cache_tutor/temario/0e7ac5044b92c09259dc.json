@@ -1,0 +1,107 @@
+{
+  "clave": {
+    "v": 2,
+    "fuente": "libre",
+    "uni": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "materia": "espanol"
+  },
+  "proveedor": "groq",
+  "modelo": "openai/gpt-oss-120b",
+  "creado": "2026-12-15T17:52:42.074154+00:00",
+  "datos": {
+    "materia": "Español",
+    "temas": [
+      {
+        "titulo": "Ortografía básica",
+        "descripcion": "Reglas esenciales de escritura correcta",
+        "puntos": [
+          "uso de b y v",
+          "mayúsculas y minúsculas",
+          "tildes en palabras agudas, graves y esdrújulas",
+          "uso de h y gu"
+        ],
+        "id": "t01"
+      },
+      {
+        "titulo": "Morfología y formación de palabras",
+        "descripcion": "Estructura de las palabras y sus variantes",
+        "puntos": [
+          "prefijos y sufijos más frecuentes",
+          "palabras compuestas",
+          "derivación y composición",
+          "formas de los adjetivos y sustantivos"
+        ],
+        "id": "t02"
+      },
+      {
+        "titulo": "Sintaxis básica",
+        "descripcion": "Construcción de oraciones simples y compuestas",
+        "puntos": [
+          "sujeto y predicado",
+          "tipos de oraciones coordinadas",
+          "oraciones subordinadas sustantivas, adjetivas y adverbiales",
+          "concordancia de número y persona"
+        ],
+        "id": "t03"
+      },
+      {
+        "titulo": "Puntuación esencial",
+        "descripcion": "Uso correcto de los signos de puntuación",
+        "puntos": [
+          "coma en enumeraciones y aposiciones",
+          "punto y coma en incisos y enumeraciones complejas",
+          "dos puntos para introducción de citas o enumeraciones",
+          "signos de interrogación y exclamación"
+        ],
+        "id": "t04"
+      },
+      {
+        "titulo": "Redacción y cohesión textual",
+        "descripcion": "Elaboración de textos claros y coherentes",
+        "puntos": [
+          "estructura de párrafo introductorio, desarrollo y conclusión",
+          "uso de conectores lógicos",
+          "coherencia y cohesión en la argumentación",
+          "evitar redundancias y ambigüedades"
+        ],
+        "id": "t05"
+      },
+      {
+        "titulo": "Comprensión lectora",
+        "descripcion": "Estrategias para interpretar textos de diversa índole",
+        "puntos": [
+          "identificar idea principal y secundarias",
+          "reconocer inferencias y deducciones",
+          "analizar tono y propósito del autor",
+          "interpretar datos y gráficos integrados en textos"
+        ],
+        "id": "t06"
+      },
+      {
+        "titulo": "Vocabulario y sinonimia",
+        "descripcion": "Ampliación y precisión del léxico",
+        "puntos": [
+          "palabras de uso frecuente en contextos académicos",
+          "sinónimos y antónimos de términos clave",
+          "campo semántico de palabras técnicas",
+          "uso adecuado de anglicismos y neologismos"
+        ],
+        "id": "t07"
+      },
+      {
+        "titulo": "Estilo y registro",
+        "descripcion": "Adecuación del lenguaje según el contexto",
+        "puntos": [
+          "diferencias entre registro formal e informal",
+          "evitar coloquialismos en textos académicos",
+          "uso de voz pasiva y activa",
+          "construcción de oraciones impersonales"
+        ],
+        "id": "t08"
+      }
+    ],
+    "fuente": "libre",
+    "aviso": "Contenido generado por IA sin guía oficial: puede contener errores o no coincidir exactamente con el temario de este año. Verifícalo con la guía de tu universidad."
+  }
+}

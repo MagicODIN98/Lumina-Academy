@@ -739,3 +739,22 @@ body.test-container {
     grid-template-columns: repeat(5, 1fr);
   }
 }
+
+
+/* ── Revisión de respuestas (después de terminar) ─────────────────────── */
+.review-box {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem;
+  margin-top: 1rem; padding: .8rem 1rem; border-radius: 10px;
+  background: rgba(21, 83, 168, 0.18); border: 1px solid rgba(107, 157, 232, 0.35);
+}
+.review-msg { flex: 1 1 200px; font-size: .9rem; color: var(--azul-claro, #6B9DE8); }
+.review-msg.mal { color: #ffb3aa; }
+.review-msg.bien { color: #7fe0a6; }
+.btn-explain, .btn-resumen {
+  font-family: inherit; font-size: .82rem; font-weight: 600; border-radius: 6px; cursor: pointer;
+  padding: .55rem 1rem; transition: all .2s ease;
+}
+.btn-explain { background: var(--amarillo-vivo, #F5C400); color: var(--azul-profundo, #03174F); border: none; }
+.btn-explain:hover { background: var(--amarillo-suave, #F7D774); }
+.btn-resumen { background: transparent; color: var(--azul-claro, #6B9DE8); border: 1px solid var(--azul-claro, #6B9DE8); }
+.btn-resumen:hover { background: var(--azul-claro, #6B9DE8); color: var(--azul-profundo, #03174F); }
