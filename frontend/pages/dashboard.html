@@ -15,8 +15,9 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="../css/dashboard-home.css">
 </head>
-<body>
+<body class="dashboard-home">
 
   <!-- ══ TOPBAR ══════════════════════════════════════════════════════ -->
   <header class="topbar">
@@ -48,7 +49,7 @@
     </form>
 
     <div class="topbar-actions">
-      <a class="topbar-control topbar-learning" href="#mis-temas">Mi aprendizaje</a>
+      <a class="topbar-control topbar-learning" href="mi-aprendizaje.html">Mi aprendizaje</a>
       <button class="topbar-control topbar-theme" id="btnTema" type="button"
               aria-label="Modo oscuro" aria-pressed="false" title="Cambiar tema de color">
         <span class="theme-when-light" aria-hidden="true">☾ Oscuro</span>
@@ -79,142 +80,148 @@
     </div>
   </header>
 
-<div class="dashboard-shell">
-  <nav class="dashboard-sidebar" aria-label="Navegación principal">
-    <a href="dashboard.html" aria-current="page">Inicio</a>
-    <a href="temas.html">Mis temas</a>
-    <a href="examenes.html">Exámenes</a>
-  </nav>
+  <div class="dashboard-shell">
+    <nav class="dashboard-sidebar" aria-label="Navegación principal">
+      <a href="dashboard.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span>Inicio</span></a>
+      <a href="temas.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5m-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg><span>Mis temas</span></a>
+      <a href="examenes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M8 8h8m-8 4h8m-8 4h5"/></svg><span>Exámenes</span></a>
+    </nav>
 
-  <!-- ══ MAIN ════════════════════════════════════════════════════════ -->
-  <main class="main-content" id="inicio">
+    <main class="main-content" id="inicio">
+      <div class="greeting"><h1>Bienvenido, <span id="greetingName">Usuario</span></h1></div>
 
-    <div class="greeting">
-      <div class="greeting-label">Panel principal</div>
-      <h1>Bienvenido, <span id="greetingName">Usuario</span></h1>
-    </div>
+      <div class="home-layout">
+        <div class="home-study">
+          <div class="main-grid">
 
-    <!-- Tarjetas principales -->
-    <div class="main-grid">
-
-      <!-- 1. Practicar -->
-      <div class="card accent" id="practicar" tabindex="0" role="button"
-           aria-label="Iniciar sesión de práctica general">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="5 3 19 12 5 21 5 3"/>
-          </svg>
-        </div>
-        <div class="card-num">01</div>
-        <h2>Practicar</h2>
-        <p>Sesión de práctica general adaptada a tu nivel</p>
-      </div>
-
-      <!-- 2. Tópico Específico -->
-      <div class="card" id="topico-especifico" tabindex="0" role="button"
-           aria-label="Elegir un tópico específico">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-        </div>
-        <div class="card-num">02</div>
-        <h2>Tópico Específico</h2>
-        <p>Elige un tema concreto para profundizar</p>
-      </div>
-
-      <!-- 3. Tema a Mejorar -->
-      <div class="card" id="tema-a-mejorar" tabindex="0" role="button"
-           aria-label="Reforzar temas con menor puntaje">
-        <div class="card-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
-            <polyline points="17 6 23 6 23 12"/>
-          </svg>
-        </div>
-        <div class="card-num">03</div>
-        <h2>Tema a Mejorar</h2>
-        <p>Refuerza tus áreas con menor puntaje</p>
-      </div>
-
-    </div>
-
-    <!-- Fila inferior -->
-    <div class="bottom-grid">
-
-      <!-- Panel temas -->
-      <div class="panel" id="mis-temas" tabindex="-1">
-        <div class="panel-header">
-          <h3>Mis Temas</h3>
-          <span class="badge" id="temasBadge">5 activos</span>
-        </div>
-        <p class="tema-search-status" id="temaSearchStatus" role="status" hidden></p>
-        <div class="tema-list" id="temaList"></div>
-      </div>
-
-      <!-- Panel universidad -->
-      <div class="uni-panel">
-        <div class="panel-header">
-          <h3>Universidad Seleccionada</h3>
-          <span class="badge">Activa</span>
-        </div>
-        <div class="uni-body">
-          <div class="uni-selector" id="uniSelector">
-            <div class="uni-logo" id="uniLogo">UNAM</div>
-            <div class="uni-info">
-              <div class="uni-name" id="uniName">UNAM</div>
-              <div class="uni-sub"  id="uniSub">Universidad Nacional Autónoma de México</div>
+            <!-- 1. Practicar -->
+            <div class="card accent" id="practicar" tabindex="0" role="button"
+                 aria-label="Iniciar sesión de práctica general">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </div>
+              <h2>Practicar</h2>
+              <p>Prepárate para el examen de admisión con una sesión de práctica.</p>
+              <span class="home-practice-cta" aria-hidden="true">Iniciar práctica</span>
             </div>
-            <span class="uni-chevron">›</span>
+
+            <!-- 2. Tópico Específico -->
+            <div class="card" id="topico-especifico" tabindex="0" role="button"
+                 aria-label="Iniciar práctica por área">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </div>
+              <h2>Tópico Específico</h2>
+              <p>Practica con el área de admisión seleccionada</p>
+            </div>
+
+            <!-- 3. Tema a Mejorar -->
+            <div class="card" id="tema-a-mejorar" tabindex="0" role="button"
+                 aria-label="Iniciar práctica de refuerzo">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                  <polyline points="17 6 23 6 23 12"/>
+                </svg>
+              </div>
+              <h2>Tema a Mejorar</h2>
+              <p>Resuelve preguntas de dificultad básica</p>
+            </div>
+
           </div>
-          <button class="btn-cambiar" id="btnCambiarUni">Cambiar universidad →</button>
+
+
+          <dl class="home-stats" aria-label="Resumen de estudio">
+            <div class="panel"><dt>Rendimiento general</dt><dd id="inicioPromedio">—</dd></div>
+            <div class="panel"><dt>Temas disponibles</dt><dd id="inicioTemas">—</dd></div>
+            <div class="panel"><dt>Exámenes completados</dt><dd id="inicioExamenes">0</dd></div>
+          </dl>
+
+          <section class="panel" aria-labelledby="inicioSemanaTitulo">
+            <div class="panel-header"><h2 id="inicioSemanaTitulo">Rendimiento semanal</h2></div>
+            <p class="home-note" id="inicioSemanaVacia">Completa un examen para ver tu rendimiento de los últimos siete días.</p>
+            <figure id="inicioGrafica" hidden>
+              <svg id="inicioGraficaSvg" viewBox="0 0 360 146" role="img" aria-label="Promedio diario de los últimos siete días"></svg>
+              <figcaption id="inicioGraficaDatos"></figcaption>
+            </figure>
+          </section>
+
+          <section class="panel" aria-labelledby="inicioResultadosTitulo">
+            <div class="panel-header"><h2 id="inicioResultadosTitulo">Últimos exámenes</h2></div>
+            <p class="home-note" id="inicioResultadosVacios">Aún no tienes resultados guardados en este navegador.</p>
+            <ol class="home-results" id="inicioResultados" hidden></ol>
+            <a class="home-link" href="examenes.html">Ver exámenes</a>
+          </section>
+
+          <div class="panel" id="mis-temas" tabindex="-1">
+            <div class="panel-header">
+              <h2>Mis temas</h2>
+              <span class="badge" id="temasBadge"></span>
+            </div>
+            <p class="tema-search-status" id="temaSearchStatus" role="status" hidden></p>
+            <div class="tema-list" id="temaList"></div>
+            <a class="home-link" href="temas.html">Ver todos los temas</a>
+          </div>
+
+        </div>
+
+        <div class="home-context">
+          <section class="panel" aria-labelledby="inicioAdmisionTitulo">
+            <div class="panel-header"><h2 id="inicioAdmisionTitulo">Universidad y área</h2></div>
+            <div class="home-admission">
+              <div class="uni-selector" id="uniSelector">
+                <div class="uni-logo" id="uniLogo">UNAM</div>
+                <div class="uni-info">
+                  <div class="uni-name" id="uniName">UNAM</div>
+                  <div class="uni-sub" id="uniSub">Universidad Nacional Autónoma de México</div>
+                </div>
+              </div>
+              <div class="uni-selector" id="areaSelector">
+                <div class="uni-logo" id="areaLogo">ÁREA</div>
+                <div class="uni-info">
+                  <div class="uni-name" id="areaName">Área académica</div>
+                  <div class="uni-sub" id="areaSub">Selecciona en ajustes</div>
+                </div>
+              </div>
+              <div class="home-admission-actions">
+                <button class="btn-cambiar" id="btnCambiarUni" type="button">Cambiar universidad</button>
+                <button class="btn-cambiar" id="btnCambiarArea" type="button">Cambiar área</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="inicioAgendaTitulo">
+            <div class="panel-header"><h2 id="inicioAgendaTitulo">Agenda de estudio</h2></div>
+            <div class="home-calendar-controls">
+              <button class="topbar-control" id="inicioMesAnterior" type="button" aria-label="Mes anterior">‹</button>
+              <strong id="inicioMes" aria-live="polite"></strong>
+              <button class="topbar-control" id="inicioMesSiguiente" type="button" aria-label="Mes siguiente">›</button>
+            </div>
+            <table class="home-calendar" aria-labelledby="inicioMes">
+              <thead><tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead>
+              <tbody id="inicioCalendario"></tbody>
+            </table>
+            <p class="home-note" id="inicioFecha">Organiza tu próxima sesión en Mi aprendizaje.</p>
+            <a class="home-link" href="mi-aprendizaje.html#planTitulo">Editar mi agenda</a>
+          </section>
+
+          <section class="panel home-next" aria-labelledby="inicioActividadTitulo">
+            <div class="panel-header"><h2 id="inicioActividadTitulo">Próxima actividad</h2></div>
+            <p id="inicioSugerencia">Completa tu primera práctica.</p>
+            <a class="home-link" id="inicioAccion" href="#practicar">Ver práctica</a>
+          </section>
         </div>
       </div>
-
-      <!-- Panel área -->
-      <div class="uni-panel">
-        <div class="panel-header">
-          <h3>Área Seleccionada</h3>
-          <span class="badge">Activa</span>
-        </div>
-        <div class="uni-body">
-          <div class="uni-selector" id="areaSelector">
-            <div class="uni-logo" id="areaLogo">ÁREA</div>
-            <div class="uni-info">
-              <div class="uni-name" id="areaName">Área Académica</div>
-              <div class="uni-sub"  id="areaSub">Selecciona en ajustes</div>
-            </div>
-            <span class="uni-chevron">›</span>
-          </div>
-          <div class="uni-meta">
-            <div class="uni-stat">
-              <div class="uni-stat-num">4</div>
-              <div class="uni-stat-label">Temas</div>
-            </div>
-            <div class="uni-stat">
-              <div class="uni-stat-num">320</div>
-              <div class="uni-stat-label">Reactivos</div>
-            </div>
-            <div class="uni-stat">
-              <div class="uni-stat-num">78%</div>
-              <div class="uni-stat-label">Avance</div>
-            </div>
-            <div class="uni-stat">
-              <div class="uni-stat-num">12</div>
-              <div class="uni-stat-label">Sesiones</div>
-            </div>
-          </div>
-          <button class="btn-cambiar" id="btnCambiarArea">Cambiar área →</button>
-        </div>
-      </div>
-
-    </div>
-  </main>
-</div>
+    </main>
+  </div>
 
   <!-- ══ MODAL AJUSTES ═══════════════════════════════════════════════ -->
   <div class="modal-overlay" id="modalAjustes" role="dialog" aria-modal="true"
@@ -432,5 +439,6 @@
       window.location.href = 'login.html';
     });
   </script>
+  <script type="module" src="../js/dashboard-home.js"></script>
 </body>
 </html>
