@@ -216,7 +216,7 @@ async function getUserProfile(userId) {
           });
 
           if (resultado.success) {
-            perfil.email = correoAuth;
+            Object.assign(perfil, resultado.profile);
             console.log('Correo sincronizado con Firebase.');
           } else {
             console.warn(
@@ -242,25 +242,55 @@ async function getUserProfile(userId) {
 }
 
 async function updateUserProfile(userId, updates) {
-  updates.updatedAt = new Date().toISOString();
-
-  if (!_firebaseDisponible()) {
-    try {
-      const raw = localStorage.getItem('currentUser');
-      const user = raw ? JSON.parse(raw) : {};
-      const updated = { ...user, ...updates };
-      localStorage.setItem('currentUser', JSON.stringify(updated));
-      return { success: true, message: 'Perfil actualizado (local)' };
-    } catch (_) {
-      return { success: false, message: 'Error al actualizar perfil' };
-    }
+  const fail = message => ({ success: false, message });
+  const allowed = ['name', 'firstName', 'lastName', 'university', 'universityName',
+    'universityImage', 'area', 'areaName', 'user_icon', 'profileImage', 'email'];
+  const keys = Object.keys(updates);
+  if (!keys.length || keys.some(key => !allowed.includes(key)) ||
+      (keys.includes('email') && keys.length !== 1)) {
+    return fail('Cambios de perfil no válidos.');
   }
+  const patch = { ...updates, updatedAt: new Date().toISOString() };
+  const active = () => userId && localStorage.getItem('userId') === userId;
+  const retry = 'Vuelve a iniciar sesión para actualizar tu perfil.';
+  let saved = false;
   try {
-    await firebase.database().ref(`users/${userId}`).update(updates);
-    return { success: true, message: 'Perfil actualizado exitosamente' };
+    if (!active()) return fail(retry);
+    let profile;
+    if (!_firebaseDisponible()) {
+      if (userId !== 'demo_user' || sessionStorage.getItem('lumina_demo') !== '1' ||
+          keys.includes('email')) return fail(retry);
+      profile = { ...JSON.parse(localStorage.getItem('currentUser')), ...patch };
+    } else {
+      const user = firebase.auth().currentUser;
+      const sameUser = () => active() && firebase.auth().currentUser === user && user?.uid === userId;
+      if (!sameUser()) return fail(retry);
+      const ref = firebase.database().ref('users/' + userId);
+      const before = (await ref.once('value')).val();
+      const missing = ['name', 'university'].filter(k => !before?.[k]?.trim?.());
+      if (missing.length) {
+        return fail('Solicita recuperación administrada del perfil. Faltan campos: ' + missing.join(', '));
+      }
+      if (keys.includes('email')) {
+        await user.reload();
+        const token = await user.getIdTokenResult(true);
+        if (!patch.email || user.email !== patch.email || token.claims.email !== patch.email ||
+            token.claims.sub !== userId) return fail(retry);
+      } else if (!before.email || before.email !== user.email) {
+        return fail('Vuelve a iniciar sesión para sincronizar el correo.');
+      }
+      if (!sameUser()) return fail(retry);
+      await ref.update(patch);
+      saved = true;
+      profile = (await ref.once('value')).val();
+      if (!sameUser() || !profile) return fail('Recarga la página para verificar los cambios.');
+    }
+    localStorage.setItem('currentUser', JSON.stringify({ ...profile, uid: userId }));
+    return { success: true, profile, message: userId === 'demo_user'
+      ? 'Perfil actualizado en modo demo' : 'Perfil actualizado correctamente' };
   } catch (error) {
-    console.error('Update profile error:', error);
-    return { success: false, error: error.message, message: 'Error al actualizar el perfil' };
+    return fail(saved ? 'Cambios enviados. Recarga para verificar el perfil.'
+      : 'No se pudo guardar el perfil. Comprueba tu sesión y conexión.');
   }
 }
 

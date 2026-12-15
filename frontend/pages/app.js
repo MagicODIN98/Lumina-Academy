@@ -183,30 +183,44 @@ function confirmarCambios() {
   abrirModal('modalConfirm');
 }
 
-function guardarPerfil() {
-  const cambios = detectarCambios();
-  if (cambios.length === 0) return;
+let guardandoPerfil = false;
 
-  if (perfilPendiente.nombre !== undefined && perfilPendiente.nombre !== perfil.nombre)
-    cambiarNombre(perfilPendiente.nombre);
-  if (perfilPendiente.correo !== undefined && perfilPendiente.correo !== perfil.correo)
-    cambiarCorreo(perfilPendiente.correo);
-  if (perfilPendiente.universidad !== undefined && perfilPendiente.universidad !== perfil.universidad)
-    cambiarUniversidad(perfilPendiente.universidad);
-  if (perfilPendiente.area !== undefined && perfilPendiente.area !== perfil.area)
-    cambiarArea(`${perfilPendiente.area}|${perfilPendiente.areaName ?? perfilPendiente.area}`);
-  if (perfilPendiente.profileImage !== undefined && perfilPendiente.profileImage !== perfil.profileImage) {
-    cambiarFotografia(perfilPendiente.profileImage);
-    sincronizarPreviewFoto(perfilPendiente.profileImage);
+async function guardarPerfil() {
+  if (guardandoPerfil || !detectarCambios().length) return;
+  guardandoPerfil = true;
+  try {
+    const datos = { ...perfilPendiente };
+    const uid = localStorage.getItem('userId');
+    if (!uid || typeof updateUserProfile !== 'function') {
+      return mostrarToast('Vuelve a iniciar sesión para guardar.');
+    }
+    if (datos.correo !== undefined && datos.correo !== perfil.correo) {
+      if (detectarCambios().length > 1) return mostrarToast('Cambia el correo por separado.');
+      if (window.firebase?.auth?.().currentUser?.uid !== uid) return mostrarToast('Vuelve a iniciar sesión.');
+      const result = await updateUserEmail(datos.correo);
+      if (result.success) {
+        perfilPendiente = {};
+        cerrarModal('modalConfirm');
+      }
+      return mostrarToast(result.message);
+    }
+    const result = await updateUserProfile(uid, cambiosDePerfil(datos));
+    if (!result.success) return mostrarToast(result.message);
+    const u = result.profile;
+    cambiarNombre(u.name);
+    cambiarCorreo(u.email);
+    cambiarUniversidad(u.university);
+    cambiarArea(u.area ? u.area + '|' + (u.areaName || u.area) : '|Área Académica');
+    cambiarFotografia(u.user_icon || u.profileImage || null);
+    sincronizarPreviewFoto(perfil.profileImage);
+    perfilPendiente = {};
+    cerrarModal('modalConfirm');
+    mostrarToast(result.message);
+  } catch (error) {
+    mostrarToast('No se pudo confirmar el perfil. Recarga la página.');
+  } finally {
+    guardandoPerfil = false;
   }
-
-  cerrarModal('modalConfirm');
-  guardarUsuarioEnLocalStorage();
-  guardarPerfilEnFirebase()
-    .then(() => mostrarToast('✓ Cambios guardados correctamente'))
-    .catch(err => { console.error(err); mostrarToast('⚠ Error al guardar en la nube'); });
-
-  perfilPendiente = {};
 }
 
 // ── Helpers UI ────────────────────────────────────────────────────────
@@ -384,26 +398,28 @@ function guardarUsuarioEnLocalStorage() {
   }));
 }
 
-async function guardarPerfilEnFirebase() {
-  try {
-    const userId = localStorage.getItem('userId');
-    if (!userId || typeof updateUserProfile !== 'function') return;
-    await updateUserProfile(userId, {
-      name: perfil.nombre,
-      email: perfil.correo,
-      university: perfil.universidad,
-      universityName: perfil.uniCompleto,
-      universityImage: perfil.uniImage,
-      area: perfil.area,
-      areaName: perfil.areaName,
-      user_icon: perfil.profileImage,
-      updatedAt: new Date().toISOString(),
-    });
-    guardarUsuarioEnLocalStorage();
-  } catch (err) {
-    console.error('Firebase save error:', err);
-    throw err;
+function cambiosDePerfil(datos) {
+  const patch = {};
+  if (datos.nombre !== undefined && datos.nombre !== perfil.nombre) {
+    patch.name = datos.nombre.trim();
+    const { firstName, lastName } = obtenerPartesNombre(patch.name);
+    patch.firstName = firstName;
+    patch.lastName = lastName || null;
   }
+  const university = datos.universidad || perfil.universidad;
+  if (university !== perfil.universidad ||
+      (datos.area !== undefined && datos.area !== perfil.area)) {
+    const info = typeof getUniversityInfo === 'function' ? getUniversityInfo(university) : null;
+    Object.assign(patch, {
+      university, universityName: info?.name || university,
+      universityImage: info?.image || university + '.png',
+      area: datos.area || null, areaName: datos.area ? datos.areaName || datos.area : null,
+    });
+  }
+  if (datos.profileImage !== undefined && datos.profileImage !== perfil.profileImage) {
+    patch.user_icon = patch.profileImage = datos.profileImage || null;
+  }
+  return patch;
 }
 
 // ── Función para navegar al test ──────────────────────────────────────

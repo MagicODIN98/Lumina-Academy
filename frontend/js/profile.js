@@ -72,30 +72,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const result = await updateUserProfile(userId, { firstName, lastName,
         name: `${firstName} ${lastName}` });
       showMessage('personalMessage', result.message, result.success ? 'success' : 'error');
-      if (result.success) {
-        // Actualizar localStorage
-        try {
-          const raw  = localStorage.getItem('currentUser');
-          const user = raw ? JSON.parse(raw) : {};
-          user.firstName = firstName;
-          user.lastName  = lastName;
-          user.name      = `${firstName} ${lastName}`;
-          localStorage.setItem('currentUser', JSON.stringify(user));
-        } catch (_) {}
-      }
     } else {
-      // Demo sin Firebase
-      try {
-        const raw  = localStorage.getItem('currentUser');
-        const user = raw ? JSON.parse(raw) : {};
-        user.firstName = firstName;
-        user.lastName  = lastName;
-        user.name      = `${firstName} ${lastName}`;
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        showMessage('personalMessage', 'Perfil actualizado (modo demo)', 'success');
-      } catch (_) {
-        showMessage('personalMessage', 'Error al guardar', 'error');
-      }
+      showMessage('personalMessage', 'Vuelve a iniciar sesión para guardar.', 'error');
     }
   });
 
@@ -124,18 +102,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (userId && typeof updateUserProfile === 'function') {
       const result = await updateUserProfile(userId, updates);
       showMessage('universityMessage', result.message, result.success ? 'success' : 'error');
-      if (result.success) updateUniversityPreview(uniInfo.image, uniInfo.name);
+      if (result.success) updateUniversityPreview(result.profile.universityImage, result.profile.universityName);
     } else {
-      try {
-        const raw  = localStorage.getItem('currentUser');
-        const user = raw ? JSON.parse(raw) : {};
-        Object.assign(user, updates);
-        localStorage.setItem('currentUser', JSON.stringify(user));
-        updateUniversityPreview(uniInfo.image, uniInfo.name);
-        showMessage('universityMessage', 'Universidad actualizada (modo demo)', 'success');
-      } catch (_) {
-        showMessage('universityMessage', 'Error al guardar', 'error');
-      }
+      showMessage('universityMessage', 'Vuelve a iniciar sesión para guardar.', 'error');
     }
   });
 
@@ -253,7 +222,8 @@ async function loadUserProfile() {
   const fullName = [userProfile.firstName, userProfile.lastName].filter(Boolean).join(' ').trim();
   set('profileFirstName', userProfile.firstName || fullName.split(' ')[0] || '');
   set('profileLastName',  userProfile.lastName  || fullName.split(' ').slice(1).join(' ') || '');
-  set('profileEmail',     userProfile.email     || '');
+  const account = window.firebase?.auth?.().currentUser;
+  set('profileEmail', userProfile.email || (account?.uid === userId ? account?.email : ''));
 
   const uniSelect  = document.getElementById('profileUniversitySelect');
   const areaSelect = document.getElementById('profileAreaSelect');
