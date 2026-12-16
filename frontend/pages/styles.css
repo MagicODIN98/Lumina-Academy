@@ -3,53 +3,7 @@
    Comprehensive styling for the study dashboard
 ═══════════════════════════════════════════════════════════════ */
 
-:root {
-  color-scheme: light;
-  --color-azul-tinta: #4D3E76;
-  --color-borde-lavanda: #A89ABD;
-  --color-lavanda-borde: #C8B8E1;
-  --color-lavanda: #E2DBF3;
-  --color-superficie: #FDFCFF;
-  --color-texto: #2D2740;
-  --color-texto-secundario: #5B526D;
-  --color-lavanda-gris: #D9D2E5;
-  --color-fondo: #F4F2F8;
-  --color-error: #A52C43;
-  --color-exito: #32654D;
-  --color-advertencia: #765418;
-  --color-sobre-acento: #FDFCFF;
-  --color-sobre-exito: #FDFCFF;
-  --color-alerta-fondo: #F9E8EE;
-  --color-alerta-hover: #F4D8E2;
-  --color-marca-fondo: #FCFCFC;
-  --flecha-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%234D3E76' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
-
-  --font-primary: 'Unbounded', sans-serif;
-  --font-secondary: 'Epilogue', sans-serif;
-}
-
-/* Tema oscuro inspirado en el azul y el dorado del logo */
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-azul-tinta: #E3BC74;
-  --color-borde-lavanda: #697987;
-  --color-lavanda-borde: #BD9758;
-  --color-lavanda: #2B3948;
-  --color-superficie: #1D2938;
-  --color-texto: #F4EFE7;
-  --color-texto-secundario: #C4CEDA;
-  --color-lavanda-gris: #384858;
-  --color-fondo: #151E2A;
-  --color-error: #FFB5BD;
-  --color-exito: #ADE2C6;
-  --color-advertencia: #F0CF8A;
-  --color-sobre-acento: #18232F;
-  --color-sobre-exito: #18232F;
-  --color-alerta-fondo: #412B39;
-  --color-alerta-hover: #543043;
-  --color-marca-fondo: #171E27;
-  --flecha-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23E3BC74' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
-}
+@import url("../css/lumina-colors.css");
 
 /* ═══════════════════════════════════════════════════════════════
    RESET & BASE
@@ -99,28 +53,6 @@ body {
   color: var(--color-texto);
   font: 700 0.8rem/1.25 var(--font-primary);
   text-decoration: none;
-}
-
-.topbar-brand-mark {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border-radius: 10px;
-  background: var(--color-marca-fondo);
-}
-
-.topbar-brand-mark::before {
-  content: "";
-  width: 44px;
-  height: 37px;
-  background: url("../assets/logos_lumina_academy/logo-lumina.webp") no-repeat -166px -47px / 250px auto;}
-
-:root[data-theme="dark"] .topbar-brand-mark::before {
-  height: 44px;
-  background-position: -25px -19px;
-  background-size: 192px auto;
 }
 
 .topbar .topbar-theme {
@@ -214,6 +146,7 @@ body {
 }
 
 .topbar-search {
+  position: relative;
   flex: 1 1 16rem;
   gap: 0.5rem;
   min-width: 0;
@@ -245,6 +178,43 @@ body {
 .topbar-search .topbar-control {
   border-left-color: var(--color-lavanda-gris);
   border-radius: 0 8px 8px 0;
+}
+
+.tema-search-popup {
+  position: absolute;
+  inset: calc(100% + 0.35rem) 0 auto;
+  z-index: 2;
+  max-height: min(16rem, 40vh);
+  overflow-y: auto;
+  padding: 0.35rem;
+  border: 1px solid var(--color-borde-control);
+  border-radius: 9px;
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  box-shadow: 0 5px 18px var(--color-sombra);
+}
+
+.tema-search-popup ul { list-style: none; }
+
+.tema-search-caption {
+  padding: 0.4rem 0.55rem;
+  color: var(--color-texto-secundario);
+  font-size: 0.8rem;
+}
+
+.tema-search-popup a {
+  display: block;
+  padding: 0.6rem;
+  border-radius: 6px;
+  color: var(--color-texto);
+  font-size: 0.87rem;
+  text-decoration: none;
+}
+
+.tema-search-popup a:hover,
+.tema-search-popup a:focus-visible {
+  background: var(--color-lavanda);
+  color: var(--color-azul-tinta);
 }
 
 .topbar-actions {

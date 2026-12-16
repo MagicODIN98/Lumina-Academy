@@ -4,46 +4,20 @@
    Examen y panel de resultados
    ====================================================== */
 
-/* MODO CLARO */
-
+/* Alias del rediseño para la paleta compartida. */
 :root {
-  color-scheme: light;
-
-  --bg: #F4F2F8;
-  --surface: #FDFCFF;
-  --soft: #E2DBF3;
-  --accent: #4D3E76;
-  --text: #2D2740;
-  --muted: #5B526D;
-  --border: #D9D2E5;
-  --on-accent: #FDFCFF;
-
-  --good: #32654D;
-  --bad: #A52C43;
-  --error-bg: #F9E8EE;
-
-  --shadow: 0 6px 24px rgba(45, 39, 64, .07);
-}
-
-/* MODO OSCURO */
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #151E2A;
-  --surface: #1D2938;
-  --soft: #2B3948;
-  --accent: #E3BC74;
-  --text: #F4EFE7;
-  --muted: #C4CEDA;
-  --border: #384858;
-  --on-accent: #18232F;
-
-  --good: #ADE2C6;
-  --bad: #FFB5BD;
-  --error-bg: #412B39;
-
-  --shadow: 0 6px 24px rgba(0, 0, 0, .16);
+  --bg: var(--color-fondo);
+  --surface: var(--color-superficie);
+  --soft: var(--color-lavanda);
+  --accent: var(--color-azul-tinta);
+  --text: var(--color-texto);
+  --muted: var(--color-texto-secundario);
+  --border: var(--color-lavanda-gris);
+  --on-accent: var(--color-sobre-acento);
+  --good: var(--color-exito);
+  --bad: var(--color-error);
+  --error-bg: var(--color-alerta-fondo);
+  --shadow: 0 6px 24px var(--color-sombra);
 }
 
 /* ESTILOS GENERALES */
@@ -960,3 +934,25 @@ button svg {
   overflow: visible;
   color: var(--accent);
 }
+
+.test-aviso {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--color-advertencia-fondo);
+  color: var(--color-advertencia);
+  font-size: 0.85rem;
+}
+
+.test-load-error {
+  display: grid;
+  min-height: 55vh;
+  justify-items: center;
+  align-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.test-load-error svg { color: var(--color-advertencia); }
+.test-load-error p { max-width: 32rem; color: var(--muted); }

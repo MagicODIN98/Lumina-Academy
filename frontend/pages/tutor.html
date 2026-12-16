@@ -9,16 +9,7 @@
   <title>Modo Tutor — Lumina Academy</title>
 
   <!-- Recuperar el tema utilizado en el dashboard -->
-  <script>
-    try {
-      document.documentElement.dataset.theme =
-        localStorage.getItem("lumina-theme") === "dark"
-          ? "dark"
-          : "light";
-    } catch (_) {
-      document.documentElement.dataset.theme = "light";
-    }
-  </script>
+  <script src="../js/lumina-theme.js"></script>
 
   <!-- Tipografías -->
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Epilogue:wght@300;400;500;600;700&display=swap"
@@ -29,7 +20,7 @@
         href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 
   <!-- Estilos originales -->
-  <link rel="stylesheet" href="../css/colors.css">
+  <link rel="stylesheet" href="../css/lumina-colors.css">
   <link rel="stylesheet" href="../css/tutor.css">
 
   <!-- Nuevo diseño Lumina Academy -->

@@ -68,14 +68,19 @@
       </details>
     </nav>
 
-    <form class="topbar-search" id="formBuscarTemas" role="search">
+    <form class="topbar-search" id="formBuscarTemas" role="search" autocomplete="off">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2" stroke-linecap="round" width="18" height="18">
         <circle cx="10.5" cy="10.5" r="6.5"/>
         <path d="m16 16 4 4"/>
       </svg>
       <input id="buscarTemas" type="search" placeholder="Buscar en mis temas"
-             aria-label="Buscar en mis temas" aria-controls="temaList">
+             aria-label="Buscar en mis temas" aria-controls="temaSugerencias temaList">
+      <div class="tema-search-popup" id="temaSugerencias" hidden>
+        <p class="tema-search-caption" id="temaSugerenciasTitulo">Repasar en el Tutor</p>
+        <ul id="temaCoincidencias" aria-labelledby="temaSugerenciasTitulo"></ul>
+        <p class="tema-search-caption" id="temaSugerenciasVacias" hidden>No encontramos temas con esa búsqueda.</p>
+      </div>
       <button class="topbar-control" type="submit">Buscar</button>
     </form>
 
@@ -275,6 +280,7 @@
   <script src="../js/universities-areas.js"></script>
   <!-- App principal -->
   <script src="../pages/app.js"></script>
+  <script src="../js/buscar-temas.js" defer></script>
 
   <script>
     (() => {
@@ -297,34 +303,6 @@
   <!-- Interacciones del dashboard -->
   <script>
     (() => {
-      const buscarTemas = document.getElementById('buscarTemas');
-      const listaTemas = document.getElementById('temaList');
-      const estadoBusqueda = document.getElementById('temaSearchStatus');
-      const normalizarTema = texto => texto.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-
-      function filtrarTemas() {
-        const consulta = normalizarTema(buscarTemas.value.trim());
-        let coincidencias = 0;
-
-        listaTemas.querySelectorAll('.tema-item').forEach(tema => {
-          const nombre = tema.querySelector('.tema-name')?.textContent || tema.textContent;
-          tema.hidden = !normalizarTema(nombre).includes(consulta);
-          if (!tema.hidden) coincidencias++;
-        });
-
-        const sinResultados = consulta !== '' && coincidencias === 0;
-        estadoBusqueda.hidden = !sinResultados;
-        estadoBusqueda.textContent = sinResultados ? 'No se encontraron temas con esa búsqueda.' : '';
-      }
-
-      buscarTemas.addEventListener('input', filtrarTemas);
-      document.getElementById('formBuscarTemas').addEventListener('submit', event => {
-        event.preventDefault();
-        filtrarTemas();
-        document.getElementById('mis-temas').focus();
-      });
-      new MutationObserver(filtrarTemas).observe(listaTemas, { childList: true, subtree: true });
-
       const explorar = document.querySelector('.topbar-explore');
       explorar.querySelectorAll('a').forEach(enlace => {
         enlace.addEventListener('click', () => {

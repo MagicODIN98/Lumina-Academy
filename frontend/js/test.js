@@ -1111,7 +1111,11 @@ async function completarTest() {
       durationSeconds:
         estado.tiempoTranscurrido,
 
-      total: preguntas.length
+      total: preguntas.length,
+
+      topics: estado.resultadosIA
+        .filter(answer => typeof answer.tema === "string" && answer.tema.trim())
+        .map(answer => ({ id: String(answer.id), topic: answer.tema.trim(), correct: answer.correcto }))
 
     };
 
@@ -1268,25 +1272,10 @@ async function inicializarTest() {
     }
 
     if (avisos.length && titleEl) {
-
-      titleEl.insertAdjacentHTML(
-
-        "afterend",
-
-        `<div class="test-aviso"
-          style="
-            margin:.5rem 0;
-            padding:.5rem .75rem;
-            border-radius:8px;
-            background:#fff4d6;
-            color:#5c4400;
-            font-size:.85rem
-          ">
-          ${avisos.join("<br>")}
-        </div>`
-
-      );
-
+      const aviso = document.createElement("div");
+      aviso.className = "test-aviso";
+      aviso.textContent = avisos.join(" ");
+      titleEl.after(aviso);
     }
 
     if (!preguntas || preguntas.length === 0) {
@@ -1338,63 +1327,16 @@ async function inicializarTest() {
 
       main.innerHTML = `
 
-        <div style="
-          display:flex;
-          flex-direction:column;
-          align-items:center;
-          justify-content:center;
-          height:100%;
-          gap:1.5rem;
-          padding:2rem;
-          color:var(--accent);
-          text-align:center;
-        ">
-
-          <svg width="64"
-               height="64"
-               viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="1.5">
-
+        <div class="test-load-error" role="alert">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
             <line x1="12" y1="8" x2="12" y2="12"/>
             <line x1="12" y1="16" x2="12.01" y2="16"/>
-
           </svg>
-
-          <h2 style="
-            font-family:Unbounded,sans-serif;
-            font-size:1.4rem;
-          ">
-            Error al cargar el examen
-          </h2>
-
-          <p style="
-            color:var(--muted);
-            max-width:500px;
-            line-height:1.6;
-          ">
-            <span id="examErrorMessage"></span>
-          </p>
-
-          <button
-            onclick="window.location.href='${returnPage}'"
-            style="
-              background:var(--accent);
-              border:none;
-              color:var(--on-accent);
-              padding:0.8rem 2rem;
-              border-radius:6px;
-              cursor:pointer;
-              font-size:1rem;
-              font-weight:600;
-            ">
-            ${returnLabel}
-          </button>
-
+          <h2>Error al cargar el examen</h2>
+          <p id="examErrorMessage"></p>
+          <a class="btn-primary" href="${returnPage}">${returnLabel}</a>
         </div>
-
       `;
 
       $("examErrorMessage").textContent = err.message;

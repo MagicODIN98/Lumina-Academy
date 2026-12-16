@@ -14,16 +14,53 @@
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    color: var(--color-azul-profundo);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
 }
 
 /* ============================================
    NAVIGATION BAR STYLES
    ============================================ */
 
+.navbar {
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid var(--color-lavanda-gris);
+}
+
+.navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.25rem;
+    color: var(--color-texto);
+}
+
+.navbar .nav-link.nav-login {
+    color: var(--color-azul-tinta);
+    font-weight: 600;
+}
+
+.lumina-theme-toggle {
+    background-color: var(--color-superficie);
+    color: var(--color-azul-tinta);
+    border: 1px solid var(--color-borde-control);
+    border-radius: 0.5rem;
+    margin-left: 1rem;
+    padding: 0.4rem 0.75rem;
+}
+
+.lumina-theme-toggle:hover {
+    background-color: var(--color-lavanda);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-azul-tinta);
+    outline-offset: 3px;
+}
+
 /* Navigation link styling */
 .navbar-nav .nav-link {
-    color: var(--color-blanco) !important;
+    color: var(--color-texto);
     font-weight: 500;
     margin-left: 1rem;
     transition: all 0.3s ease;
@@ -31,7 +68,7 @@ body {
 
 /* Navigation link hover effect */
 .navbar-nav .nav-link:hover {
-    color: var(--color-amarillo-vivo) !important;
+    color: var(--color-azul-tinta);
     text-decoration: underline;
 }
 
@@ -41,9 +78,10 @@ body {
 
 /* Hero section background with gradient */
 .hero-section {
-    background: linear-gradient(135deg, var(--color-azul-profundo) 0%, var(--color-azul-medio) 100%);
-    color: var(--color-blanco);
+    background: linear-gradient(135deg, var(--color-fondo), var(--color-lavanda));
+    color: var(--color-texto);
     padding: 2rem 0;
+    overflow: clip;
 }
 
 /* Hero text content wrapper */
@@ -73,19 +111,15 @@ body {
     font-size: 3.5rem;
     font-weight: 800;
     line-height: 1.2;
-    color: var(--color-amarillo-vivo);
+    color: var(--color-azul-tinta);
  
     margin-bottom: 0.5rem;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-
-
-
 }
 
 /* Hero subtitle styling */
 .hero-subtitle {
     font-size: 2.5rem;
-    color: var(--color-amarillo-vivo);
+    color: var(--color-azul-tinta);
     font-weight: 700;
     margin-bottom: 1.5rem;
 }
@@ -96,7 +130,7 @@ body {
     line-height: 1.8;
     margin-bottom: 2rem;
     max-width: 500px;
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--color-texto-secundario);
     justify-content: center;
 }
 
@@ -116,31 +150,31 @@ body {
     text-decoration: none;
 }
 
-/* Primary button in hero - Azure colors */
+/* Primary button in hero */
 .btn-hero.btn-primary {
-    background-color: var(--color-amarillo-vivo);
-    color: var(--color-azul-profundo);
+    background-color: var(--color-azul-tinta);
+    color: var(--color-sobre-acento);
     border: none;
 }
 
 /* Primary button hover effect */
 .btn-hero.btn-primary:hover {
-    background-color: var(--color-amarillo-suave);
+    background-color: var(--color-acento-hover);
     transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(245, 196, 0, 0.4);
+    box-shadow: 0 8px 20px var(--color-sombra);
 }
 
-/* Secondary button in hero - White outline */
+/* Secondary button in hero */
 .btn-hero.btn-secondary {
     background-color: transparent;
-    color: var(--color-blanco);
-    border: 2px solid var(--color-blanco);
+    color: var(--color-azul-tinta);
+    border: 2px solid var(--color-borde-control);
 }
 
 /* Secondary button hover effect */
 .btn-hero.btn-secondary:hover {
-    background-color: var(--color-blanco);
-    color: var(--color-azul-profundo);
+    background-color: var(--color-lavanda);
+    color: var(--color-azul-tinta);
     transform: translateY(-3px);
 }
 
@@ -192,12 +226,12 @@ body {
 
 /* About section background */
 .about-section {
-    background-color: var(--color-gris-claro);
+    background-color: var(--color-fondo);
 }
 
 /* Section title styling */
 .section-title {
-    color: var(--color-azul-profundo);
+    color: var(--color-texto);
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 1.5rem;
@@ -205,7 +239,7 @@ body {
 
 /* Section description text */
 .section-description {
-    color: var(--color-gris-medio);
+    color: var(--color-texto-secundario);
     font-size: 1.1rem;
     line-height: 1.8;
     margin-bottom: 1.5rem;
@@ -223,7 +257,7 @@ body {
     padding: 0.8rem 0;
     padding-left: 2rem;
     position: relative;
-    color: var(--color-azul-profundo);
+    color: var(--color-texto);
     font-weight: 500;
     font-size: 1rem;
 }
@@ -237,7 +271,7 @@ body {
     transform: translateY(-50%);
     width: 20px;
     height: 20px;
-    background-color: var(--color-azul-medio);
+    background-color: var(--color-azul-tinta);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -257,24 +291,24 @@ body {
 
 /* Universities section background */
 .universities-section {
-    background-color: var(--color-blanco);
+    background-color: var(--color-fondo);
 }
 
 /* University card styling */
 .university-card {
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
     border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(3, 23, 79, 0.1);
+    box-shadow: 0 4px 15px var(--color-sombra);
     transition: all 0.3s ease;
-    border: 2px solid transparent;
+    border: 2px solid var(--color-lavanda-gris);
 }
 
 /* University card hover effect */
 .university-card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(3, 23, 79, 0.2);
-    border-color: var(--color-azul-medio);
+    box-shadow: 0 12px 30px var(--color-sombra);
+    border-color: var(--color-azul-tinta);
 }
 
 /* University image styling */
@@ -303,7 +337,7 @@ body {
 
 /* University name styling */
 .university-name {
-    color: var(--color-azul-profundo);
+    color: var(--color-texto);
     margin-top: -40px    ;
     font-weight: 700;
     margin-bottom: 0.5rem;
@@ -320,7 +354,7 @@ body {
 
 /* University description styling */
 .university-description {
-    color: var(--color-gris-medio);
+    color: var(--color-texto-secundario);
     font-size: 0.95rem;
     margin-bottom: 1rem;
     line-height: 1.6;
@@ -331,10 +365,10 @@ body {
    CALL TO ACTION SECTION STYLES
    ============================================ */
 
-/* CTA section background with gradient */
+/* CTA section background */
 .cta-section {
-    background: linear-gradient(135deg, var(--color-azul-medio) 0%, var(--color-amarillo-vivo) 100%);
-    color: var(--color-azul-profundo);
+    background-color: var(--color-lavanda);
+    color: var(--color-texto);
     padding: 4rem 0;
 }
 
@@ -349,13 +383,13 @@ body {
 .cta-description {
     font-size: 1.2rem;
     margin-bottom: 2rem;
-    color: rgba(3, 23, 79, 0.9);
+    color: var(--color-texto-secundario);
 }
 
 /* CTA button styling */
 .btn-cta {
-    background-color: var(--color-azul-profundo);
-    color: var(--color-blanco);
+    background-color: var(--color-azul-tinta);
+    color: var(--color-sobre-acento);
     border: none;
     padding: 1rem 2.5rem;
     font-weight: 600;
@@ -366,10 +400,10 @@ body {
 
 /* CTA button hover effect */
 .btn-cta:hover {
-    background-color: var(--color-blanco);
-    color: var(--color-azul-profundo);
+    background-color: var(--color-acento-hover);
+    color: var(--color-sobre-acento);
     transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 10px 30px var(--color-sombra);
 }
 
 /* ============================================
@@ -378,13 +412,13 @@ body {
 
 /* Footer background color */
 .footer {
-    background-color: var(--color-azul-profundo);
-    color: var(--color-blanco);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
 }
 
 /* Footer title styling */
 .footer-title {
-    color: var(--color-amarillo-vivo);
+    color: var(--color-azul-tinta);
     font-weight: 700;
     margin-bottom: 1rem;
     font-size: 1.1rem;
@@ -392,7 +426,7 @@ body {
 
 /* Footer text styling */
 .footer-text {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--color-texto-secundario);
     margin: 0;
     font-size: 0.95rem;
 }
@@ -411,7 +445,7 @@ body {
 
 /* Footer link styling */
 .footer-links a {
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--color-texto-secundario);
     text-decoration: none;
     transition: all 0.3s ease;
     font-size: 0.95rem;
@@ -419,13 +453,13 @@ body {
 
 /* Footer link hover effect */
 .footer-links a:hover {
-    color: var(--color-amarillo-vivo);
+    color: var(--color-azul-tinta);
     padding-left: 5px;
 }
 
 /* Footer copyright text */
 .footer-copyright {
-    color: rgba(255, 255, 255, 0.6);
+    color: var(--color-texto-secundario);
     font-size: 0.9rem;
     margin: 0;
 }
@@ -435,7 +469,20 @@ body {
    ============================================ */
 
 /* Tablet and smaller screens */
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
+    .hero-section .row {
+        min-height: auto !important;
+    }
+
+    .hero-text-content,
+    .hero-image-wrapper {
+        margin-top: 0;
+    }
+
+    .lumina-theme-toggle {
+        margin-block: 0.35rem;
+    }
+
     /* Adjust hero title size */
     .hero-title {
         font-size: 2.5rem;
