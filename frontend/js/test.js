@@ -575,6 +575,68 @@ function actualizarEstadisticas() {
 
 }
 
+<<<<<<< HEAD
+// ── Resumen de rendimiento por tema ──────────────────────────────────────
+function resumirRendimientoPorTema() {
+  const resultadosPorId = new Map(
+    estado.resultadosIA.map(resultado => [String(resultado.id), resultado])
+  );
+
+  const resumen = new Map();
+
+  preguntas.forEach((pregunta, index) => {
+    const resultado = pregunta.id != null
+      ? resultadosPorId.get(String(pregunta.id))
+      : null;
+
+    const nombreTema = String(
+      pregunta.tema ||
+      resultado?.tema ||
+      pregunta.materia ||
+      "Sin tema"
+    ).trim();
+
+    if (!resumen.has(nombreTema)) {
+      resumen.set(nombreTema, {
+        name: nombreTema,
+        correct: 0,
+        incorrect: 0,
+        unanswered: 0,
+        ungraded: 0,
+        total: 0
+      });
+    }
+
+    const tema = resumen.get(nombreTema);
+    tema.total++;
+
+    if (resultado) {
+      if (resultado.correcto) {
+        tema.correct++;
+      } else {
+        tema.incorrect++;
+      }
+    } else if (estado.respuestas[index] === null) {
+      tema.unanswered++;
+    } else {
+      // La respuesta se envió, pero el backend no devolvió una evaluación.
+      tema.ungraded++;
+    }
+  });
+
+  return Array.from(resumen.values()).map(tema => ({
+    ...tema,
+    percentage: tema.total
+      ? Math.round((tema.correct / tema.total) * 100)
+      : 0
+  }));
+}
+
+// ── Completar test ────────────────────────────────────────────────────────
+async function completarTest() {
+  const btnSubmit = $("btnSubmit");
+  if (estado.testCompletado || btnSubmit?.disabled) return;
+=======
 // ======================================================
 // CLASIFICACIÓN DE DIFICULTAD
 // ======================================================
@@ -773,6 +835,7 @@ function renderAnalytics(current, previous) {
             : "incorrect"
 
     };
+>>>>>>> origin/main
 
   });
 
@@ -1038,11 +1101,21 @@ async function completarTest() {
 
     estado.testCompletado = true;
 
+<<<<<<< HEAD
+    // Registrar el tiempo exacto antes de detener el cronómetro.
+    if (estado.tiempoInicio !== null) {
+      estado.tiempoTranscurrido = Math.max(
+        0,
+        Math.floor((Date.now() - estado.tiempoInicio) / 1000)
+      );
+    }
+=======
     estado.tiempoTranscurrido = Math.floor(
       (Date.now() - estado.tiempoInicio) / 1000
     );
 
     actualizarCronometro();
+>>>>>>> origin/main
     detenerCronometro();
 
     // Calcular tiempo y puntuación.
@@ -1086,6 +1159,25 @@ async function completarTest() {
 
     set("resultPercentage", `${porcentaje}%`);
 
+<<<<<<< HEAD
+    // Registro ampliado para alimentar las estadísticas del dashboard.
+    const registroExamen = {
+      finishedAt: Date.now(),
+      university: examParams.get("universidad") || "UNAM",
+      area: examParams.get("area") || null,
+      mode: examParams.get("modo") === "simulacro" ? "simulacro" : "practica",
+      correct: estado.correctas,
+      incorrect: estado.incorrectas,
+      unanswered: preguntas.length - estado.respondidas,
+      total: preguntas.length,
+      percentage: porcentaje,
+      durationSeconds: estado.tiempoTranscurrido,
+      topics: resumirRendimientoPorTema()
+    };
+
+    if (!saveExamResult(registroExamen)) {
+      mostrarToast("El resultado se calculó, pero no se pudo guardar en este navegador.");
+=======
     // Registro para el historial académico.
 
     const registro = {
@@ -1129,6 +1221,7 @@ async function completarTest() {
         "El resultado se calculó, pero no se pudo guardar en este navegador."
       );
 
+>>>>>>> origin/main
     }
 
     actualizarEstadisticas();
@@ -1583,5 +1676,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
   });
+<<<<<<< HEAD
+});
+=======
 
 });
+>>>>>>> origin/main
