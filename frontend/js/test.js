@@ -267,6 +267,62 @@ function actualizarEstadisticas() {
   set("incorrect", estado.incorrectas);
 }
 
+// ── Resumen de rendimiento por tema ──────────────────────────────────────
+function resumirRendimientoPorTema() {
+  const resultadosPorId = new Map(
+    estado.resultadosIA.map(resultado => [String(resultado.id), resultado])
+  );
+
+  const resumen = new Map();
+
+  preguntas.forEach((pregunta, index) => {
+    const resultado = pregunta.id != null
+      ? resultadosPorId.get(String(pregunta.id))
+      : null;
+
+    const nombreTema = String(
+      pregunta.tema ||
+      resultado?.tema ||
+      pregunta.materia ||
+      "Sin tema"
+    ).trim();
+
+    if (!resumen.has(nombreTema)) {
+      resumen.set(nombreTema, {
+        name: nombreTema,
+        correct: 0,
+        incorrect: 0,
+        unanswered: 0,
+        ungraded: 0,
+        total: 0
+      });
+    }
+
+    const tema = resumen.get(nombreTema);
+    tema.total++;
+
+    if (resultado) {
+      if (resultado.correcto) {
+        tema.correct++;
+      } else {
+        tema.incorrect++;
+      }
+    } else if (estado.respuestas[index] === null) {
+      tema.unanswered++;
+    } else {
+      // La respuesta se envió, pero el backend no devolvió una evaluación.
+      tema.ungraded++;
+    }
+  });
+
+  return Array.from(resumen.values()).map(tema => ({
+    ...tema,
+    percentage: tema.total
+      ? Math.round((tema.correct / tema.total) * 100)
+      : 0
+  }));
+}
+
 // ── Completar test ────────────────────────────────────────────────────────
 async function completarTest() {
   const btnSubmit = $("btnSubmit");
@@ -300,6 +356,13 @@ async function completarTest() {
     estado.incorrectas   = resultado.incorrectas ?? estado.resultadosIA.filter(r => !r.correcto).length;
     estado.testCompletado = true;
 
+    // Registrar el tiempo exacto antes de detener el cronómetro.
+    if (estado.tiempoInicio !== null) {
+      estado.tiempoTranscurrido = Math.max(
+        0,
+        Math.floor((Date.now() - estado.tiempoInicio) / 1000)
+      );
+    }
     detenerCronometro();
 
     // Actualizar UI de resultados
@@ -316,13 +379,22 @@ async function completarTest() {
     set("resultIncorrect",  estado.incorrectas);
     set("resultPercentage", `${porcentaje}%`);
 
-    if (!saveExamResult({
+    // Registro ampliado para alimentar las estadísticas del dashboard.
+    const registroExamen = {
       finishedAt: Date.now(),
       university: examParams.get("universidad") || "UNAM",
+      area: examParams.get("area") || null,
       mode: examParams.get("modo") === "simulacro" ? "simulacro" : "practica",
       correct: estado.correctas,
-      total: preguntas.length
-    })) {
+      incorrect: estado.incorrectas,
+      unanswered: preguntas.length - estado.respondidas,
+      total: preguntas.length,
+      percentage: porcentaje,
+      durationSeconds: estado.tiempoTranscurrido,
+      topics: resumirRendimientoPorTema()
+    };
+
+    if (!saveExamResult(registroExamen)) {
       mostrarToast("El resultado se calculó, pero no se pudo guardar en este navegador.");
     }
 
