@@ -1,7 +1,7 @@
-/* Inicio reutiliza los colores de styles.css en ambos modos. */
+/* Inicio reutiliza la paleta de Lumina Academy en ambos modos. */
 .dashboard-home .dashboard-shell {
   max-width: 1480px;
-  grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr);
+  grid-template-columns: minmax(10rem, 11.5rem) minmax(0, 1fr);
 }
 
 .dashboard-home .dashboard-sidebar {
@@ -32,8 +32,13 @@
   color: var(--color-sobre-acento);
 }
 
+:root:not([data-theme="dark"]) .dashboard-home .dashboard-sidebar a[aria-current="page"] {
+  background: var(--color-lavanda-borde);
+  color: var(--color-texto);
+}
+
 .dashboard-home .main-content {
-  padding: clamp(0.9rem, 1.8vw, 1.6rem);
+  padding: clamp(0.9rem, 1.6vw, 1.35rem);
 }
 
 .dashboard-home .greeting {
@@ -47,7 +52,7 @@
 
 .home-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr);
+  grid-template-columns: minmax(0, 1.75fr) minmax(15rem, 1fr);
   gap: 0.9rem;
   align-items: start;
 }
@@ -55,13 +60,13 @@
 .home-study,
 .home-context {
   display: grid;
-  gap: 0.8rem;
+  gap: 0.65rem;
   min-width: 0;
 }
 
 .dashboard-home .main-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: 0.5rem;
   margin-bottom: 0;
 }
 
@@ -70,8 +75,26 @@
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 0.3rem 0.65rem;
-  padding: 0.75rem;
+  padding: 0.5rem 0.7rem;
   border: 1px solid var(--color-lavanda-gris);
+}
+
+.dashboard-home .home-actions .card:not(.accent) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.dashboard-home .home-actions .card:not(.accent)::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.1rem;
+  border-right: 2px solid var(--color-texto-secundario);
+  border-top: 2px solid var(--color-texto-secundario);
+  transform: rotate(45deg);
+}
+
+.dashboard-home .home-actions .card:not(.accent) p {
+  display: none;
 }
 
 .dashboard-home .main-grid .card:hover {
@@ -98,14 +121,28 @@
 .dashboard-home .main-grid .card.accent {
   grid-column: 1 / -1;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  padding: 1rem;
+  padding: 0.75rem 0.85rem;
+  background: linear-gradient(115deg, var(--color-lavanda), var(--color-superficie));
+}
+
+.dashboard-home .home-actions .card.accent h2 {
+  color: var(--color-texto);
+  font-size: clamp(1.05rem, 1.65vw, 1.4rem);
+}
+
+.home-book {
+  grid-row: 1 / 3;
+  width: clamp(2.65rem, 5vw, 4.3rem);
+  aspect-ratio: 65 / 48;
+  background-color: var(--color-azul-tinta);
+  mask: url("../assets/images/lumina-libro-practica.png") center / contain no-repeat;
 }
 
 .dashboard-home .main-grid .card-icon {
-  grid-row: 1 / 3;
-  width: 2.3rem;
-  height: 2.3rem;
+  width: 1.9rem;
+  height: 1.9rem;
   margin: 0;
+  background: transparent;
 }
 
 .dashboard-home .main-grid .card-icon svg {
@@ -116,8 +153,9 @@
 .home-practice-cta {
   grid-column: 3;
   grid-row: 1 / 3;
-  padding: 0.65rem;
-  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  border-radius: 9px;
+  white-space: nowrap;
   background: var(--color-azul-tinta);
   color: var(--color-sobre-acento);
   font-weight: 700;
@@ -132,8 +170,8 @@
 .dashboard-home .panel-header {
   flex-wrap: wrap;
   gap: 0.35rem;
-  padding-bottom: 0.55rem;
-  margin-bottom: 0.7rem;
+  padding-bottom: 0.42rem;
+  margin-bottom: 0.52rem;
   border-width: 1px;
 }
 
@@ -147,29 +185,79 @@
   gap: 0.55rem;
 }
 
+.home-stats .panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  column-gap: 0.65rem;
+  min-height: 4.5rem;
+}
+
+.home-stat-icon {
+  grid-row: 1 / 3;
+  width: clamp(1.65rem, 2.85vw, 2.45rem);
+  height: auto;
+  color: var(--color-azul-tinta);
+}
+
+.home-score-ring {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--color-azul-tinta) 0 var(--home-score, 0%),
+    var(--color-lavanda-gris) var(--home-score, 0%) 100%
+  );
+  mask: radial-gradient(farthest-side, transparent 65%, #000 67%);
+}
+
 .home-stats dt,
-.home-note,
-#inicioGraficaDatos {
+.home-note {
   color: var(--color-texto-secundario);
-  font-size: 0.82rem;
-  line-height: 1.5;
+  font-size: 0.8rem;
+  line-height: 1.36;
 }
 
 .home-stats dd {
-  margin-top: 0.35rem;
-  color: var(--color-azul-tinta);
-  font: 700 1.3rem var(--font-primary);
+  color: var(--color-texto);
+  font: 700 clamp(1rem, 1.65vw, 1.4rem) var(--font-primary);
+  margin-top: 0.2rem;
 }
 
-#inicioGraficaSvg { display: block; width: 100%; max-height: 14rem; }
-#inicioGraficaSvg text { fill: var(--color-texto-secundario); font: 10px var(--font-secondary); }
-#inicioGraficaSvg .chart-guide { stroke: var(--color-lavanda-gris); }
-#inicioGraficaSvg .chart-line { stroke: var(--color-azul-tinta); stroke-width: 2; fill: none; }
-#inicioGraficaSvg .chart-point { fill: var(--color-azul-tinta); }
+.home-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
 
-.home-results { list-style: none; }
-.home-results li { display: flex; justify-content: space-between; gap: 0.7rem; padding: 0.45rem 0; }
-.home-results li + li { border-top: 1px solid var(--color-lavanda-gris); }
+.home-week .panel-header { border: 0; margin-bottom: 0.18rem; }
+#inicioGraficaSvg { display: block; width: 100%; max-height: 13rem; }
+#inicioGraficaSvg text { fill: var(--color-texto-secundario); font: 12px var(--font-secondary); }
+#inicioGraficaSvg .chart-guide { stroke: var(--color-borde-lavanda); stroke-opacity: 0.45; stroke-dasharray: 4 4; }
+#inicioGraficaSvg .chart-fill { fill: var(--color-azul-tinta); opacity: 0.13; }
+#inicioGraficaSvg .chart-line { stroke: var(--color-azul-tinta); stroke-width: 2; fill: none; }
+#inicioGraficaSvg .chart-point { fill: var(--color-azul-tinta); stroke: var(--color-superficie); stroke-width: 1.3; }
+#inicioGraficaSvg .chart-label-bg { fill: var(--color-azul-tinta); }
+#inicioGraficaSvg .chart-label { fill: var(--color-sobre-acento); font-weight: 700; }
+
+.home-results { list-style: none; display: grid; gap: 0.35rem; }
+.home-results li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--color-lavanda-gris);
+  border-radius: 8px;
+  font-size: 0.83rem;
+}
+.home-results .badge { flex: none; min-width: 3.2rem; text-align: center; }
+.dashboard-home .panel-header .home-link { margin-top: 0; font-size: 0.77rem; }
 
 .home-admission { display: grid; gap: 0.5rem; }
 .dashboard-home .home-admission .uni-selector {
@@ -178,8 +266,17 @@
   padding: 0.55rem;
   overflow-wrap: anywhere;
 }
-.dashboard-home .home-admission .uni-logo { width: 40px; height: 40px; font-size: 0.68rem; }
+.dashboard-home .home-admission .uni-logo { width: 40px; height: 40px; font-size: 0.67rem; padding: 0.2rem; }
+.home-admission .uni-logo:has(img) { background: #FDFCFF; }
+.home-admission #areaSub { display: none; }
 .home-admission-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.home-calendar-frame {
+  border: 1px solid var(--color-lavanda-gris);
+  border-radius: 10px;
+  padding: 0.25rem 0.4rem;
+  margin-bottom: 0.65rem;
+}
 
 .home-calendar-controls {
   display: grid;
@@ -187,13 +284,40 @@
   align-items: center;
   text-align: center;
 }
-.home-calendar-controls strong { text-transform: capitalize; }
+.home-calendar-controls strong { text-transform: capitalize; font: 700 0.85rem var(--font-primary); }
+.home-calendar-controls button { padding: 0.24rem 0.6rem; min-width: 2rem; font-size: 1.15rem; }
 .home-calendar { width: 100%; table-layout: fixed; text-align: center; margin: 0.3rem 0 0.55rem; }
 .home-calendar td, .home-calendar th { height: 1.65rem; font-size: 0.78rem; }
 .home-calendar [aria-current="date"] { outline: 1px solid var(--color-borde-lavanda); outline-offset: -2px; border-radius: 5px; }
-.home-calendar .session-day { background: var(--color-azul-tinta); color: var(--color-sobre-acento); border-radius: 5px; }
+.home-calendar .session-day { background: var(--color-azul-tinta); color: var(--color-sobre-acento); border-radius: 8px; font-weight: 700; }
 .home-link { display: inline-block; margin-top: 0.55rem; color: var(--color-azul-tinta); font-weight: 600; }
-.dashboard-home .home-next { background: var(--color-lavanda); }
+.home-next {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.7rem;
+  margin-top: 0.8rem;
+  background: var(--color-lavanda);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--color-texto);
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.home-next svg { flex: none; color: var(--color-azul-tinta); }
+.home-next:hover { border-color: var(--color-azul-tinta); }
+.home-next::after {
+  content: "";
+  flex: none;
+  margin-left: auto;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid var(--color-texto-secundario);
+  border-top: 2px solid var(--color-texto-secundario);
+  transform: rotate(45deg);
+}
 
 .dashboard-home .tema-list { flex-flow: row wrap; gap: 0.45rem; }
 .dashboard-home .tema-item { display: block; padding: 0.45rem 0.65rem; }
@@ -201,6 +325,7 @@
 .dashboard-home .tema-pct,
 .dashboard-home .home-layout [hidden] { display: none; }
 
+.dashboard-home .toast:not(.show) { visibility: hidden; }
 .dashboard-home :focus-visible { outline: 2px solid var(--color-azul-tinta); outline-offset: 2px; }
 
 @media (max-width: 1050px) {
@@ -216,5 +341,6 @@
   .dashboard-home .main-grid { grid-template-columns: minmax(0, 1fr); }
   .dashboard-home .main-grid .card.accent { grid-template-columns: auto minmax(0, 1fr); }
   .home-practice-cta { grid-column: 2; grid-row: 3; justify-self: start; }
-  .home-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+  .home-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.8rem), 1fr)); }
+  .home-stats .panel { padding: 0.55rem; }
 }

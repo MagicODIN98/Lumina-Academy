@@ -356,6 +356,8 @@ function renderFormTema(v) {
       ${campoMateria}
       <button type="submit" class="btn-accion amarillo">Explícamelo</button>
     </form>`;
+  const suggestedTopic = new URLSearchParams(location.search).get("tema");
+  if (suggestedTopic) $("fTema").value = suggestedTopic.trim().slice(0, 160);
 }
 
 async function prepararTemario(materia) {
@@ -834,6 +836,7 @@ async function init() {
   if (["auto", "guia", "libre"].includes(guardado.fuente)) $("selFuente").value = guardado.fuente;
   enlazarEventos();
   S.explicar = leerExplicar();
+  if (new URLSearchParams(location.search).get("tema")?.trim()) S.modo = "tema";
   renderChat();
   await Promise.all([cargarProveedores(), cargarContexto()]);
   if (S.explicar) {

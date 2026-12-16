@@ -42,9 +42,9 @@ function mostrarToast(msg, duracion = 3000) {
     Object.assign(toast.style, {
       position: "fixed", bottom: "2rem", left: "50%",
       transform: "translateX(-50%)",
-      background: "rgba(21, 83, 168, 0.95)", color: "white",
+      background: "var(--color-superficie)", color: "var(--color-texto)",
       padding: "1rem 1.5rem", borderRadius: "6px",
-      border: "1px solid #6B9DE8", zIndex: "999",
+      border: "1px solid var(--color-borde-control)", zIndex: "999",
       display: "none", fontFamily: "Epilogue, sans-serif",
       fontSize: "0.9rem", maxWidth: "90vw", textAlign: "center",
     });
@@ -321,7 +321,10 @@ async function completarTest() {
       university: examParams.get("universidad") || "UNAM",
       mode: examParams.get("modo") === "simulacro" ? "simulacro" : "practica",
       correct: estado.correctas,
-      total: preguntas.length
+      total: preguntas.length,
+      topics: estado.resultadosIA
+        .filter(answer => typeof answer.tema === "string" && answer.tema.trim())
+        .map(answer => ({ id: String(answer.id), topic: answer.tema.trim(), correct: answer.correcto }))
     })) {
       mostrarToast("El resultado se calculó, pero no se pudo guardar en este navegador.");
     }
@@ -390,7 +393,7 @@ async function inicializarTest() {
     }
     if (avisos.length && titleEl) {
       titleEl.insertAdjacentHTML("afterend",
-        `<div class="test-aviso" style="margin:.5rem 0;padding:.5rem .75rem;border-radius:8px;background:#fff4d6;color:#5c4400;font-size:.85rem">${avisos.join("<br>")}</div>`);
+        `<div class="test-aviso">${avisos.join("<br>")}</div>`);
     }
 
     if (!preguntas || preguntas.length === 0) {
@@ -421,21 +424,15 @@ async function inicializarTest() {
     const main = document.querySelector(".test-main");
     if (main) {
       main.innerHTML = `
-        <div style="
-          display:flex; flex-direction:column; align-items:center;
-          justify-content:center; height:100%; gap:1.5rem; padding:2rem;
-          color:#F5C400; text-align:center;
-        ">
+        <div class="test-load-error" role="alert">
           <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="12" cy="12" r="10"/>
             <line x1="12" y1="8" x2="12" y2="12"/>
             <line x1="12" y1="16" x2="12.01" y2="16"/>
           </svg>
-          <h2 style="font-family:Unbounded,sans-serif;font-size:1.4rem;">Error al cargar el examen</h2>
-          <p style="color:rgba(255,255,255,0.7);max-width:500px;line-height:1.6;">${err.message}</p>
-          <button onclick="window.location.href='${returnPage}'"
-            style="background:#1553A8;border:none;color:white;padding:0.8rem 2rem;
-                   border-radius:6px;cursor:pointer;font-size:1rem;font-weight:600;">
+          <h2>Error al cargar el examen</h2>
+          <p>${err.message}</p>
+          <button type="button" class="btn-primary" onclick="window.location.href='${returnPage}'">
             ${returnLabel}
           </button>
         </div>`;

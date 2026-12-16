@@ -4,21 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRYSTAL - La Universidad de tus Sueños a un Paso</title>
+    <title>Lumina Academy - La Universidad de tus Sueños a un Paso</title>
     <!-- Bootstrap CSS CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Custom Colors CSS -->
-    <link rel="stylesheet" href="css/colors.css">
+    <script src="js/lumina-theme.js"></script>
+    <link rel="stylesheet" href="css/lumina-colors.css">
     <!-- Index Page CSS -->
     <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
     <!-- Navigation Bar -->
-    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--color-azul-profundo);">
+    <nav class="navbar navbar-expand-lg">
         <div class="container-fluid">
             <!-- Brand/Logo -->
-            <a class="navbar-brand fw-bold" href="index.html" style="font-size: 1.8rem;">TESTix</a>
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="topbar-brand-mark" aria-hidden="true"></span>
+                Lumina Academy
+            </a>
 
             <!-- Toggler for mobile menu -->
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -39,8 +43,10 @@
                         <a class="nav-link" href="#universidades">Universidades</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="pages/login.html"
-                            style="color: var(--color-amarillo-vivo) !important; font-weight: 600;">Iniciar Sesión</a>
+                        <a class="nav-link nav-login" href="pages/login.html">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <button type="button" class="lumina-theme-toggle" data-theme-toggle hidden>Modo oscuro</button>
                     </li>
                 </ul>
             </div>
@@ -56,7 +62,7 @@
                     <h1 class="hero-title">La Universidad de tus Sueños</h1>
                     <h2 class="hero-subtitle">A un Paso</h2>
                     <p class="hero-description">
-                        En Testix te ayudamos a practicar para acceder a esa universidad de tus sueños,
+                        En Lumina Academy te ayudamos a practicar para acceder a esa universidad de tus sueños,
                         nuestro objetivo siempre sera prepararte para tu examen de admision y poder destacar.
                     </p>
                     <div class="hero-buttons">
@@ -82,7 +88,7 @@
             <div class="row">
                 <!-- About Text -->
                 <div class="col-lg-6 mb-4 mb-lg-0">
-                    <h2 class="section-title">Acerca de TESTix</h2>
+                    <h2 class="section-title">Acerca de Lumina Academy</h2>
                     <p class="section-description">
                         TESTIX es una plataforma que surge como propuesta para ayudar a los estudiantes a prepararse
                         para sus exámenes de admisión y acceder a las mejores universidades,
@@ -99,8 +105,8 @@
 
                 <!-- About Image -->
                 <div class="col-lg-6">
-                    <img src="assets/images/CAREERS.png" alt="About CRYSTAL" class="about-image"
-                        onerror="this.src='https://via.placeholder.com/500x400?text=Sobre+CRYSTAL'">
+                    <img src="assets/images/CAREERS.png" alt="Acerca de Lumina Academy" class="about-image"
+                        onerror="this.src='https://via.placeholder.com/500x400?text=Sobre+Lumina+Academy'">
                 </div>
             </div>
         </div>
@@ -306,7 +312,7 @@
             <div class="row">
                 <!-- Footer Column 1 -->
                 <div class="col-md-4 mb-3 mb-md-0">
-                    <h6 class="footer-title">TESTix</h6>
+                    <h6 class="footer-title">Lumina Academy</h6>
                     <p class="footer-text">Tu camino hacia la educación de clase mundial.</p>
                 </div>
 
@@ -334,7 +340,7 @@
             <div class="row mt-4 pt-4 border-top border-secondary">
                 <div class="col-md-12 text-center">
                     <p class="footer-copyright">
-                        &copy; 2026 TESTix. Todos los derechos reservados.
+                        &copy; 2026 Lumina Academy. Todos los derechos reservados.
                     </p>
                 </div>
             </div>

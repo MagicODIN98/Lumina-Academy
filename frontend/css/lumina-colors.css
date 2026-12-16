@@ -1,0 +1,81 @@
+/* Paleta compartida de Lumina Academy. */
+:root {
+  color-scheme: light;
+  --color-azul-tinta: #4D3E76;
+  --color-borde-lavanda: #A89ABD;
+  --color-lavanda-borde: #C8B8E1;
+  --color-lavanda: #E2DBF3;
+  --color-superficie: #FDFCFF;
+  --color-texto: #2D2740;
+  --color-texto-secundario: #5B526D;
+  --color-lavanda-gris: #D9D2E5;
+  --color-fondo: #F4F2F8;
+  --color-error: #A52C43;
+  --color-exito: #32654D;
+  --color-advertencia: #765418;
+  --color-sobre-acento: #FDFCFF;
+  --color-sobre-exito: #FDFCFF;
+  --color-alerta-fondo: #F9E8EE;
+  --color-alerta-hover: #F4D8E2;
+  --color-marca-fondo: #FCFCFC;
+  --color-acento-hover: #3D315E;
+  --color-borde-control: #887B9F;
+  --color-sombra: rgb(45 39 64 / 15%);
+  --color-sobre-error: #FDFCFF;
+  --color-exito-fondo: color-mix(in srgb, var(--color-exito) 12%, var(--color-superficie));
+  --color-advertencia-fondo: color-mix(in srgb, var(--color-advertencia) 12%, var(--color-superficie));
+  --flecha-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%234D3E76' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+
+  --font-primary: 'Unbounded', sans-serif;
+  --font-secondary: 'Epilogue', sans-serif;
+}
+
+/* Tema oscuro inspirado en el azul y el dorado del logo */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-azul-tinta: #E3BC74;
+  --color-borde-lavanda: #697987;
+  --color-lavanda-borde: #BD9758;
+  --color-lavanda: #2B3948;
+  --color-superficie: #1D2938;
+  --color-texto: #F4EFE7;
+  --color-texto-secundario: #C4CEDA;
+  --color-lavanda-gris: #384858;
+  --color-fondo: #151E2A;
+  --color-error: #FFB5BD;
+  --color-exito: #ADE2C6;
+  --color-advertencia: #F0CF8A;
+  --color-sobre-acento: #18232F;
+  --color-sobre-exito: #18232F;
+  --color-alerta-fondo: #412B39;
+  --color-alerta-hover: #543043;
+  --color-marca-fondo: #171E27;
+  --color-acento-hover: #F0CF8A;
+  --color-borde-control: #8292A1;
+  --color-sombra: rgb(0 0 0 / 30%);
+  --color-sobre-error: #18232F;
+  --flecha-select: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath fill='%23E3BC74' d='M0 0l6 8 6-8z'/%3E%3C/svg%3E");
+}
+
+.topbar-brand-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--color-marca-fondo);
+}
+
+.topbar-brand-mark::before {
+  content: "";
+  width: 44px;
+  height: 37px;
+  background: url("../assets/logos_lumina_academy/logo-lumina.webp") no-repeat -166px -47px / 250px auto;
+}
+
+:root[data-theme="dark"] .topbar-brand-mark::before {
+  height: 44px;
+  background-position: -25px -19px;
+  background-size: 192px auto;
+}
