@@ -1,121 +1,572 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
   <title>Modo Tutor — Lumina Academy</title>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <!-- Fórmulas matemáticas -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+  <!-- Recuperar el tema utilizado en el dashboard -->
   <script src="../js/lumina-theme.js"></script>
+
+  <!-- Tipografías -->
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Epilogue:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+  <!-- Fórmulas matemáticas -->
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+
+  <!-- Estilos originales -->
   <link rel="stylesheet" href="../css/lumina-colors.css">
   <link rel="stylesheet" href="../css/tutor.css">
+
+  <!-- Nuevo diseño Lumina Academy -->
+  <link rel="stylesheet" href="../css/tutor-theme.css">
 </head>
+
 <body class="tutor-body" style="visibility:hidden">
 
-  <!-- ══ HEADER ══════════════════════════════════════════════════════ -->
+  <!-- =================================================
+       ENCABEZADO
+       ================================================= -->
+
   <header class="tutor-header">
-    <button class="btn-back" id="btnVolver" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+
+    <button class="btn-back"
+            id="btnVolver"
+            type="button">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round"
+           aria-hidden="true">
+
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+
       </svg>
+
       Dashboard
+
     </button>
 
     <div class="tutor-title-box">
-      <div class="tutor-title">Modo Tutor</div>
-      <div class="tutor-sub" id="ctxPerfil">Cargando tu perfil…</div>
+
+      <div class="tutor-brand">
+
+        <img
+          class="tutor-logo"
+          src="../assets/logos_lumina_academy/logo-lumina.webp"
+          alt="Lumina Academy">
+
+        <div>
+          <div class="tutor-brand-name">
+            LUMINA ACADEMY
+          </div>
+
+          <h1 class="tutor-title">
+            Modo Tutor
+          </h1>
+        </div>
+
+      </div>
+
+      <div class="tutor-sub" id="ctxPerfil">
+        Cargando tu perfil…
+      </div>
+
     </div>
 
-    <button class="btn-back" id="btnChatToggle" type="button" aria-controls="panelChat" aria-expanded="false">
-      Chat con el tutor
-    </button>
+    <div class="tutor-header-actions">
+
+      <button class="btn-back"
+              id="btnTutorTheme"
+              type="button"
+              aria-label="Cambiar tema de color">
+
+        <span id="tutorThemeIcon"
+              aria-hidden="true">☾</span>
+
+        <span id="tutorThemeLabel">Oscuro</span>
+
+      </button>
+
+      <button class="btn-back"
+              id="btnChatToggle"
+              type="button"
+              aria-controls="panelChat"
+              aria-expanded="false">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             aria-hidden="true">
+
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8
+                   8.5 8.5 0 0 1-7.6 4.7
+                   8.38 8.38 0 0 1-3.8-.9
+                   L3 21l1.9-5.7
+                   a8.38 8.38 0 0 1-.9-3.8
+                   8.5 8.5 0 0 1 4.7-7.6
+                   8.38 8.38 0 0 1 3.8-.9h.5
+                   a8.48 8.48 0 0 1 8 8v.5z"/>
+
+        </svg>
+
+        Abrir chat
+
+      </button>
+
+    </div>
+
   </header>
 
-  <!-- ══ BARRA DE IA ═════════════════════════════════════════════════ -->
-  <section class="ia-bar" aria-label="Configuración de la IA">
+  <!-- =================================================
+       CONFIGURACIÓN DE INTELIGENCIA ARTIFICIAL
+       ================================================= -->
+
+  <section class="ia-bar"
+           aria-label="Configuración de la IA">
+
     <label class="ia-campo">
-      <span>IA</span>
-      <select id="selProveedor" aria-label="Proveedor de IA"></select>
+
+      <span>Proveedor de IA</span>
+
+      <select id="selProveedor"
+              aria-label="Proveedor de IA">
+      </select>
+
     </label>
+
     <label class="ia-campo">
+
       <span>Modelo</span>
-      <select id="selModelo" aria-label="Modelo de IA"></select>
+
+      <select id="selModelo"
+              aria-label="Modelo de IA">
+      </select>
+
     </label>
+
     <label class="ia-campo">
+
       <span>Fuente</span>
-      <select id="selFuente" aria-label="Fuente del contenido">
+
+      <select id="selFuente"
+              aria-label="Fuente del contenido">
+
         <option value="auto">Automática</option>
         <option value="guia">Guía oficial</option>
         <option value="libre">IA libre</option>
+
       </select>
+
     </label>
-    <button class="btn-mini" id="btnRecargarIA" type="button" title="Volver a detectar proveedores y modelos">↻</button>
-    <span class="ia-estado" id="iaEstado" role="status" aria-live="polite"></span>
+
+    <button class="btn-mini"
+            id="btnRecargarIA"
+            type="button"
+            title="Volver a detectar proveedores y modelos"
+            aria-label="Actualizar proveedores de IA">
+
+      ↻
+
+    </button>
+
+    <span class="ia-estado"
+          id="iaEstado"
+          role="status"
+          aria-live="polite">
+    </span>
+
   </section>
 
-  <!-- ══ CUERPO ══════════════════════════════════════════════════════ -->
+  <!-- =================================================
+       CONTENIDO PRINCIPAL
+       ================================================= -->
+
   <main class="tutor-main">
 
-    <!-- Ruta de estudio -->
-    <aside class="tutor-plan" aria-label="Ruta de estudio">
-      <div class="tabs" role="tablist">
-        <button class="tab activa" role="tab" data-modo="curso"   type="button">Curso completo</button>
-        <button class="tab"        role="tab" data-modo="materia" type="button">Una materia</button>
-        <button class="tab"        role="tab" data-modo="tema"    type="button">Un tema</button>
+    <!-- RUTA DE ESTUDIO -->
+
+    <aside class="tutor-plan"
+           aria-label="Ruta de estudio">
+
+      <div class="tutor-section-heading">
+
+        <span class="section-eyebrow">
+          APRENDIZAJE PERSONALIZADO
+        </span>
+
+        <h2>Tu ruta de estudio</h2>
+
+        <p>Organiza tu preparación por materia o tema.</p>
+
       </div>
-      <div class="plan-estado" id="planEstado" role="status" aria-live="polite"></div>
-      <div id="planVista" class="plan-vista"></div>
+
+      <div class="tabs" role="tablist">
+
+        <button class="tab activa"
+                role="tab"
+                data-modo="curso"
+                type="button">
+
+          Curso completo
+
+        </button>
+
+        <button class="tab"
+                role="tab"
+                data-modo="materia"
+                type="button">
+
+          Una materia
+
+        </button>
+
+        <button class="tab"
+                role="tab"
+                data-modo="tema"
+                type="button">
+
+          Un tema
+
+        </button>
+
+      </div>
+
+      <div class="plan-estado"
+           id="planEstado"
+           role="status"
+           aria-live="polite">
+      </div>
+
+      <div id="planVista"
+           class="plan-vista">
+      </div>
+
     </aside>
 
-    <!-- Lección -->
-    <section class="tutor-contenido" id="contenido" aria-live="polite">
+    <!-- LECCIONES Y PREGUNTAS -->
+
+    <section class="tutor-contenido"
+             id="contenido"
+             aria-live="polite">
+
       <div class="bienvenida">
+
+        <div class="welcome-icon">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="1.6"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <path d="M2 10l10-5 10 5-10 5-10-5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            <path d="M22 10v6"/>
+
+          </svg>
+
+        </div>
+
+        <span class="section-eyebrow">
+          APRENDE A TU RITMO
+        </span>
+
         <h2>¿Qué quieres aprender hoy?</h2>
-        <p>Elige en la ruta de la izquierda: el <strong>curso completo</strong> de tu área, una
-           <strong>materia</strong> o un <strong>tema</strong> concreto. Tu tutor te explica,
-           te pone ejemplos y practicas con preguntas reales.</p>
+
+        <p>
+          Elige el curso completo de tu área,
+          una materia o un tema concreto.
+          Maestro Lumina te ayudará a prepararte
+          para tu examen de admisión.
+        </p>
+
+        <div class="welcome-features">
+
+          <div>
+            <strong>01</strong>
+            <span>Aprende conceptos</span>
+          </div>
+
+          <div>
+            <strong>02</strong>
+            <span>Resuelve ejercicios</span>
+          </div>
+
+          <div>
+            <strong>03</strong>
+            <span>Refuerza tus temas</span>
+          </div>
+
+        </div>
+
       </div>
+
     </section>
 
-    <!-- Chat -->
-    <aside class="tutor-chat" id="panelChat" aria-label="Chat con el tutor">
+    <!-- =================================================
+         CHAT CON MAESTRO LUMINA
+         ================================================= -->
+
+    <aside class="tutor-chat"
+           id="panelChat"
+           aria-label="Chat con el tutor">
+
       <div class="chat-cabecera">
-        <div>
-          <div class="chat-titulo">Maestro Lumina</div>
-          <div class="chat-tema" id="chatTema">Pregunta lo que quieras</div>
+
+        <div class="chat-identity">
+
+          <div class="chat-avatar">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+              <rect x="3" y="7" width="18"
+                    height="14" rx="4"/>
+
+              <path d="M12 3v4"/>
+              <path d="M9 3h6"/>
+              <circle cx="8.5" cy="13" r="1"/>
+              <circle cx="15.5" cy="13" r="1"/>
+              <path d="M9 17h6"/>
+
+            </svg>
+
+          </div>
+
+          <div class="chat-identity-text">
+
+            <div class="chat-titulo">
+              Maestro Lumina
+            </div>
+
+            <div class="chat-tema" id="chatTema">
+              Pregunta lo que quieras
+            </div>
+
+          </div>
+
         </div>
-        <button class="btn-mini" id="btnChatCerrar" type="button" aria-label="Cerrar chat">✕</button>
+
+        <button class="btn-mini"
+                id="btnChatCerrar"
+                type="button"
+                aria-label="Cerrar chat">
+
+          ✕
+
+        </button>
+
       </div>
-      <div class="chat-mensajes" id="chatMensajes"></div>
-      <div class="chat-rapidas" id="chatRapidas">
-        <button type="button" data-q="Explícamelo de una forma más sencilla">Más sencillo</button>
-        <button type="button" data-q="Dame otro ejemplo resuelto paso a paso">Otro ejemplo</button>
-        <button type="button" data-q="Ponme un ejercicio para resolver y dime si lo hago bien">Ponme un ejercicio</button>
+
+      <div class="chat-description">
+        Tu asistente de aprendizaje personalizado.
       </div>
+
+      <div class="chat-mensajes"
+           id="chatMensajes">
+      </div>
+
+      <div class="chat-rapidas"
+           id="chatRapidas">
+
+        <button type="button"
+                data-q="Explícamelo de una forma más sencilla">
+
+          Más sencillo
+
+        </button>
+
+        <button type="button"
+                data-q="Dame otro ejemplo resuelto paso a paso">
+
+          Otro ejemplo
+
+        </button>
+
+        <button type="button"
+                data-q="Ponme un ejercicio para resolver y dime si lo hago bien">
+
+          Ponme un ejercicio
+
+        </button>
+
+      </div>
+
       <div class="chat-entrada">
-        <textarea id="chatTexto" rows="2" maxlength="1500"
-                  placeholder="Escribe tu duda… (Enter envía, Shift+Enter salto de línea)"></textarea>
-        <button class="btn-enviar" id="btnEnviar" type="button">Enviar</button>
+
+        <textarea
+          id="chatTexto"
+          rows="2"
+          maxlength="1500"
+          aria-label="Escribe tu pregunta"
+          placeholder="Escribe tu duda…">
+        </textarea>
+
+        <button class="btn-enviar"
+                id="btnEnviar"
+                type="button">
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2"
+               stroke-linecap="round"
+               stroke-linejoin="round"
+               aria-hidden="true">
+
+            <path d="M22 2L7 17"/>
+            <path d="M22 2L15 22L7 17L2 9L22 2Z"/>
+
+          </svg>
+
+          Enviar
+
+        </button>
+
       </div>
+
+      <div class="chat-footer-note">
+        Las respuestas de IA pueden contener errores.
+      </div>
+
     </aside>
+
   </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- NOTIFICACIONES -->
 
-  <!-- Librerías de renderizado (versiones fijas) -->
+  <div class="toast"
+       id="toast"
+       role="status"
+       aria-live="polite">
+  </div>
+
+  <!-- =================================================
+       SELECTOR VISUAL DE TEMA
+       ================================================= -->
+
+  <script>
+    (() => {
+
+      const root = document.documentElement;
+
+      const button =
+        document.getElementById("btnTutorTheme");
+
+      const icon =
+        document.getElementById("tutorThemeIcon");
+
+      const label =
+        document.getElementById("tutorThemeLabel");
+
+      function updateThemeButton() {
+
+        const dark = root.dataset.theme === "dark";
+
+        icon.textContent = dark ? "☀" : "☾";
+
+        label.textContent = dark ? "Claro" : "Oscuro";
+
+        button.setAttribute(
+          "aria-label",
+          dark
+            ? "Activar modo claro"
+            : "Activar modo oscuro"
+        );
+
+        button.setAttribute(
+          "aria-pressed",
+          String(dark)
+        );
+
+      }
+
+      button.addEventListener("click", () => {
+
+        const theme =
+          root.dataset.theme === "dark"
+            ? "light"
+            : "dark";
+
+        root.dataset.theme = theme;
+
+        try {
+
+          localStorage.setItem(
+            "lumina-theme",
+            theme
+          );
+
+        } catch (_) {}
+
+        updateThemeButton();
+
+      });
+
+      updateThemeButton();
+
+      window.addEventListener("storage", event => {
+
+        if (event.key === "lumina-theme") {
+
+          root.dataset.theme =
+            event.newValue === "dark"
+              ? "dark"
+              : "light";
+
+          updateThemeButton();
+
+        }
+
+      });
+
+    })();
+  </script>
+
+  <!-- =================================================
+       LIBRERÍAS ORIGINALES
+       NO MODIFICAR
+       ================================================= -->
+
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
   <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 
-  <!-- Sesión (igual que el dashboard) -->
+  <!-- Firebase -->
+
   <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app-compat.js"></script>
+
   <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-auth-compat.js"></script>
+
   <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database-compat.js"></script>
+
   <script src="../js/firebase-config.js"></script>
+
   <script src="../js/auth-functions.js"></script>
 
+  <!-- Funcionamiento original del tutor -->
+
   <script type="module" src="../js/tutor.js"></script>
+
 </body>
 </html>

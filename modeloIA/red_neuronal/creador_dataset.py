@@ -214,7 +214,10 @@ def _json_con_progreso(llamar, prompt, imagenes=None, etiqueta="", huella=""):
 
 def _vision_con_progreso(imagenes_b64, prompt):
     """llamar_ia_vision con progreso guardado, para la pasada de imágenes."""
-    clave = clave_respuesta(prompt, imagenes_b64)
+    # La clave incluye proveedor y modelo: lo que contestó otro modelo (p. ej. Gemini) no se reutiliza
+    # con Groq, porque cada uno localiza las figuras distinto y una caja mala quedaría pegada.
+    _cfg = PROVEEDORES[combo_proveedor.get()]
+    clave = clave_respuesta(prompt + f"|loc:{combo_proveedor.get()}:{_modelo(_cfg, vision=True)}", imagenes_b64)
     if _PROGRESO is not None:
         guardada = _PROGRESO.obtener(clave)
         if guardada is not None:
@@ -295,6 +298,29 @@ def guardar_filas_json(filas):
 
     with open(FILE_PATH, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
+
+def actualizar_imagenes_existentes(filas):
+    """Para preguntas que YA están en el dataset: les añade las imágenes que antes no tenían.
+    Devuelve cuántas se actualizaron."""
+    data = cargar_json()
+    por_hash = {hash_pregunta(p.get("pregunta", "")): p for p in data}
+    n = 0
+    for f in filas:
+        nuevas = [i for i in (f.get("imagenes") or []) if i.get("ruta")]
+        existente = por_hash.get(hash_pregunta(f["pregunta"]))
+        if not nuevas or existente is None:
+            continue
+        actuales = existente.get("imagenes") or []
+        rutas = {i.get("ruta") for i in actuales}
+        agregadas = [i for i in nuevas if i["ruta"] not in rutas]
+        if agregadas:
+            existente["imagenes"] = actuales + agregadas
+            existente["imagen_path"] = existente["imagenes"][0]["ruta"]
+            n += 1
+    if n:
+        guardar_json_completo(data)
+    return n
+
 
 def hash_pregunta(texto):
     return hashlib.md5(str(texto).strip().lower().encode()).hexdigest()
@@ -438,11 +464,11 @@ def llamar_ia_vision(imagenes_b64, prompt_texto):
 
     elif fmt == "ollama":
         modelo_local = entry_modelo_ollama.get().strip() or modelo
-        parts = [{"type":"text","text":prompt_texto}]
-        for b64 in imagenes_b64:
-            parts.append({"type":"image_url","image_url":{"url":f"data:image/png;base64,{b64}"}})
+        # La API nativa de Ollama (/api/chat) pide "content" como TEXTO y las imágenes en una lista
+        # aparte ("images", base64 sin prefijo). El formato tipo OpenAI da HTTP 400.
         payload = json.dumps({"model":modelo_local,
-            "messages":[{"role":"user","content":parts}],"stream":False}).encode("utf-8")
+            "messages":[{"role":"user","content":prompt_texto,"images":list(imagenes_b64)}],
+            "stream":False,"options":{"temperature":0.1,"num_ctx":8192}}).encode("utf-8")
         req = urllib.request.Request(cfg["url"], data=payload,
             headers={"Content-Type":"application/json"}, method="POST")
         return _hacer_peticion(req)["message"]["content"]
@@ -1180,37 +1206,37 @@ def mostrar_ventana_revision(preguntas):
         # Campos editables
         tk.Label(frame_p, text="Pregunta:", fg="#555", font=("Arial",8)).grid(row=1,column=0,sticky="w")
         t_preg = tk.Text(frame_p, height=2, width=80, font=("Arial",9))
-        t_preg.insert("1.0", p.get("pregunta",""))
+        t_preg.insert("1.0", str(p.get("pregunta") or ""))
         t_preg.grid(row=2, column=0, columnspan=4, sticky="ew", pady=1)
 
         tk.Label(frame_p, text="Opciones:", fg="#555", font=("Arial",8)).grid(row=3,column=0,sticky="w")
         e_opc = tk.Entry(frame_p, width=80, font=("Arial",9))
-        e_opc.insert(0, p.get("opciones",""))
+        e_opc.insert(0, str(p.get("opciones") or ""))
         e_opc.grid(row=4, column=0, columnspan=4, sticky="ew", pady=1)
 
         tk.Label(frame_p, text="Resp:", fg="#555", font=("Arial",8)).grid(row=5,column=0,sticky="w")
         e_resp = tk.Entry(frame_p, width=5, font=("Arial",9))
-        e_resp.insert(0, p.get("respuesta","A"))
+        e_resp.insert(0, str(p.get("respuesta") or ""))
         e_resp.grid(row=5, column=1, sticky="w", padx=(0,10))
 
         tk.Label(frame_p, text="Dificultad:", fg="#555", font=("Arial",8)).grid(row=5,column=2,sticky="w")
         e_dif = tk.Entry(frame_p, width=6, font=("Arial",9))
-        e_dif.insert(0, str(p.get("dificultad",0.5)))
+        e_dif.insert(0, str(p.get("dificultad") or 0.5))
         e_dif.grid(row=5, column=3, sticky="w", padx=(0,10))
 
         tk.Label(frame_p, text="Universidad:", fg="#555", font=("Arial",8)).grid(row=6,column=0,sticky="w")
         e_uni = tk.Entry(frame_p, width=35, font=("Arial",9))
-        e_uni.insert(0, p.get("universidad",""))
+        e_uni.insert(0, str(p.get("universidad") or ""))
         e_uni.grid(row=6, column=1, columnspan=2, sticky="w")
 
         tk.Label(frame_p, text="Area:", fg="#555", font=("Arial",8)).grid(row=7,column=0,sticky="w")
         e_area = tk.Entry(frame_p, width=35, font=("Arial",9))
-        e_area.insert(0, p.get("area",""))
+        e_area.insert(0, str(p.get("area") or ""))
         e_area.grid(row=7, column=1, columnspan=2, sticky="w")
 
         tk.Label(frame_p, text="Tema:", fg="#555", font=("Arial",8)).grid(row=8,column=3,sticky="w")
         e_tema = tk.Entry(frame_p, width=20, font=("Arial",9))
-        e_tema.insert(0, p.get("tema",""))
+        e_tema.insert(0, str(p.get("tema") or ""))
         e_tema.grid(row=8, column=1, sticky="w")
 
         estado_imgs = {"imagenes": list(p.get("imagenes") or [])}
@@ -1255,6 +1281,9 @@ def mostrar_ventana_revision(preguntas):
             msg += f"\n{len(dups)} omitidas por ser duplicadas."
         if unicas:
             guardar_filas_json(unicas)
+        actualizadas = actualizar_imagenes_existentes(dups) if dups else 0
+        if actualizadas:
+            msg += f"\n{actualizadas} pregunta(s) ya existentes recibieron imagen."
         v.destroy()
         messagebox.showinfo("Listo", msg)
         actualizar_vista_dataset()
