@@ -284,16 +284,22 @@ function renderChart(history) {
   if (!populated) return;
 
   const svg = id("inicioGraficaSvg");
+  const baseline = 145;
+  const xFor = index => 50 + index * 73;
+  const yFor = score => baseline - score * 1.18;
+  const segments = [];
+  let run = [];
   svg.replaceChildren();
 
   for (const value of [0, 25, 50, 75, 100]) {
-    const y = 122 - value * 1.05;
+    const y = yFor(value);
     svg.append(
-      chartElement("line", { x1: 40, y1: y, x2: 348, y2: y, class: "chart-guide" }),
-      chartElement("text", { x: 34, y: y + 3, "text-anchor": "end" }, value + "%")
+      chartElement("line", { x1: 42, y1: y, x2: 508, y2: y, class: "chart-guide" }),
+      chartElement("text", { x: 37, y: y + 4, "text-anchor": "end" }, value + "%")
     );
   }
 
+<<<<<<< HEAD
   let segment = [];
   const allPoints = [];
   const drawSegment = () => {
@@ -322,22 +328,80 @@ function renderChart(history) {
     svg.append(chartElement("circle", { cx, cy, r: 3.5, class: "chart-point" }));
   });
 
+=======
+  days.forEach((day, index) => {
+    const x = xFor(index);
+    svg.append(chartElement("text", { x, y: 165, "text-anchor": "middle" }, day.label));
+    if (day.score === null) {
+      run = [];
+      return;
+    }
+    if (!run.length) segments.push(run);
+    run.push({ x, y: yFor(day.score), score: day.score });
+  });
+
+  for (const points of segments) {
+    const first = points[0];
+    const last = points[points.length - 1];
+    const line = points.map(({ x, y }) => `${x},${y}`).join(" ");
+    if (points.length > 1) {
+      svg.append(
+        chartElement("polygon", { points: `${first.x},${baseline} ${line} ${last.x},${baseline}`, class: "chart-fill" }),
+        chartElement("polyline", { points: line, class: "chart-line" })
+      );
+    }
+    for (const { x, y } of points) svg.append(chartElement("circle", { cx: x, cy: y, r: 4, class: "chart-point" }));
+  }
+
+  const latestRun = segments[segments.length - 1];
+  const latestPoint = latestRun[latestRun.length - 1];
+  const labelX = Math.min(latestPoint.x, 492);
+  const labelY = latestPoint.y - 24;
+  svg.append(
+    chartElement("rect", { x: labelX - 21, y: labelY, width: 42, height: 17, rx: 6, class: "chart-label-bg" }),
+    chartElement("text", { x: labelX, y: labelY + 12, "text-anchor": "middle", class: "chart-label" }, latestPoint.score + "%")
+  );
+>>>>>>> origin/main
   id("inicioGraficaDatos").textContent = days
     .filter(day => day.score !== null)
     .map(day => shortDate.format(day.date) + ": " + day.score + "%")
     .join(" · ");
 }
 
+<<<<<<< HEAD
 function formatDuration(seconds) {
   const value = Math.max(0, Number(seconds) || 0);
   const minutes = Math.floor(value / 60);
   const remaining = value % 60;
   return `${String(minutes).padStart(2, "0")}:${String(remaining).padStart(2, "0")}`;
+=======
+function topicProgress(history) {
+  const topics = new Map();
+  const gradedQuestions = new Set();
+
+  for (const result of history) {
+    if (!Array.isArray(result.topics)) continue;
+    for (const entry of result.topics) {
+      if (typeof entry?.id !== "string" || typeof entry.topic !== "string" || typeof entry.correct !== "boolean") continue;
+      const name = entry.topic.trim().slice(0, 160);
+      if (!name || gradedQuestions.has(entry.id)) continue;
+
+      const key = name.normalize("NFC").toLocaleLowerCase("es-MX");
+      const topic = topics.get(key) || { name, correct: 0, total: 0 };
+      topic.total++;
+      topic.correct += Number(entry.correct);
+      topics.set(key, topic);
+      gradedQuestions.add(entry.id);
+    }
+  }
+  return [...topics.values()];
+>>>>>>> origin/main
 }
 
 function renderResults() {
   const history = loadExamHistory().slice().sort((a, b) => b.finishedAt - a.finishedAt);
   const latest = history[0];
+<<<<<<< HEAD
   const totals = aggregateAnswers(history);
 
   ensureExtraStatCards();
@@ -348,10 +412,21 @@ function renderResults() {
   if (id("inicioAciertos")) id("inicioAciertos").textContent = latest ? totals.correct : "—";
   if (id("inicioErrores")) id("inicioErrores").textContent = latest ? totals.incorrect : "—";
   if (id("inicioSinResponder")) id("inicioSinResponder").textContent = latest ? totals.unanswered : "—";
+=======
+  const average = latest ? averageOf(history) : null;
+  id("inicioPromedio").textContent = average === null ? "—" : average + "%";
+  id("inicioAnillo").style.setProperty("--home-score", (average ?? 0) + "%");
+  id("inicioSimulacros").textContent = history.filter(result => result.mode === "simulacro").length;
+
+  const topics = topicProgress(history);
+  const mastered = topics.filter(topic => topic.total >= 3 && scoreOf(topic) >= 80);
+  id("inicioDominios").textContent = topics.length ? mastered.length : "—";
+>>>>>>> origin/main
 
   const list = id("inicioResultados");
   list.replaceChildren();
   for (const result of history.slice(0, 3)) {
+<<<<<<< HEAD
     const row = createElement("li", "");
     const detail = createElement("span", "");
     const score = createElement("strong", "badge");
@@ -361,6 +436,14 @@ function renderResults() {
       ? ` · ${formatDuration(result.durationSeconds)}`
       : "";
     detail.textContent = `${mode} · ${result.university || "Universidad no indicada"} · ${date}${duration}`;
+=======
+    const row = document.createElement("li");
+    const detail = document.createElement("span");
+    const score = document.createElement("strong");
+    const mode = result.mode === "simulacro" ? "Simulacro de admisión" : "Práctica";
+    detail.textContent = mode + " · " + result.university + " · " + shortDate.format(result.finishedAt);
+    score.className = "badge";
+>>>>>>> origin/main
     score.textContent = Math.round(scoreOf(result)) + "%";
     row.append(detail, score);
     list.append(row);
@@ -368,6 +451,7 @@ function renderResults() {
   list.hidden = !latest;
   id("inicioResultadosVacios").hidden = Boolean(latest);
 
+<<<<<<< HEAD
   const reinforce = latest && latest.correct < latest.total;
   const weakestTopic = aggregateTopics(history)[0];
   id("inicioSugerencia").textContent = reinforce
@@ -378,6 +462,21 @@ function renderResults() {
   id("inicioAccion").href = reinforce ? "#tema-a-mejorar" : "#practicar";
   id("inicioAccion").textContent = reinforce ? "Ver práctica de refuerzo" : "Ver práctica";
 
+=======
+  const weakest = topics
+    .filter(topic => scoreOf(topic) < 80)
+    .sort((a, b) => scoreOf(a) - scoreOf(b) || b.total - a.total)[0];
+  const action = id("inicioAccion");
+  const label = id("inicioSugerencia");
+  if (weakest) {
+    action.href = "tutor.html?" + new URLSearchParams({ tema: weakest.name });
+    label.textContent = "Repasar " + weakest.name;
+  } else {
+    const reinforce = latest && latest.correct < latest.total;
+    action.href = reinforce ? "#tema-a-mejorar" : "#practicar";
+    label.textContent = reinforce ? "Iniciar práctica de refuerzo" : "Iniciar práctica";
+  }
+>>>>>>> origin/main
   renderChart(history);
   renderAnswerDistribution(history);
   renderTopicPerformance(history);
@@ -444,6 +543,7 @@ function changeMonth(offset) {
 id("inicioMesAnterior")?.addEventListener("click", () => changeMonth(-1));
 id("inicioMesSiguiente")?.addEventListener("click", () => changeMonth(1));
 
+<<<<<<< HEAD
 const topics = id("temaList");
 function updateTopics() {
   if (!topics) return;
@@ -455,6 +555,14 @@ if (topics) {
   new MutationObserver(updateTopics).observe(topics, { childList: true, subtree: true });
   updateTopics();
 }
+=======
+id("inicioAccion").addEventListener("click", event => {
+  const target = event.currentTarget.getAttribute("href");
+  if (!target.startsWith("#")) return;
+  event.preventDefault();
+  id(target.slice(1)).click();
+});
+>>>>>>> origin/main
 
 function refresh() {
   renderResults();

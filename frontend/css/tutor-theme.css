@@ -1,0 +1,2099 @@
+
+/* =====================================================
+   LUMINA ACADEMY
+   Rediseño visual de Maestro Lumina
+   Compatible con el funcionamiento original
+   ===================================================== */
+
+
+/* =====================================================
+   1. PALETA OFICIAL — MODO CLARO
+   ===================================================== */
+
+:root {
+
+  color-scheme: light;
+
+  --t-bg: #F4F2F8;
+  --t-surface: #FDFCFF;
+  --t-soft: #E2DBF3;
+
+  --t-accent: #4D3E76;
+  --t-text: #2D2740;
+  --t-muted: #5B526D;
+  --t-border: #D9D2E5;
+
+  --t-on-accent: #FDFCFF;
+
+  --t-success: #32654D;
+  --t-error: #A52C43;
+  --t-warning: #765418;
+
+  --t-success-bg: #E5F2EB;
+  --t-error-bg: #F9E8EE;
+  --t-warning-bg: #FAF0DD;
+
+  --t-shadow: 0 5px 20px rgba(45, 39, 64, .07);
+
+  --t-radius: 14px;
+
+  --t-heading-font: 'Unbounded', system-ui, sans-serif;
+  --t-body-font: 'Epilogue', system-ui, sans-serif;
+
+}
+
+
+/* =====================================================
+   2. PALETA OFICIAL — MODO OSCURO
+   ===================================================== */
+
+:root[data-theme="dark"] {
+
+  color-scheme: dark;
+
+  --t-bg: #151E2A;
+  --t-surface: #1D2938;
+  --t-soft: #2B3948;
+
+  --t-accent: #E3BC74;
+  --t-text: #F4EFE7;
+  --t-muted: #C4CEDA;
+  --t-border: #384858;
+
+  --t-on-accent: #18232F;
+
+  --t-success: #ADE2C6;
+  --t-error: #FFB5BD;
+  --t-warning: #F0CF8A;
+
+  --t-success-bg: #233D36;
+  --t-error-bg: #412B39;
+  --t-warning-bg: #3C3529;
+
+  --t-shadow: 0 5px 20px rgba(0, 0, 0, .16);
+
+}
+
+
+/* =====================================================
+   3. COMPATIBILIDAD CON ESTILOS ORIGINALES
+   ===================================================== */
+
+:root {
+
+  --azul-profundo: var(--t-bg);
+  --azul-medio: var(--t-accent);
+  --azul-claro: var(--t-muted);
+
+  --amarillo-vivo: var(--t-accent);
+  --amarillo-suave: var(--t-accent);
+  --amarillo-palido: var(--t-warning);
+
+  --blanco: var(--t-text);
+  --negro: var(--t-surface);
+  --gris-medio: var(--t-muted);
+
+  --color-exito: var(--t-success);
+  --color-error: var(--t-error);
+
+  --panel: var(--t-surface);
+  --borde: var(--t-border);
+  --radius: var(--t-radius);
+
+  --color-azul-profundo: var(--t-text);
+  --color-azul-medio: var(--t-accent);
+  --color-azul-claro: var(--t-muted);
+
+  --color-amarillo-vivo: var(--t-accent);
+  --color-amarillo-suave: var(--t-soft);
+  --color-amarillo-palido: var(--t-warning-bg);
+
+  --color-blanco: var(--t-on-accent);
+  --color-negro: var(--t-text);
+
+}
+
+
+/* =====================================================
+   4. ESTILOS GENERALES
+   ===================================================== */
+
+*,
+*::before,
+*::after {
+
+  box-sizing: border-box;
+
+}
+
+body.tutor-body {
+
+  background: var(--t-bg);
+  color: var(--t-text);
+
+  font-family: var(--t-body-font);
+  font-size: 14px;
+  line-height: 1.6;
+
+  min-height: 100dvh;
+
+}
+
+.tutor-body h1,
+.tutor-body h2,
+.tutor-body h3,
+.tutor-body h4 {
+
+  color: var(--t-text);
+
+}
+
+.tutor-body button,
+.tutor-body input,
+.tutor-body select,
+.tutor-body textarea {
+
+  font-family: var(--t-body-font);
+
+}
+
+.tutor-body button {
+
+  transition:
+    background .18s ease,
+    color .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease;
+
+}
+
+.tutor-body button:disabled {
+
+  opacity: .5;
+  cursor: not-allowed;
+
+}
+
+.tutor-body :focus-visible {
+
+  outline: 2px solid var(--t-accent);
+  outline-offset: 3px;
+
+}
+
+.tutor-body a {
+
+  color: var(--t-accent);
+
+}
+
+.tutor-body img {
+
+  max-width: 100%;
+  height: auto;
+
+}
+
+.tutor-body * {
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--t-border) transparent;
+
+}
+
+
+/* =====================================================
+   5. ENCABEZADO
+   ===================================================== */
+
+.tutor-header {
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 2fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  gap: 1.25rem;
+
+  padding: 1rem 1.6rem;
+
+  background: var(--t-surface);
+
+  border-bottom: 1px solid var(--t-border);
+
+  box-shadow: var(--t-shadow);
+
+  flex-shrink: 0;
+
+  position: relative;
+  z-index: 5;
+
+}
+
+.tutor-header > .btn-back {
+
+  justify-self: start;
+
+}
+
+.tutor-title-box {
+
+  text-align: center;
+  min-width: 0;
+
+}
+
+.tutor-brand {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: .75rem;
+
+}
+
+.tutor-logo {
+
+  width: 48px;
+  height: 48px;
+
+  object-fit: contain;
+
+  padding: 3px;
+
+  border-radius: 10px;
+
+  background: #FDFCFF;
+
+}
+
+.tutor-brand-name {
+
+  font-size: .65rem;
+
+  font-weight: 700;
+
+  letter-spacing: .12em;
+
+  color: var(--t-accent);
+
+}
+
+.tutor-title {
+
+  font-family: var(--t-heading-font);
+
+  font-weight: 700;
+
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+
+  letter-spacing: -.04em;
+
+  color: var(--t-text);
+
+}
+
+.tutor-sub {
+
+  color: var(--t-muted);
+
+  font-size: .75rem;
+
+  margin-top: .35rem;
+
+}
+
+.tutor-header-actions {
+
+  display: flex;
+
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: .5rem;
+
+  flex-wrap: wrap;
+
+}
+
+.btn-back {
+
+  background: var(--t-surface);
+
+  color: var(--t-accent);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 10px;
+
+  padding: .65rem .9rem;
+
+  font-size: .8rem;
+
+  font-weight: 600;
+
+  min-height: 40px;
+
+}
+
+.btn-back:hover {
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+  border-color: var(--t-accent);
+
+}
+
+.btn-back svg {
+
+  width: 18px;
+  height: 18px;
+
+}
+
+#tutorThemeIcon {
+
+  font-size: 1rem;
+
+}
+
+
+/* =====================================================
+   6. CONFIGURACIÓN DE INTELIGENCIA ARTIFICIAL
+   ===================================================== */
+
+.ia-bar {
+
+  background: var(--t-surface);
+
+  padding: .9rem 1.5rem;
+
+  border-bottom: 1px solid var(--t-border);
+
+  gap: .75rem 1.25rem;
+
+  flex-shrink: 0;
+
+}
+
+.ia-campo {
+
+  font-weight: 600;
+
+  color: var(--t-muted);
+
+  min-width: 0;
+
+}
+
+.ia-campo select,
+.tutor-plan select,
+.tutor-plan input[type="text"] {
+
+  background: var(--t-bg);
+
+  color: var(--t-text);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 9px;
+
+  padding: .55rem .75rem;
+
+  min-width: 0;
+
+  max-width: 100%;
+
+  font-size: .85rem;
+
+}
+
+.ia-campo select:hover,
+.tutor-plan select:hover {
+
+  border-color: var(--t-accent);
+
+}
+
+.btn-mini {
+
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  min-width: 34px;
+  min-height: 34px;
+
+  background: var(--t-surface);
+
+  color: var(--t-accent);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 9px;
+
+  padding: .4rem .6rem;
+
+}
+
+.btn-mini:hover:not(:disabled) {
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+}
+
+.ia-estado {
+
+  color: var(--t-muted);
+
+  font-size: .75rem;
+
+  overflow-wrap: anywhere;
+
+}
+
+.ia-estado.ok {
+
+  color: var(--t-success);
+
+}
+
+.ia-estado.mal {
+
+  color: var(--t-error);
+
+  background: var(--t-error-bg);
+
+  border-radius: 8px;
+
+  padding: .35rem .65rem;
+
+}
+
+
+/* =====================================================
+   7. DISTRIBUCIÓN PRINCIPAL
+   ===================================================== */
+
+.tutor-main {
+
+  background: var(--t-bg);
+
+  grid-template-columns:
+    minmax(260px, 300px)
+    minmax(0, 1fr)
+    minmax(320px, 380px);
+
+  gap: 1rem;
+
+  padding: 1rem;
+
+}
+
+.tutor-plan,
+.tutor-contenido,
+.tutor-chat {
+
+  min-width: 0;
+  min-height: 0;
+
+}
+
+
+/* =====================================================
+   8. RUTA DE ESTUDIO
+   ===================================================== */
+
+.tutor-plan {
+
+  background: var(--t-surface);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 18px;
+
+  padding: 1.15rem;
+
+  box-shadow: var(--t-shadow);
+
+}
+
+.tutor-section-heading {
+
+  margin-bottom: 1.2rem;
+
+}
+
+.section-eyebrow {
+
+  display: block;
+
+  font-size: .65rem;
+
+  font-weight: 700;
+
+  letter-spacing: .1em;
+
+  color: var(--t-accent);
+
+  margin-bottom: .4rem;
+
+}
+
+.tutor-section-heading h2 {
+
+  font-family: var(--t-heading-font);
+
+  font-size: 1rem;
+
+  line-height: 1.45;
+
+  color: var(--t-text);
+
+}
+
+.tutor-section-heading p {
+
+  font-size: .78rem;
+
+  color: var(--t-muted);
+
+  margin-top: .4rem;
+
+}
+
+.tabs {
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: .35rem;
+
+  padding: .3rem;
+
+  background: var(--t-bg);
+
+  border-radius: 11px;
+
+  border: 1px solid var(--t-border);
+
+}
+
+.tab {
+
+  flex: 1 1 65px;
+
+  background: transparent;
+
+  color: var(--t-muted);
+
+  border: 1px solid transparent;
+
+  border-radius: 8px;
+
+  font-size: .7rem;
+
+  padding: .6rem .35rem;
+
+  line-height: 1.4;
+
+}
+
+.tab:hover {
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+}
+
+.tab.activa {
+
+  background: var(--t-accent);
+
+  color: var(--t-on-accent);
+
+  border-color: var(--t-accent);
+
+}
+
+.plan-estado {
+
+  background: var(--t-soft);
+
+  border: 1px solid var(--t-border);
+
+  color: var(--t-accent);
+
+  padding: .75rem;
+
+  border-radius: 10px;
+
+}
+
+.plan-resumen,
+.sin-guia {
+
+  color: var(--t-muted);
+
+  line-height: 1.6;
+
+}
+
+.plan-guia {
+
+  background: var(--t-success-bg);
+
+  border: 1px solid var(--t-border);
+
+  color: var(--t-success);
+
+  border-radius: 10px;
+
+  padding: .7rem;
+
+}
+
+.aviso-plan {
+
+  color: var(--t-warning);
+
+}
+
+.materia {
+
+  background: var(--t-surface);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 12px;
+
+  margin-top: .65rem;
+
+  overflow: hidden;
+
+}
+
+.materia > summary {
+
+  padding: .85rem;
+
+}
+
+.materia > summary:hover {
+
+  background: var(--t-bg);
+
+}
+
+.materia[open] {
+
+  border-color: var(--t-accent);
+
+}
+
+.materia-fila {
+
+  align-items: center;
+
+}
+
+.materia-nombre {
+
+  color: var(--t-text);
+
+  font-weight: 600;
+
+}
+
+.chip {
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+  border-radius: 99px;
+
+  font-weight: 600;
+
+  padding: .2rem .5rem;
+
+}
+
+.chip.amarillo {
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+}
+
+.chip.verde,
+.chip.guia {
+
+  background: var(--t-success-bg);
+
+  color: var(--t-success);
+
+}
+
+.barra {
+
+  background: var(--t-soft);
+
+  height: 6px;
+
+}
+
+.barra > span {
+
+  background: var(--t-accent);
+
+}
+
+.tema-btn {
+
+  color: var(--t-text);
+
+  border-radius: 8px;
+
+  padding: .55rem;
+
+}
+
+.tema-btn:hover {
+
+  background: var(--t-bg);
+
+}
+
+.tema-btn.activo {
+
+  background: var(--t-soft);
+
+  border-color: var(--t-accent);
+
+}
+
+.tema-marca {
+
+  border-color: var(--t-muted);
+
+}
+
+.tema-btn.hecho .tema-marca {
+
+  background: var(--t-success);
+
+  border-color: var(--t-success);
+
+  color: var(--t-surface);
+
+}
+
+.tema-btn.lista .tema-marca {
+
+  border-color: var(--t-accent);
+
+}
+
+.form-tema label {
+
+  color: var(--t-muted);
+
+}
+
+
+/* =====================================================
+   9. BOTONES GENERALES
+   ===================================================== */
+
+.btn-accion,
+.btn-accion.amarillo {
+
+  background: var(--t-accent);
+
+  border: 1px solid var(--t-accent);
+
+  color: var(--t-on-accent);
+
+  border-radius: 9px;
+
+  min-height: 39px;
+
+  padding: .65rem .85rem;
+
+  font-weight: 600;
+
+}
+
+.btn-accion:hover:not(:disabled),
+.btn-accion.amarillo:hover:not(:disabled) {
+
+  background: var(--t-accent);
+
+  color: var(--t-on-accent);
+
+  filter: brightness(1.08);
+
+}
+
+.btn-accion.sec {
+
+  background: var(--t-surface);
+
+  border: 1px solid var(--t-border);
+
+  color: var(--t-accent);
+
+}
+
+.btn-accion.sec:hover:not(:disabled) {
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+}
+
+
+/* =====================================================
+   10. CONTENIDO Y BIENVENIDA
+   ===================================================== */
+
+.tutor-contenido {
+
+  padding: 1rem .5rem 2rem;
+
+}
+
+.bienvenida {
+
+  background: var(--t-surface);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 22px;
+
+  padding: clamp(1.25rem, 3vw, 2rem);
+
+  max-width: 660px;
+
+  margin: 1rem auto;
+
+  color: var(--t-muted);
+
+  box-shadow: var(--t-shadow);
+
+}
+
+.welcome-icon {
+
+  width: 76px;
+  height: 76px;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+  border-radius: 22px;
+
+  margin: 0 auto 1.3rem;
+
+}
+
+.welcome-icon svg {
+
+  width: 40px;
+  height: 40px;
+
+}
+
+.bienvenida h2 {
+
+  color: var(--t-text);
+
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+
+  line-height: 1.5;
+
+  margin: .6rem 0 1rem;
+
+}
+
+.bienvenida p {
+
+  max-width: 520px;
+
+  margin: 0 auto;
+
+  font-size: .9rem;
+
+  line-height: 1.8;
+
+  color: var(--t-muted);
+
+}
+
+.bienvenida strong {
+
+  color: var(--t-text);
+
+}
+
+.welcome-features {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: .65rem;
+
+  margin-top: 1.5rem;
+
+}
+
+.welcome-features > div {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: .5rem;
+
+  padding: .9rem .5rem;
+
+  background: var(--t-bg);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 11px;
+
+}
+
+.welcome-features strong {
+
+  color: var(--t-accent);
+
+  font-family: var(--t-heading-font);
+
+  font-size: 1.1rem;
+
+}
+
+.welcome-features span {
+
+  font-size: .72rem;
+
+}
+
+
+/* =====================================================
+   11. LECCIONES Y CONTENIDO MATEMÁTICO
+   ===================================================== */
+
+.leccion {
+
+  max-width: 850px;
+
+}
+
+.leccion-top {
+
+  margin-bottom: 1rem;
+
+}
+
+.migas {
+
+  color: var(--t-muted);
+
+  line-height: 1.6;
+
+}
+
+.migas strong {
+
+  color: var(--t-accent);
+
+}
+
+.md {
+
+  background: var(--t-surface);
+
+  color: var(--t-text);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 16px;
+
+  box-shadow: var(--t-shadow);
+
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+
+  line-height: 1.8;
+
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+
+  color: var(--t-text);
+
+}
+
+.md h2 {
+
+  border-bottom: 1px solid var(--t-border);
+
+  padding-bottom: .7rem;
+
+}
+
+.md code,
+.md pre,
+.burbuja.tutor code,
+.burbuja.tutor pre {
+
+  background: var(--t-bg);
+
+  color: var(--t-text);
+
+  border-radius: 6px;
+
+}
+
+.md pre,
+.burbuja.tutor pre {
+
+  padding: .75rem;
+
+  overflow-x: auto;
+
+}
+
+.md blockquote {
+
+  border-left-color: var(--t-accent);
+
+  color: var(--t-muted);
+
+  background: var(--t-bg);
+
+  padding: .75rem;
+
+}
+
+.md th,
+.md td {
+
+  border-color: var(--t-border);
+
+}
+
+.md th {
+
+  background: var(--t-soft);
+
+  color: var(--t-text);
+
+}
+
+.md table {
+
+  display: block;
+
+  max-width: 100%;
+
+  overflow-x: auto;
+
+}
+
+.md .katex-display,
+.burbuja.tutor .katex-display {
+
+  overflow-x: auto;
+
+  overflow-y: hidden;
+
+  padding: .35rem 0;
+
+}
+
+.md-nota {
+
+  color: var(--t-muted);
+
+}
+
+.aviso-ia {
+
+  background: var(--t-warning-bg);
+
+  color: var(--t-warning);
+
+  border-left-color: var(--t-warning);
+
+  border-radius: 8px;
+
+}
+
+.aviso-ia.guia {
+
+  background: var(--t-success-bg);
+
+  color: var(--t-success);
+
+  border-left-color: var(--t-success);
+
+}
+
+
+/* =====================================================
+   12. PREGUNTAS Y EJERCICIOS
+   ===================================================== */
+
+.practica {
+
+  margin-top: 1.5rem;
+
+}
+
+.practica h3 {
+
+  color: var(--t-text);
+
+  margin-bottom: .65rem;
+
+}
+
+.practica-nota {
+
+  color: var(--t-muted);
+
+}
+
+.pregunta {
+
+  background: var(--t-surface);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 16px;
+
+  padding: 1.2rem;
+
+  box-shadow: var(--t-shadow);
+
+}
+
+.pregunta-texto {
+
+  color: var(--t-text);
+
+  line-height: 1.75;
+
+  font-size: .95rem;
+
+  overflow-wrap: anywhere;
+
+  margin-bottom: 1rem;
+
+}
+
+.opcion {
+
+  background: var(--t-surface);
+
+  border: 1px solid var(--t-border);
+
+  color: var(--t-text);
+
+  border-radius: 10px;
+
+  padding: .8rem;
+
+  margin-top: .55rem;
+
+  align-items: flex-start;
+
+}
+
+.opcion:hover {
+
+  background: var(--t-soft);
+
+  border-color: var(--t-accent);
+
+}
+
+.opcion .letra {
+
+  color: var(--t-accent);
+
+  flex-shrink: 0;
+
+}
+
+.opcion input {
+
+  accent-color: var(--t-accent);
+
+}
+
+.opcion.correcta {
+
+  background: var(--t-success-bg);
+
+  color: var(--t-success);
+
+  border-color: var(--t-success);
+
+}
+
+.opcion.correcta .letra {
+
+  color: var(--t-success);
+
+}
+
+.opcion.incorrecta {
+
+  background: var(--t-error-bg);
+
+  color: var(--t-error);
+
+  border-color: var(--t-error);
+
+}
+
+.opcion.incorrecta .letra {
+
+  color: var(--t-error);
+
+}
+
+.resultado-practica {
+
+  color: var(--t-accent);
+
+}
+
+
+/* =====================================================
+   13. PANEL DE MAESTRO LUMINA
+   ===================================================== */
+
+.tutor-chat {
+
+  background: var(--t-surface);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 18px;
+
+  box-shadow: var(--t-shadow);
+
+  overflow: hidden;
+
+}
+
+.chat-cabecera {
+
+  padding: 1rem;
+
+  border-bottom: 1px solid var(--t-border);
+
+  background: var(--t-surface);
+
+  flex-shrink: 0;
+
+  gap: .6rem;
+
+}
+
+.chat-identity {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: .75rem;
+
+  min-width: 0;
+
+}
+
+.chat-identity-text {
+
+  min-width: 0;
+
+}
+
+.chat-avatar {
+
+  display: grid;
+
+  place-items: center;
+
+  flex: 0 0 46px;
+
+  width: 46px;
+  height: 46px;
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+  border-radius: 13px;
+
+}
+
+.chat-avatar svg {
+
+  width: 27px;
+  height: 27px;
+
+}
+
+.chat-titulo {
+
+  font-family: var(--t-heading-font);
+
+  color: var(--t-text);
+
+  font-size: .9rem;
+
+  line-height: 1.5;
+
+}
+
+.chat-tema {
+
+  color: var(--t-muted);
+
+  font-size: .72rem;
+
+  max-width: 100%;
+
+}
+
+.chat-description {
+
+  background: var(--t-bg);
+
+  color: var(--t-muted);
+
+  font-size: .73rem;
+
+  padding: .65rem 1rem;
+
+  border-bottom: 1px solid var(--t-border);
+
+}
+
+.chat-mensajes {
+
+  background: var(--t-surface);
+
+  padding: 1rem;
+
+  gap: 1rem;
+
+}
+
+
+/* =====================================================
+   14. BURBUJAS DE CONVERSACIÓN
+   ===================================================== */
+
+.burbuja {
+
+  max-width: 94%;
+
+  border-radius: 14px;
+
+  padding: .85rem 1rem;
+
+  line-height: 1.75;
+
+  font-size: .85rem;
+
+}
+
+.burbuja.usuario {
+
+  background: var(--t-accent);
+
+  color: var(--t-on-accent);
+
+  border-bottom-right-radius: 4px;
+
+}
+
+.burbuja.tutor {
+
+  background: var(--t-bg);
+
+  color: var(--t-text);
+
+  border: 1px solid var(--t-border);
+
+  border-bottom-left-radius: 4px;
+
+}
+
+.burbuja.tutor strong {
+
+  color: var(--t-text);
+
+}
+
+.burbuja.tutor h1,
+.burbuja.tutor h2,
+.burbuja.tutor h3 {
+
+  color: var(--t-text);
+
+  font-size: 1rem;
+
+  margin: .65rem 0;
+
+}
+
+.burbuja.tutor table {
+
+  display: block;
+
+  max-width: 100%;
+
+  overflow-x: auto;
+
+  border-collapse: collapse;
+
+}
+
+.burbuja.tutor th,
+.burbuja.tutor td {
+
+  border: 1px solid var(--t-border);
+
+  padding: .4rem;
+
+}
+
+.burbuja.sistema {
+
+  background: var(--t-bg);
+
+  color: var(--t-muted);
+
+  border: 1px solid var(--t-border);
+
+  max-width: 100%;
+
+  width: 100%;
+
+  padding: 1rem;
+
+  font-size: .78rem;
+
+}
+
+.burbuja.pensando {
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+  border: 1px solid var(--t-border);
+
+  flex-wrap: wrap;
+
+}
+
+.burbuja.error {
+
+  background: var(--t-error-bg);
+
+  color: var(--t-error);
+
+  border-color: var(--t-error);
+
+}
+
+.chat-fuente {
+
+  color: var(--t-success);
+
+  background: var(--t-success-bg);
+
+  border-radius: 6px;
+
+  padding: .4rem .6rem;
+
+  margin-top: .6rem;
+
+}
+
+
+/* =====================================================
+   15. ACCIONES RÁPIDAS DEL CHAT
+   ===================================================== */
+
+.chat-rapidas {
+
+  padding: .65rem .85rem;
+
+  background: var(--t-surface);
+
+  gap: .4rem;
+
+  flex-shrink: 0;
+
+}
+
+.chat-rapidas button {
+
+  background: var(--t-surface);
+
+  color: var(--t-accent);
+
+  border: 1px solid var(--t-border);
+
+  padding: .4rem .7rem;
+
+  font-size: .7rem;
+
+  border-radius: 99px;
+
+}
+
+.chat-rapidas button:hover:not(:disabled) {
+
+  background: var(--t-soft);
+
+  color: var(--t-accent);
+
+  border-color: var(--t-accent);
+
+}
+
+
+/* =====================================================
+   16. ENTRADA DE MENSAJES
+   ===================================================== */
+
+.chat-entrada {
+
+  display: flex;
+
+  align-items: stretch;
+
+  gap: .55rem;
+
+  padding: .6rem .9rem;
+
+  flex-shrink: 0;
+
+}
+
+.chat-entrada textarea {
+
+  flex: 1;
+
+  min-width: 0;
+
+  min-height: 70px;
+
+  background: var(--t-bg);
+
+  color: var(--t-text);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 11px;
+
+  padding: .75rem;
+
+  line-height: 1.5;
+
+  resize: vertical;
+
+  font-size: .85rem;
+
+  max-height: 150px;
+
+}
+
+.chat-entrada textarea::placeholder {
+
+  color: var(--t-muted);
+
+}
+
+.chat-entrada textarea:focus {
+
+  border-color: var(--t-accent);
+
+  outline: 1px solid var(--t-accent);
+
+}
+
+.btn-enviar {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: .4rem;
+
+  background: var(--t-accent);
+
+  color: var(--t-on-accent);
+
+  border-radius: 11px;
+
+  border: 1px solid var(--t-accent);
+
+  padding: .75rem .85rem;
+
+  font-size: .78rem;
+
+  font-weight: 600;
+
+}
+
+.btn-enviar svg {
+
+  width: 16px;
+  height: 16px;
+
+}
+
+.btn-enviar:hover:not(:disabled) {
+
+  filter: brightness(1.08);
+
+}
+
+.chat-footer-note {
+
+  color: var(--t-muted);
+
+  text-align: center;
+
+  font-size: .65rem;
+
+  padding: .2rem .8rem .9rem;
+
+  flex-shrink: 0;
+
+}
+
+
+/* =====================================================
+   17. ESTADOS DE CARGA Y ERRORES
+   ===================================================== */
+
+.carga {
+
+  background: var(--t-surface);
+
+  border: 1px solid var(--t-border);
+
+  border-radius: 18px;
+
+  color: var(--t-text);
+
+  box-shadow: var(--t-shadow);
+
+}
+
+.carga h3,
+.carga .reloj {
+
+  color: var(--t-accent);
+
+}
+
+.carga p {
+
+  color: var(--t-muted);
+
+}
+
+.spinner {
+
+  border-color: var(--t-soft);
+
+  border-top-color: var(--t-accent);
+
+}
+
+.error-caja {
+
+  background: var(--t-error-bg);
+
+  border-color: var(--t-error);
+
+  color: var(--t-error);
+
+  border-radius: 14px;
+
+}
+
+.error-caja h3 {
+
+  color: var(--t-error);
+
+}
+
+.toast {
+
+  background: var(--t-surface);
+
+  color: var(--t-text);
+
+  border: 1px solid var(--t-border);
+
+  border-left: 4px solid var(--t-accent);
+
+  border-radius: 12px;
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+
+  line-height: 1.6;
+
+  z-index: 999;
+
+}
+
+
+/* =====================================================
+   18. DISEÑO RESPONSIVO — TABLETAS
+   ===================================================== */
+
+@media (max-width: 1150px) {
+
+  .tutor-main {
+
+    grid-template-columns:
+      minmax(240px, 290px)
+      minmax(0, 1fr);
+
+  }
+
+  .tutor-chat {
+
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: min(420px, 94vw);
+
+    height: 100dvh;
+
+    border-radius: 18px 0 0 18px;
+
+    background: var(--t-surface);
+
+    box-shadow: -12px 0 45px rgba(0, 0, 0, .22);
+
+    z-index: 50;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transform: translateX(100%);
+
+    transition:
+      transform .25s ease,
+      visibility .25s;
+
+  }
+
+  .tutor-chat.abierto {
+
+    visibility: visible;
+
+    pointer-events: auto;
+
+    transform: translateX(0);
+
+  }
+
+  #btnChatCerrar {
+
+    display: inline-flex;
+
+  }
+
+  .tutor-header {
+
+    grid-template-columns:
+      auto
+      minmax(0, 1fr)
+      auto;
+
+    padding: 1rem;
+
+  }
+
+  .ia-bar {
+
+    padding: .8rem 1rem;
+
+  }
+
+}
+
+
+/* =====================================================
+   19. DISEÑO RESPONSIVO — CELULARES
+   ===================================================== */
+
+@media (max-width: 820px) {
+
+  html,
+  body.tutor-body {
+
+    height: auto;
+
+  }
+
+  body.tutor-body {
+
+    overflow: auto;
+
+  }
+
+  .tutor-main {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1rem;
+
+    padding: .8rem;
+
+  }
+
+  .tutor-plan {
+
+    max-height: none;
+
+    border: 1px solid var(--t-border);
+
+  }
+
+  .tutor-contenido {
+
+    padding: 0;
+
+    overflow: visible;
+
+  }
+
+  .tutor-header {
+
+    gap: .8rem;
+
+  }
+
+  .tutor-logo {
+
+    width: 38px;
+    height: 38px;
+
+  }
+
+  .tutor-title {
+
+    font-size: 1rem;
+
+  }
+
+  .tutor-brand-name {
+
+    font-size: .55rem;
+
+  }
+
+  .bienvenida {
+
+    margin: 0;
+
+  }
+
+}
+
+@media (max-width: 540px) {
+
+  .tutor-header {
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1.7fr);
+
+    padding: .8rem;
+
+  }
+
+  .tutor-title-box {
+
+    grid-column: 1 / -1;
+
+    grid-row: 1;
+
+  }
+
+  .tutor-header > .btn-back {
+
+    grid-row: 2;
+
+  }
+
+  .tutor-header-actions {
+
+    grid-row: 2;
+
+  }
+
+  .btn-back {
+
+    font-size: .72rem;
+
+    padding: .55rem .65rem;
+
+  }
+
+  .ia-bar {
+
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: .75rem;
+
+    padding: .8rem;
+
+  }
+
+  .ia-campo {
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    font-size: .75rem;
+
+  }
+
+  .ia-campo select {
+
+    width: 100%;
+
+  }
+
+  .ia-estado {
+
+    grid-column: 1 / -1;
+
+  }
+
+  .tutor-chat {
+
+    width: 100%;
+
+    max-width: 100vw;
+
+    border-radius: 0;
+
+  }
+
+  .chat-cabecera {
+
+    padding: .8rem;
+
+  }
+
+  .welcome-features {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .welcome-features > div {
+
+    flex-direction: row;
+
+    justify-content: flex-start;
+
+    padding: .8rem;
+
+  }
+
+  .pregunta {
+
+    padding: .9rem;
+
+  }
+
+  .chat-entrada {
+
+    padding: .6rem;
+
+  }
+
+  .btn-enviar {
+
+    padding: .6rem;
+
+  }
+
+}
+
+
+/* =====================================================
+   20. ACCESIBILIDAD
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  * {
+
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+
+  }
+
+}

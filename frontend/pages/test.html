@@ -1,21 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test de Práctica — CRYSTAL</title>
+  <title>Examen — Lumina Academy</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <!-- test.html está en la raíz (junto a dashboard.html), no en pages/ -->
-  <link rel="stylesheet" href="../css/colors.css">
+
+  <script src="../js/lumina-theme.js"></script>
+  <link rel="stylesheet" href="../css/lumina-colors.css">
+
   <link rel="stylesheet" href="../css/test.css">
 </head>
+
 <body class="test-container">
 
-  <!-- ══ HEADER ══════════════════════════════════════════════════════ -->
+  <!-- ENCABEZADO -->
   <header class="test-header">
+
     <div class="test-header-left">
       <button class="btn-back" id="btnExit" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
              stroke-linecap="round" stroke-linejoin="round">
           <line x1="19" y1="12" x2="5" y2="12"/>
           <polyline points="12 19 5 12 12 5"/>
@@ -26,155 +33,361 @@
 
     <div class="test-header-center">
       <div class="test-title">Test de Práctica</div>
-      <div class="test-progress-small" id="progressSmall">1 / 10</div>
+      <div class="test-progress-small" id="progressSmall">
+        1 / 10
+      </div>
     </div>
 
     <div class="test-header-right">
+
+      <button class="btn-back"
+              id="themeToggle"
+              type="button"
+              aria-label="Cambiar modo de color">
+        Modo oscuro
+      </button>
+
       <div class="timer-box">
-        <svg class="timer-icon" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2"
-             stroke-linecap="round" stroke-linejoin="round">
+        <svg class="timer-icon"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
           <circle cx="12" cy="12" r="9"/>
           <polyline points="12 6 12 12 16 14"/>
         </svg>
-        <div class="timer-display" id="timerDisplay">00:00</div>
+
+        <div class="timer-display" id="timerDisplay">
+          00:00
+        </div>
       </div>
+
     </div>
   </header>
 
-  <!-- ══ MAIN ════════════════════════════════════════════════════════ -->
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="test-main">
 
-    <!-- Barra de progreso -->
     <div class="test-progress-bar">
-      <div class="progress-fill" id="progressFill" style="width:10%"></div>
+      <div class="progress-fill"
+           id="progressFill"
+           style="width:10%">
+      </div>
     </div>
 
-    <!-- Contenido -->
     <div class="test-content">
 
-      <!-- Pregunta -->
+      <!-- PREGUNTA -->
       <div class="question-box">
+
         <div class="question-header">
-          <div class="question-num" id="questionNum">Pregunta 1 de 10</div>
-          <div class="question-difficulty">
-            <span class="difficulty-badge" id="difficultyBadge">Cargando...</span>
+
+          <div class="question-num" id="questionNum">
+            Pregunta 1 de 10
           </div>
+
+          <div class="question-difficulty">
+            <span class="difficulty-badge"
+                  id="difficultyBadge">
+              Cargando...
+            </span>
+          </div>
+
         </div>
 
         <div class="question-text" id="questionText">
           Cargando pregunta...
         </div>
 
-        <div class="options-container" id="optionsContainer">
-          <!-- Opciones inyectadas por JS -->
+        <div class="options-container"
+             id="optionsContainer">
         </div>
+
       </div>
 
-      <!-- Sidebar -->
+      <!-- PANEL LATERAL -->
       <aside class="test-sidebar">
+
         <div class="sidebar-section">
+
           <h3 class="sidebar-title">Desglose</h3>
+
           <div class="stat-item">
             <span class="stat-label">Respondidas</span>
             <span class="stat-value" id="answered">0</span>
           </div>
+
           <div class="stat-item">
             <span class="stat-label">Restantes</span>
             <span class="stat-value" id="remaining">10</span>
           </div>
+
           <div class="stat-item">
             <span class="stat-label">Correctas</span>
-            <span class="stat-value correct" id="correct">0</span>
+            <span class="stat-value correct"
+                  id="correct">0</span>
           </div>
+
           <div class="stat-item">
             <span class="stat-label">Incorrectas</span>
-            <span class="stat-value incorrect" id="incorrect">0</span>
+            <span class="stat-value incorrect"
+                  id="incorrect">0</span>
           </div>
+
         </div>
 
         <div class="sidebar-section">
           <h3 class="sidebar-title">Indicador</h3>
-          <div class="question-indicator" id="questionIndicator"></div>
+
+          <div class="question-indicator"
+               id="questionIndicator">
+          </div>
         </div>
+
       </aside>
 
     </div>
+
   </main>
 
-  <!-- ══ FOOTER ══════════════════════════════════════════════════════ -->
+  <!-- NAVEGACIÓN INFERIOR -->
   <footer class="test-footer">
-    <button class="btn-nav btn-prev" id="btnPrev" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round">
+
+    <button class="btn-nav btn-prev"
+            id="btnPrev"
+            type="button">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round">
         <line x1="19" y1="12" x2="5" y2="12"/>
         <polyline points="12 19 5 12 12 5"/>
       </svg>
+
       Anterior
     </button>
 
-    <button class="btn-submit" id="btnSubmit" type="button">
-      Enviar y Terminar
+    <button class="btn-submit"
+            id="btnSubmit"
+            type="button"
+            disabled>
+      Enviar y terminar
     </button>
 
-    <button class="btn-nav btn-next" id="btnNext" type="button">
+    <button class="btn-nav btn-next"
+            id="btnNext"
+            type="button">
+
       Siguiente
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round">
+
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="2"
+           stroke-linecap="round"
+           stroke-linejoin="round">
         <line x1="5" y1="12" x2="19" y2="12"/>
         <polyline points="12 5 19 12 12 19"/>
       </svg>
+
     </button>
+
   </footer>
 
-  <!-- ══ MODAL — Confirmar salida ════════════════════════════════════ -->
-  <div class="modal" id="modalExitConfirm">
+  <!-- CONFIRMACIÓN DE SALIDA -->
+  <div class="modal"
+       id="modalExitConfirm"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="exitTitle">
+
     <div class="modal-content">
-      <h2>¿Salir del test?</h2>
-      <p>Perderás todo el progreso actual. ¿Deseas continuar?</p>
+
+      <h2 id="exitTitle">¿Salir del examen?</h2>
+
+      <p>
+        Perderás todo el progreso actual.
+        ¿Deseas continuar?
+      </p>
+
       <div class="modal-buttons">
-        <button class="btn-cancel"  id="btnConfirmCancel" type="button">Continuar test</button>
-        <button class="btn-danger"  id="btnConfirmExit"   type="button">Salir</button>
+
+        <button class="btn-cancel"
+                id="btnConfirmCancel"
+                type="button">
+          Continuar test
+        </button>
+
+        <button class="btn-danger"
+                id="btnConfirmExit"
+                type="button">
+          Salir
+        </button>
+
       </div>
+
     </div>
+
   </div>
 
-  <!-- ══ MODAL — Resultados ══════════════════════════════════════════ -->
-  <div class="modal" id="modalResult">
+  <!-- NUEVO PANEL DE RESULTADOS -->
+  <div class="modal"
+       id="modalResult"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="resultTitle">
+
     <div class="modal-content result-content">
-      <div class="result-header">
-        <h2>¡Test completado!</h2>
-        <div class="result-score" id="resultScore">0/10</div>
-      </div>
 
+      <header class="result-top">
+        <span>Lumina Academy / Resultados</span>
+        <span id="resultContext"></span>
+      </header>
+
+      <!-- PUNTUACIÓN GENERAL -->
+      <section class="result-hero">
+
+        <div class="score-ring" id="scoreRing">
+
+          <div>
+            <strong id="resultPercentage">0%</strong>
+            <span id="resultScore">0/10</span>
+          </div>
+
+        </div>
+
+        <div>
+
+          <p class="eyebrow">
+            RESUMEN DE RENDIMIENTO
+          </p>
+
+          <h2 id="resultTitle">
+            ¡Examen completado!
+          </h2>
+
+          <p id="resultFeedback"></p>
+
+        </div>
+
+      </section>
+
+      <!-- INDICADORES PRINCIPALES -->
       <div class="result-details">
+
         <div class="result-stat">
-          <div class="result-stat-value" id="resultCorrect">0</div>
-          <div class="result-stat-label">Correctas</div>
+          <span>Aciertos</span>
+          <strong id="resultCorrect"
+                  class="positive">0</strong>
         </div>
+
         <div class="result-stat">
-          <div class="result-stat-value" id="resultIncorrect">0</div>
-          <div class="result-stat-label">Incorrectas</div>
+          <span>Errores</span>
+          <strong id="resultIncorrect"
+                  class="negative">0</strong>
         </div>
+
         <div class="result-stat">
-          <div class="result-stat-value" id="resultTime">00:00</div>
-          <div class="result-stat-label">Tiempo</div>
+          <span>Sin responder</span>
+          <strong id="resultUnanswered">0</strong>
         </div>
+
         <div class="result-stat">
-          <div class="result-stat-value" id="resultPercentage">0%</div>
-          <div class="result-stat-label">Porcentaje</div>
+          <span>Tiempo empleado</span>
+          <strong id="resultTime">00:00</strong>
         </div>
+
       </div>
 
-      <div class="modal-buttons">
-        <button class="btn-secondary" id="btnReview"        type="button">Revisar mis respuestas</button>
-        <button class="btn-secondary" id="btnRetry"         type="button">Intentar de nuevo</button>
-        <button class="btn-primary"   id="btnBackDashboard" type="button">Volver al dashboard</button>
+      <!-- ESTADÍSTICAS ACADÉMICAS -->
+      <div class="analytics-grid">
+
+        <section class="analytics-card">
+
+          <h3>Rendimiento por materia</h3>
+
+          <p>
+            Porcentaje de aciertos sobre preguntas
+            presentadas.
+          </p>
+
+          <div id="subjectStats"></div>
+
+        </section>
+
+        <section class="analytics-card">
+
+          <h3>Rendimiento por dificultad</h3>
+
+          <p>
+            Fácil, media y difícil según el dataset.
+          </p>
+
+          <div id="difficultyStats"></div>
+
+        </section>
+
+        <section class="analytics-card">
+
+          <h3>Temas a reforzar</h3>
+
+          <p>
+            Temas con menos del 60 % de aciertos
+            en este examen.
+          </p>
+
+          <div id="weakTopics"></div>
+
+        </section>
+
+        <section class="analytics-card">
+
+          <h3>Tu evolución</h3>
+
+          <p>
+            Hasta 5 intentos de la misma universidad y
+            modalidad (pueden variar en área y dificultad).
+          </p>
+
+          <div id="evolutionStats"></div>
+
+        </section>
+
       </div>
+
+      <!-- ACCIONES DE RESULTADOS -->
+      <div class="modal-buttons">
+
+        <button class="btn-secondary"
+                id="btnReview"
+                type="button">
+          Revisar mis respuestas
+        </button>
+
+        <button class="btn-secondary"
+                id="btnRetry"
+                type="button">
+          Intentar de nuevo
+        </button>
+
+        <button class="btn-primary"
+                id="btnBackDashboard"
+                type="button">
+          Volver al dashboard
+        </button>
+
+      </div>
+
     </div>
+
   </div>
 
-  <!-- test.js usa ES modules, por eso type="module" -->
   <script type="module" src="../js/test.js"></script>
+
 </body>
 </html>

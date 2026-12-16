@@ -9,7 +9,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: var(--color-gris-claro);
+    background-color: var(--color-fondo);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -25,9 +25,9 @@ body {
 
 /* Form wrapper with card design and shadow */
 .registration-form-wrapper {
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
     border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(3, 23, 79, 0.15);
+    box-shadow: 0 4px 20px var(--color-sombra);
     padding: 40px 30px;
     animation: slideIn 0.4s ease-out;
 }
@@ -52,7 +52,7 @@ body {
 
 /* Main title styling */
 .registration-header h1 {
-    color: var(--color-azul-profundo);
+    color: var(--color-texto);
     font-size: 2.5rem;
     margin: 0 0 10px 0;
     font-weight: 700;
@@ -61,7 +61,7 @@ body {
 
 /* Subtitle text styling */
 .registration-header p {
-    color: var(--color-gris-medio);
+    color: var(--color-texto-secundario);
     font-size: 1rem;
     margin: 0;
 }
@@ -82,7 +82,7 @@ body {
 
 /* Label styling */
 .form-group label {
-    color: var(--color-azul-profundo);
+    color: var(--color-texto);
     font-weight: 600;
     font-size: 0.95rem;
 }
@@ -93,12 +93,12 @@ body {
 .form-group input[type="password"],
 .form-group .form-control {
     padding: 12px 15px;
-    border: 2px solid var(--color-gris-claro);
+    border: 2px solid var(--color-borde-control);
     border-radius: 6px;
     font-size: 1rem;
-    color: var(--color-azul-profundo);
+    color: var(--color-texto);
     transition: all 0.3s ease;
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
 }
 
 /* Input field focus state */
@@ -107,18 +107,18 @@ body {
 .form-group input[type="password"]:focus,
 .form-group .form-control:focus {
     outline: none;
-    border-color: var(--color-azul-medio);
-    box-shadow: 0 0 0 3px rgba(21, 83, 168, 0.1);
+    border-color: var(--color-azul-tinta);
+    box-shadow: 0 0 0 3px var(--color-lavanda);
 }
 
 /* Input placeholder styling */
 .form-group input::placeholder {
-    color: var(--color-gris-medio);
+    color: var(--color-texto-secundario);
 }
 
 /* Password requirements helper text */
 .password-requirements {
-    color: var(--color-gris-medio);
+    color: var(--color-texto-secundario);
     font-size: 0.8rem;
     margin-top: 5px;
 }
@@ -142,7 +142,7 @@ body {
     right: 12px;
     background: none;
     border: none;
-    color: var(--color-azul-medio);
+    color: var(--color-azul-tinta);
     cursor: pointer;
     font-size: 0.85rem;
     font-weight: 600;
@@ -152,14 +152,14 @@ body {
 
 /* Toggle button hover state */
 .toggle-password-btn:hover {
-    color: var(--color-amarillo-vivo);
+    color: var(--color-acento-hover);
 }
 
 /* Checkbox styling */
 .form-check {
     margin: 10px 0;
     padding: 10px;
-    background-color: var(--color-amarillo-palido);
+    background-color: var(--color-lavanda);
     border-radius: 6px;
 }
 
@@ -168,19 +168,19 @@ body {
     width: 18px;
     height: 18px;
     margin-top: 0.3rem;
-    border: 2px solid var(--color-azul-medio);
+    border: 2px solid var(--color-azul-tinta);
     cursor: pointer;
 }
 
 /* Checkbox input checked state */
 .form-check-input:checked {
-    background-color: var(--color-azul-medio);
-    border-color: var(--color-azul-medio);
+    background-color: var(--color-azul-tinta);
+    border-color: var(--color-azul-tinta);
 }
 
 /* Checkbox label styling */
 .form-check-label {
-    color: var(--color-azul-profundo);
+    color: var(--color-texto);
     cursor: pointer;
     margin-left: 8px;
     font-weight: 500;
@@ -208,7 +208,7 @@ body {
 /* Success message styling */
 .registration-message.success {
     color: var(--color-exito);
-    background-color: rgba(39, 174, 96, 0.1);
+    background-color: var(--color-exito-fondo);
     border: 1px solid var(--color-exito);
     display: block;
 }
@@ -216,7 +216,7 @@ body {
 /* Error message styling */
 .registration-message.error {
     color: var(--color-error);
-    background-color: rgba(231, 76, 60, 0.1);
+    background-color: var(--color-alerta-fondo);
     border: 1px solid var(--color-error);
     display: block;
 }
@@ -224,8 +224,8 @@ body {
 /* Register submit button styling */
 .btn-register {
     padding: 12px 20px;
-    background-color: var(--color-azul-medio);
-    color: var(--color-blanco);
+    background-color: var(--color-azul-tinta);
+    color: var(--color-sobre-acento);
     border: none;
     border-radius: 6px;
     font-size: 1rem;
@@ -237,9 +237,9 @@ body {
 
 /* Register button hover state */
 .btn-register:hover {
-    background-color: var(--color-azul-profundo);
+    background-color: var(--color-acento-hover);
     transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(3, 23, 79, 0.3);
+    box-shadow: 0 6px 15px var(--color-sombra);
 }
 
 /* Register button active state */
@@ -251,20 +251,20 @@ body {
 .registration-footer {
     margin-top: 25px;
     padding-top: 25px;
-    border-top: 1px solid var(--color-gris-claro);
+    border-top: 1px solid var(--color-lavanda-gris);
     text-align: center;
 }
 
 /* Back to login section text */
 .back-to-login {
-    color: var(--color-gris-medio);
+    color: var(--color-texto-secundario);
     font-size: 0.95rem;
     margin: 0;
 }
 
 /* Back to login link styling */
 .back-to-login-link {
-    color: var(--color-azul-medio);
+    color: var(--color-azul-tinta);
     text-decoration: none;
     font-weight: 600;
     transition: all 0.3s ease;
@@ -272,7 +272,7 @@ body {
 
 /* Back to login link hover state */
 .back-to-login-link:hover {
-    color: var(--color-amarillo-vivo);
+    color: var(--color-acento-hover);
     text-decoration: underline;
 }
 
@@ -292,4 +292,9 @@ body {
     .registration-form {
         gap: 12px;
     }
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-azul-tinta);
+    outline-offset: 3px;
 }

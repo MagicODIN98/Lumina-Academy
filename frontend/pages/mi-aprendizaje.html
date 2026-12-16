@@ -428,5 +428,40 @@
     renderLearning();
     window.addEventListener("pageshow", renderLearning);
   </script>
+
+  <style>
+    #learningAnalytics .trend-svg {
+      width: 100%;
+      max-height: 340px;
+      display: block;
+    }
+
+    #learningAnalytics h4 {
+      margin: 1.5rem 0 .8rem;
+      color: var(--color-texto);
+    }
+
+    #learningAnalytics .learning-history {
+      margin-bottom: 1rem;
+    }
+
+    #learningAnalytics .learning-history li {
+      padding: .6rem 0;
+    }
+
+    .learning-stat {
+      border: 1px solid var(--color-lavanda-gris);
+    }
+
+    .learning-stat dd {
+      color: var(--color-azul-tinta);
+      overflow-wrap: anywhere;
+    }
+  </style>
+
+  <script type="module"
+          src="../js/learning-analytics.js">
+  </script>
+
 </body>
 </html>

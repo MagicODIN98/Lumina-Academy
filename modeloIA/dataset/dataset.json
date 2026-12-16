@@ -3812,5 +3812,4219 @@
     "id": "40167009c30483a8908047ed5cb684ce",
     "creado": "2026-12-07",
     "esquema": 2
+  },
+  {
+    "pregunta": "El desplazamiento de un ferrocarril se describe en la siguiente gráfica (posición x – tiempo t). A partir de los datos mostrados se puede deducir que el movimiento es rectilíneo con",
+    "opciones": [
+      "A) aceleración constante.",
+      "B) aceleración variable.",
+      "C) velocidad constante.",
+      "D) velocidad variable."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cinemática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 4,
+      "numero": 1
+    },
+    "id": "d2fba54f5c92defa19d446ed7aeef829",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "En el análisis del movimiento de un velocista, se observa que pasa de 0 a 1.6 m/s en la primera zancada, alcanza los 3.2 m/s en la segunda y en la tercer logra 4.8 m/s. Si cada zancada la realizó en 0.8 s, ¿cuál fue su aceleración media?",
+    "opciones": [
+      "A) 1.6 m/s²",
+      "B) 4.0 m/s²",
+      "C) 6.0 m/s²",
+      "D) 2.0 m/s²"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cinemática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 4,
+      "numero": 2
+    },
+    "id": "bed06b85c0e951ef6fce6038fa360bfe",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Con base en el siguiente sistema de vectores, indica la magnitud del vector resultante en N.",
+    "opciones": [
+      "A) √75.8",
+      "B) √23.8",
+      "C) √650",
+      "D) √88.7"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cinemática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 4,
+      "numero": 3
+    },
+    "id": "5a959b2106e0c51e17638e68b01ba8fd",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál de las siguientes frases está relacionada con la primera Ley de Newton?",
+    "opciones": [
+      "A) Para mantener la velocidad constante se requiere aplicar una fuerza constante.",
+      "B) A toda fuerza de acción le corresponde otra de reacción.",
+      "C) La aceleración tiene la misma dirección que la fuerza aplicada.",
+      "D) Si la fuerza neta aplicada es cero entonces la velocidad es constante."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Fuerzas y Leyes de Newton",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 4,
+      "numero": 4
+    },
+    "id": "6a59d07329a0cee24109b0be0037caf9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un objeto H se suelta desde el reposo a una altura H sobre el suelo. Determina la relación matemática que permita obtener la rapidez que tendrá el objeto al momento que ha caído una cierta distancia h.",
+    "opciones": [
+      "A) v = (2gh)^{1/2}",
+      "B) v = [2g(H-h)]^{1/2}",
+      "C) v = (2gH)^{1/2}",
+      "D) v = [2g(h-H)]^{1/2}"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cinemática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 5,
+      "numero": 5
+    },
+    "id": "3299645f63b54a74d3ad3f29f50a7be9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un balín X de masa igual a 200 g rueda con velocidad V, con fricción despreciable y en posición horizontal sobre un riel recto. Otro balín Y de masa igual a 400 g rueda con velocidad -V sobre el mismo riel, pero en sentido contrario (ver figura). ¿Cuál será la velocidad del balín X después del choque totalmente elástico, si Y queda inmóvil? Considera: Hay conservación de energía e ímpetu. Los balines se comportan como partículas.",
+    "opciones": [
+      "A) Vx = 0",
+      "B) Vx = -0.5 V",
+      "C) Vx = -V",
+      "D) Vx = -0.25 V"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.7,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Trabajo y Energía",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 5,
+      "numero": 6
+    },
+    "id": "bb5987e5af97ba0286e23d19acc73e2a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un termómetro de gas a volumen constante es usado para medir la temperatura de un objeto. Cuando el termómetro está en contacto con el punto triple del agua (273.17 K), la presión en el termómetro es 8,500 X 10^4 Pa. Cuando éste entra en contacto con otro objeto la presión es de 9,650 X 10^4 Pa. ¿Cuál es la temperatura del objeto? Considera: El gas del termómetro se comporta como un gas ideal.",
+    "opciones": [
+      "A) 683 K",
+      "B) 310 K",
+      "C) 410 K",
+      "D) 241 K"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Termodinámica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 5,
+      "numero": 7
+    },
+    "id": "26868ad49f84fa89593b0d55774bd486",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "En una receta se indica que la cocción de un platillo deberá ser a 220 °C, ¿a cuántos °F equivalen?",
+    "opciones": [
+      "A) 454 °F",
+      "B) 493 °F",
+      "C) 428 °F",
+      "D) 104 °F"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Termodinámica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 5,
+      "numero": 8
+    },
+    "id": "e28a1607a42115e6fcef3d368d4e4c0d",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Se tienen dos recipientes iguales P y Q. P tiene el doble de gas que Q. En Q las partículas del gas se mueven más rápido, debido a que la",
+    "opciones": [
+      "A) temperatura del gas del recipiente P es mayor que la del Q.",
+      "B) temperatura del gas del recipiente Q es mayor que la del P.",
+      "C) presión interna del gas en el recipiente Q es menor que la del P.",
+      "D) presión interna ejercida dentro de ambos recipientes es la misma."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Termodinámica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 5,
+      "numero": 9
+    },
+    "id": "ce49737f4f5197317a9727c23574deaf",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Calcula la frecuencia de una luz de color rojo con una velocidad de 300,000 km/s y una longitud de onda de 7 x 10^-7 m.",
+    "opciones": [
+      "A) 2.33 x 10^-15 Hz",
+      "B) 2.10 x 10^2 Hz",
+      "C) 4.76 x 10^-3 Hz",
+      "D) 4.28 x 10^14 Hz"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Óptica y Ondas",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 6,
+      "numero": 10
+    },
+    "id": "ee0da9ee8456fb85e22bec0b489ebcf6",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Para explicar la interferencia constructiva o destructiva de dos ondas, se debe considerar _______ ambas ondas.",
+    "opciones": [
+      "A) la frecuencia entre",
+      "B) la superposición entre",
+      "C) que sean longitudinales",
+      "D) que sean transversales"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Óptica y Ondas",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 6,
+      "numero": 11
+    },
+    "id": "f1d5d644469a6359d6b954b6110026a8",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Una carga +Q se encuentra en el centro de un círculo y sobre el perímetro, a una distancia R están situadas 12 cargas +q uniformemente distribuidas, como lo muestra la figura. ¿Cuál es la fuerza neta que experimenta +Q debida a las 12 cargas +q?",
+    "opciones": [
+      "A) 0F N",
+      "B) 3F N",
+      "C) 6F N",
+      "D) 9F N"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Electricidad y Magnetismo",
+    "imagenes": [
+      {
+        "ruta": "modeloIA/dataset/assets/fig_6aaaf736223d.png",
+        "rol": "enunciado"
+      }
+    ],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 6,
+      "numero": 12
+    },
+    "id": "61931a28efdd1bd184fb2651dd448007",
+    "imagen_path": "modeloIA/dataset/assets/fig_6aaaf736223d.png",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Determina la resistencia total del circuito que se representa en la imagen.",
+    "opciones": [
+      "A) 2.41 Ω",
+      "B) 4.4 Ω",
+      "C) 12 Ω",
+      "D) 1.90 Ω"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Electricidad y Magnetismo",
+    "imagenes": [
+      {
+        "ruta": "modeloIA/dataset/assets/fig_bec5f0e21964.png",
+        "rol": "enunciado"
+      }
+    ],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 6,
+      "numero": 13
+    },
+    "id": "37c9b7c981ce210fbbb6338cffc52d69",
+    "imagen_path": "modeloIA/dataset/assets/fig_bec5f0e21964.png",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El Principio de Arquímedes se refiere a la",
+    "opciones": [
+      "A) ganancia en fuerza que hay entre dos émbolos de diferente área transversal cuando a uno de ellos se le aplica una fuerza.",
+      "B) velocidad de un fluido que circula a través de un conducto que se va estrechando en su área transversal.",
+      "C) fuerza de empuje hacia arriba que recibe todo objeto que es sumergido total o parcialmente en un fluido.",
+      "D) fuerza que es aplicada en un punto de un fluido y se distribuye uniformemente en todas direcciones."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Fluidos",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 7,
+      "numero": 14
+    },
+    "id": "769225bb6a97e401abb5a009489da869",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Qué tipo de imagen forma un espejo convexo?",
+    "opciones": [
+      "A) Virtual, derecha y menor que el objeto.",
+      "B) Real, invertida y mayor que el objeto.",
+      "C) Real, invertida y menor que el objeto.",
+      "D) Virtual, derecha y mayor que el objeto."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Óptica y Ondas",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 7,
+      "numero": 15
+    },
+    "id": "8d31dab371aea1014edd46072dc0280b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El modelo atómico de Thomson establece que",
+    "opciones": [
+      "A) los electrones son partículas con carga negativa distribuidos uniformemente dentro de un medio homogéneo de carga positiva, haciendo que el átomo sea eléctricamente neutro.",
+      "B) existe un átomo formado por una corteza constituida por electrones que giran alrededor de un núcleo donde se concentra la carga eléctrica positiva y la masa del átomo.",
+      "C) los electrones se encuentran en regiones específicas a diferentes distancias del núcleo, vibrando alrededor de éste como lo hacen los planetas alrededor del Sol.",
+      "D) existe un átomo distinto para cada elemento cuyas masas y tamaños son diferentes, que se pueden combinar en diversas proporciones para formar más de un compuesto."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 7,
+      "numero": 16
+    },
+    "id": "e5cffcf558d9c391bd9da8d0e70b74dd",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Al escribir un texto es importante tener claro quién será el receptor del mismo. Esta propiedad se conoce como",
+    "opciones": [
+      "A) adecuación.",
+      "B) claridad.",
+      "C) originalidad.",
+      "D) cohesión."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 7,
+      "numero": 17
+    },
+    "id": "8711f85a644ddec5200412154e622af9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Además del diálogo, dos características del texto dramático son",
+    "opciones": [
+      "A) acotaciones y prescindir de narrador.",
+      "B) descripción y escenografías.",
+      "C) actos y necesitar un narrador.",
+      "D) vestuario y personajes."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Géneros",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 7,
+      "numero": 18
+    },
+    "id": "89bdf41fe56213a0b232575c04c8c118",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Selecciona la opción que resume las características de la comedia.",
+    "opciones": [
+      "A) Forma dramática de temática variada en la que los personajes representan las bajas pasiones humanas, y cuyo desenlace, algunas veces, es de carácter alternativo.",
+      "B) Forma dramática de origen griego cuyos personajes viven las adversidades de la vida cotidiana evidenciando las debilidades humanas, su desenlace es feliz.",
+      "C) Género dramático cuyo origen se encuentra en los rituales para el dios Dionisio, sus personajes son aristócratas y cuenta con un final funesto.",
+      "D) Género dramático de origen griego cuyos personajes representan el conflicto entre dioses y los hombres",
+      "su final puede ser feliz."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Géneros",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 8,
+      "numero": 19
+    },
+    "id": "b454214e0f98d12524009adff42830d2",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Elige la opción que incluye dos características del poema lírico.",
+    "opciones": [
+      "A) I y V",
+      "B) II y IV",
+      "C) III y V",
+      "D) I y II"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Géneros",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 8,
+      "numero": 20
+    },
+    "id": "baf14ee39df6374ed2a34fc5f4b09c04",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Género literario que aborda asuntos heroicos, sus personajes se inspiran en figuras históricas y simbolizan valores universales de la colectividad.",
+    "opciones": [
+      "A) Lírico.",
+      "B) Épico.",
+      "C) Dramático.",
+      "D) Narrativo."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Géneros",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 8,
+      "numero": 21
+    },
+    "id": "a5d94f2c236880e3dfe1db7bb347aa2b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Los autores que conforman una corriente literaria",
+    "opciones": [
+      "A) comparten características en cuanto a su forma de escribir y el interés por desarrollar temas similares",
+      "además, viven en una misma época.",
+      "B) heredan el estilo de quienes los precedieron, comparten una forma de escribir y abordan un género determinado, como la dramaturgia o la novela.",
+      "C) heredan el estilo de quienes los precedieron, comparten una forma de escribir y muestran interés por desarrollar temas similares.",
+      "D) abordan un género determinado, como la dramaturgia o la novela, comparten el interés por desarrollar temas similares y viven en una misma época."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Corrientes",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 8,
+      "numero": 22
+    },
+    "id": "068d31725add8a8b68cafb4ffc31ab34",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Autor representativo del llamado \"Realismo Mágico\".",
+    "opciones": [
+      "A) Julio Cortázar.",
+      "B) José Agustín.",
+      "C) Horacio Quiroga.",
+      "D) Rafael F. Muñoz."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Corrientes",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 8,
+      "numero": 23
+    },
+    "id": "0f95c38d597b7abfbbe97ffcbb65e99b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Narración breve que da forma a las fantasías del ser humano.",
+    "opciones": [
+      "A) Crónica.",
+      "B) Comedia.",
+      "C) Novela.",
+      "D) Cuento."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Géneros",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 8,
+      "numero": 24
+    },
+    "id": "1a54e5491b134b3c34a56f1508e80279",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La novela pertenece al género __________ está escrita en __________ y suele tener una estructura __________.",
+    "opciones": [
+      "A) narrativo – prosa – compleja",
+      "B) épico – verso – complicada",
+      "C) dramático – verso – escueta",
+      "D) lírico – prosa – simple"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Géneros",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 8,
+      "numero": 25
+    },
+    "id": "59a863590c3cc8e2f114cded0bae38fa",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La paráfrasis es un proceso de carácter",
+    "opciones": [
+      "A) descriptivo.",
+      "B) argumentativo.",
+      "C) expositivo.",
+      "D) interpretativo."
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 9,
+      "numero": 26
+    },
+    "id": "d7294fb7524344169a0149584461c2a0",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La estructura interna de la materia se encuentra constituida por",
+    "opciones": [
+      "A) mezclas, elementos y compuestos.",
+      "B) iones, moléculas y átomos.",
+      "C) mezclas, átomos y compuestos.",
+      "D) átomos, moléculas y coloides."
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Estructura atómica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 9,
+      "numero": 27
+    },
+    "id": "b787dca05870abd5146aeca7b8873fec",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El átomo de oxígeno tiene ___ protones, ___ electrones y ___ neutrones.",
+    "opciones": [
+      "A) 16, 16, 8",
+      "B) 8, 8, 8",
+      "C) 16, 8, 16",
+      "D) 8, 16, 16"
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Estructura atómica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 9,
+      "numero": 28
+    },
+    "id": "e1d2f75282303aeb4682fa5dd285ece8",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Elementos que tienden a perder sus electrones por poseer bajo potencial de ionización.",
+    "opciones": [
+      "A) Ácidos.",
+      "B) Metales.",
+      "C) Bases.",
+      "D) No metales."
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Enlaces",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 9,
+      "numero": 29
+    },
+    "id": "95ed6ad6e83de9ef86aa365a0528f868",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Las fórmulas del monóxido de carbono, hidróxido de magnesio y el sulfato de aluminio, respectivamente son",
+    "opciones": [
+      "A) CO2, MnOH y Al2(SO4)3",
+      "B) CO, Mg(OH)2 y Al2(SO3)2",
+      "C) CO2, Mn(OH)2 y AlSO4",
+      "D) CO, Mg(OH)2 y Al2(SO4)3"
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Enlaces",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 9,
+      "numero": 30
+    },
+    "id": "326a1d36ef69426a3e0fe15105531226",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuánta masa equivale a 0.1 mol de Na2SO4?",
+    "opciones": [
+      "A) 0.142 g",
+      "B) 1.42 g",
+      "C) 14.2 g",
+      "D) 142 g"
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Estequiometría",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 9,
+      "numero": 31
+    },
+    "id": "c06abe95aa970685934a37daa2dcca7b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El soluto de una disolución con pH de 11 es",
+    "opciones": [
+      "A) básico.",
+      "B) un óxido no metálico.",
+      "C) ácido.",
+      "D) un óxido ácido."
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Enlaces",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 9,
+      "numero": 32
+    },
+    "id": "9509873d27c599285138c84f977af756",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La estructura angular del agua ayuda a que",
+    "opciones": [
+      "A) sea menos densa en estado líquido que en estado sólido.",
+      "B) la capacidad calorífica que posee sea baja.",
+      "C) sea un buen disolvente de compuestos no polares.",
+      "D) la formación de puentes de hidrógeno se lleve a cabo."
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Enlaces",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 9,
+      "numero": 33
+    },
+    "id": "a7403ef82acde9161c72d7c0c7b6c34f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál es la opción que representa la reacción del bióxido de carbono con el agua para formar ácido carbónico?",
+    "opciones": [
+      "A) H2O + CO → H2CO2",
+      "B) H2O + CO → H2CO3",
+      "C) CO2 + H2O → H2CO3",
+      "D) H2O + CO2 → 2HCO3"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 34
+    },
+    "id": "c3c5d69ccba1513c69ad1af3cc6bcba9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Una proteína está formada por",
+    "opciones": [
+      "A) un polímero de glúcidos.",
+      "B) una cadena de aminoácidos.",
+      "C) un conjunto de triglicéridos.",
+      "D) una serie de enzimas."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 35
+    },
+    "id": "cb28ed4d19f6ccb387140d93dc621452",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "A partir de los siguientes valores de entalpía, ¿cuál es la reacción exotérmica que desprendió mayor cantidad de energía?",
+    "opciones": [
+      "A) CO ΔH° = -110.5 kJ/mol",
+      "B) NO2 ΔH° = +33.2 kJ/mol",
+      "C) C2H4 ΔH° = +52.5 kJ/mol",
+      "D) SO3 ΔH° = -395.7 kJ/mol"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 36
+    },
+    "id": "6c4645b589eff1e1831abaf7ab4e0874",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Se conoce como _______ a la separación de las placas tectónicas impulsadas por las corrientes convectivas.",
+    "opciones": [
+      "A) divergencia",
+      "B) convergencia",
+      "C) transformación",
+      "D) subducción"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 37
+    },
+    "id": "10fab72341813f7bc569cd1d4032116a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Ciudades que se localizan en una zona de riesgo volcánico y sísmico en el continente americano.",
+    "opciones": [
+      "A) Sao Paulo y Buenos Aires.",
+      "B) Houston y Asunción.",
+      "C) Nueva York y Monterrey.",
+      "D) Puerto Príncipe y Santiago de Chile."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 38
+    },
+    "id": "7eae121a666d54ded5a12f243cda1ddc",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Al viajar de Chihuahua a Sinaloa, la cadena montañosa que se recorre, es la Sierra",
+    "opciones": [
+      "A) Madre Occidental.",
+      "B) De la Breña.",
+      "C) Madre Oriental.",
+      "D) Volcánica Transversal."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 39
+    },
+    "id": "df29e02d89573577c27095bc37f4d0bc",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Es el río que comunica a Moscú con el mar Caspio.",
+    "opciones": [
+      "A) Ural.",
+      "B) Volga.",
+      "C) Lena.",
+      "D) Duina."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 40
+    },
+    "id": "e11574a05dfe1ea3002c4cfcbe3821d5",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El aumento de bióxido de carbono en la atmósfera es ocasionado principalmente por la",
+    "opciones": [
+      "A) combustión del petróleo.",
+      "B) utilización de aerosoles.",
+      "C) destrucción de la capa de ozono.",
+      "D) presencia de lluvia ácida."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 41
+    },
+    "id": "9f9b2e0a5dbb5b961d1f3908fef63052",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Es la causa que genera hundimientos en áreas de la Ciudad de México.",
+    "opciones": [
+      "A) Fractura del subsuelo.",
+      "B) Aumento del asentamiento humano.",
+      "C) Ubicación en zona sísmica.",
+      "D) Sobreexplotación de mantos acuíferos."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 10,
+      "numero": 42
+    },
+    "id": "ad14a8b600e414bb97b22702ff702f63",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuáles de las siguientes regiones del mundo están densamente pobladas?\nI. Este de Europa.\nII. Oeste de Oceanía.\nIII. Este de África.\nIV. Norte de Europa.\nV. Sur de Asia.",
+    "opciones": [
+      "A) III y IV",
+      "B) I y II",
+      "C) III y V",
+      "D) I y V"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Población",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 11,
+      "numero": 43
+    },
+    "id": "5396ebd99df3e607c6beb044937f8ce3",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Países que funcionan como puntos de acceso para que los migrantes que provienen del norte de África logren llegar al territorio europeo.",
+    "opciones": [
+      "A) España, Malta, Italia y Grecia.",
+      "B) España, Francia, Alemania e Italia.",
+      "C) Malta, Francia y Grecia.",
+      "D) Malta, Francia y Alemania."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Población",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 11,
+      "numero": 44
+    },
+    "id": "2583a43b1657ee3d39f093f2d70e4449",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Conjunto de empresas con pocos competidores a nivel mundial, que controlan en el mercado la producción y venta de uno o varios productos.",
+    "opciones": [
+      "A) Oligopolio.",
+      "B) Monopolio.",
+      "C) Duopolio.",
+      "D) Trípolio."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Población",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 11,
+      "numero": 45
+    },
+    "id": "d5255feab8e376bb86f1057e8634b2a6",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Países que se independizaron de la Unión de Repúblicas Socialistas Soviéticas.",
+    "opciones": [
+      "A) Suecia, Noruega y Finlandia.",
+      "B) Polonia, República Checa y Hungría.",
+      "C) Rumania, Bulgaria y Albania.",
+      "D) Letonia, Ucrania y Georgia."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Población",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 11,
+      "numero": 46
+    },
+    "id": "e6652dce5a3d3145ea7307168911e107",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un auto viaja 48 2/5 Km con 5 1/2 L de gasolina. ¿De cuánto fue su rendimiento, en Km/L ?",
+    "opciones": [
+      "A) 8.8",
+      "B) 8.9",
+      "C) 9.7",
+      "D) 9.8"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 11,
+      "numero": 47
+    },
+    "id": "5ef1af6e5000db5f85208963e3d35eb0",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Qué resulta al simplificar la expresión ³√(8x³y⁶) ?",
+    "opciones": [
+      "A) 8xy²",
+      "B) 2x⁶y⁹",
+      "C) 2xy²",
+      "D) 8x⁹y¹⁸"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 11,
+      "numero": 48
+    },
+    "id": "93970beecaa0688aa516b9be99f62ae8",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Desarrolla el siguiente binomio. (x - y)²",
+    "opciones": [
+      "A) x² - y²",
+      "B) x² - xy + y²",
+      "C) x² - 2xy + y²",
+      "D) x² + 2xy + y²"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 11,
+      "numero": 49
+    },
+    "id": "178939d2f2359292b76b650a3554dbd9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Al simplificar (x² - 5x + 6) / (2ax - 6a) se obtiene",
+    "opciones": [
+      "A) ((x - 2)(x - 3)) / (2a)",
+      "B) (x - 3) / (2a(x - 2))",
+      "C) (x - 2) / (2a)",
+      "D) ((x - 2)(x + 3)) / (2a)"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 11,
+      "numero": 50
+    },
+    "id": "c086bee3b7e70b24b85814203da0017e",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La expresión 2x + 3 = 7 es una",
+    "opciones": [
+      "A) inecuación.",
+      "B) desigualdad.",
+      "C) ecuación.",
+      "D) identidad."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.2,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 12,
+      "numero": 51
+    },
+    "id": "c5713ab53c852fe5feb6b65a53fa5565",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Al resolver 3x + 2 = 4, ¿cuál es el valor de x?",
+    "opciones": [
+      "A) x = 2/3",
+      "B) x = 3/6",
+      "C) x = 3/2",
+      "D) x = 6/3"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.2,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 12,
+      "numero": 52
+    },
+    "id": "70784bd05995bdbe1067425dc3ebe753",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Al resolver -2x + 6 ≥ 16, ¿cuál es el valor de x?",
+    "opciones": [
+      "A) x < -5",
+      "B) x ≥ 5",
+      "C) x ≤ -5",
+      "D) x > 5"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 12,
+      "numero": 53
+    },
+    "id": "0e29acb637ca68a9abd180a2d0e49b52",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "A partir del siguiente sistema de ecuaciones obtén el valor de x. 5x - 4y = 19 ; 7x + 3y = 18",
+    "opciones": [
+      "A) x = -3",
+      "B) x = -1",
+      "C) x = 1",
+      "D) x = 3"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Álgebra",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 12,
+      "numero": 54
+    },
+    "id": "b9f26fb112f570f9e72d728744109c2b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál de las siguientes funciones tienen un comportamiento creciente?",
+    "opciones": [
+      "A) f(x) = -3x",
+      "B) f(x) = 3^-x",
+      "C) f(x) = 3/x",
+      "D) f(x) = x^3"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 12,
+      "numero": 55
+    },
+    "id": "0c94152697039f94e93b484b2062fb90",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "A cuánto equivale 45° en radianes.",
+    "opciones": [
+      "A) 1/4 π",
+      "B) 2/5 π",
+      "C) 3/4 π",
+      "D) 4/3 π"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Trigonometría",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 12,
+      "numero": 56
+    },
+    "id": "1f3caa8fc101de2a7eebde05f67f3072",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Selecciona la función que tiene un desplazamiento de fase de π unidades a la derecha.",
+    "opciones": [
+      "A) f(x) = sen(πx)",
+      "B) f(x) = sen(x + π)",
+      "C) f(x) = sen(x - π)",
+      "D) f(x) = πsen(x)"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Trigonometría",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 12,
+      "numero": 57
+    },
+    "id": "84535c6102904ffcc084345146f2b9bf",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál es el dominio de la siguiente función? f(x) = log(x - 1)",
+    "opciones": [
+      "A) x ≤ 1",
+      "B) x < 1",
+      "C) x > 1",
+      "D) x ≥ 1"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 12,
+      "numero": 58
+    },
+    "id": "a1d1faf4166130acebb84d45654cb01f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Encuentra las coordenadas del punto medio entre los puntos P (0, 2) y Q (4, 6).",
+    "opciones": [
+      "A) (2, 3)",
+      "B) (2, 4)",
+      "C) (1, 4)",
+      "D) (1, 5)"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Geometría Analítica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 13,
+      "numero": 59
+    },
+    "id": "d1cfb78e15f043cac4127400bbf918b9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "En la siguiente grafica se observa la recta que va de P1 a P2. Los puntos por donde pasa una recta perpendicular a esta son Q1 (0, 0) y",
+    "opciones": [
+      "A) Q2 (-2, -3)",
+      "B) Q2 (-2, -1)",
+      "C) Q2 (1, -3)",
+      "D) Q2 (1, 3)"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Geometría Analítica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 13,
+      "numero": 60
+    },
+    "id": "d8a89c07d43faba03008026e46261d1f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un triángulo está conformado por los vértices P (-7, 1), Q (9, 3) y R (3, 5), ¿cuál es la ecuación de la mediana que pasa por el vértice P?",
+    "opciones": [
+      "A) x - 8y + 15 = 0",
+      "B) 3x + 13y - 34 = 0",
+      "C) 3x - y + 22 = 0",
+      "D) 2x - 5y + 19 = 0"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.7,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Geometría Analítica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 13,
+      "numero": 61
+    },
+    "id": "4a640b0d2b794a35153b8b3b0271f8bc",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál de las siguientes circunferencias tiene radio igual a 3?",
+    "opciones": [
+      "A) x² + y² - 2x - 6y + 1 = 0",
+      "B) x² + y² - 6x + 9y + 1 = 0",
+      "C) x² + y² - 4x + 2y + 4 = 0",
+      "D) x² + y² - 4x - 2y + 4 = 0"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Geometría Analítica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 13,
+      "numero": 62
+    },
+    "id": "dda11f61598a569d1639193b57a4cdf8",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La ecuación de la parábola cuyo eje focal es el eje y, con el parámetro p = -5 y vértice en el origen es",
+    "opciones": [
+      "A) x² - 20x = 0",
+      "B) y² - 20x = 0",
+      "C) y² + 20x = 0",
+      "D) x² + 20y = 0"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.7,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Geometría Analítica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 13,
+      "numero": 63
+    },
+    "id": "486bf1d217d69ff42a4a3a8cc9d0a209",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Determina la expresión algebraica que cumplen las coordenadas de los puntos P (x, y), si la suma de sus distancias a los puntos F1 (0, -2) y F2 (0, 2) es igual a 8.",
+    "opciones": [
+      "A) 3x² + 4y² - 48 = 0",
+      "B) 4x² + 3y² - 48 = 0",
+      "C) 16x² + 12y² - 19 = 0",
+      "D) 12x² + 16y² - 19 = 0"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.8,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Geometría Analítica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 13,
+      "numero": 64
+    },
+    "id": "53cf194621ec545594951a73db18896f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La ecuación de la hipérbola centrada en el origen con lado recto igual a 10 y vértice en V (0, -9) es",
+    "opciones": [
+      "A) 9x² - 5y² = 405",
+      "B) 5y² - 9x² = 405",
+      "C) 9x² - 10y² = 90",
+      "D) 10x² - 9y² = 90"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.8,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Geometría Analítica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 13,
+      "numero": 65
+    },
+    "id": "985f69f999c2d47c6a5e8169b3274819",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "A partir de la siguiente ecuación de segundo grado determina el criterio utilizado para representar una elipse. Ax² + Bxy + Cy² + Dx + Ey + F = 0",
+    "opciones": [
+      "A) C² - 4AB < 0",
+      "B) B² - 4AC > 0",
+      "C) C² - 4AB > 0",
+      "D) B² - 4AC < 0"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Geometría Analítica",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 14,
+      "numero": 66
+    },
+    "id": "696c9b457ad0484e8ef16919fdef62d6",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La función f(x) = √(x / (4 - x)), ¿en qué intervalo es continua?",
+    "opciones": [
+      "A) [0, ∞)",
+      "B) [0, 4)",
+      "C) (-∞, 4)",
+      "D) [0, 4]"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 14,
+      "numero": 67
+    },
+    "id": "822e6c5166215e39a1fd07fe8c7b499d",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La función f(x) = |x| es derivable en todo punto de su dominio, excepto en",
+    "opciones": [
+      "A) -2",
+      "B) -1",
+      "C) 0",
+      "D) 2"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cálculo Diferencial",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 14,
+      "numero": 68
+    },
+    "id": "84549d2c60ec9446013370c301f9a0dd",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La pendiente de la tangente a la curva f(x) = e^(3x) en el punto P (0, 1) es igual a",
+    "opciones": [
+      "A) 0",
+      "B) 1",
+      "C) 2",
+      "D) 3"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cálculo Diferencial",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 14,
+      "numero": 69
+    },
+    "id": "997bffa85fcfb460fda06015ff747f46",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El punto máximo de y = sen(x) en el intervalo (-∞, ∞) es",
+    "opciones": [
+      "A) 1",
+      "B) √3/2",
+      "C) 1/2",
+      "D) 0"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Trigonometría",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 14,
+      "numero": 70
+    },
+    "id": "3a76aeb8a6d5bfd15817308536441de6",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La ∫(2x - 1)³ dx es igual a",
+    "opciones": [
+      "A) (2x - 1)⁴ / 8 + C",
+      "B) (2x - 1)⁴ / 4 + C",
+      "C) (2x - 1)² / 2 + C",
+      "D) (2x - 1)² / 6 + C"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cálculo Integral",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 14,
+      "numero": 71
+    },
+    "id": "33fc8c63c12397fd1908d9dfbe5fbfa9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Si ∫[a a b] f(x) dx = 5/2 y ∫[a a b] g(x) dx = 4/3 entonces, el área bajo la curva I = [∫[a a b] f(x) - ∫[a a b] g(x)] dx es igual a",
+    "opciones": [
+      "A) -7/6",
+      "B) -6/7",
+      "C) 6/7",
+      "D) 7/6"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cálculo Integral",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 14,
+      "numero": 72
+    },
+    "id": "e06017164d23a7d1aa98ea88105d618f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Elige la función de la lengua que predomina en el siguiente fragmento.\n\nNuestras madres eran muy amigas. Nos llevaban juntas a la Alameda y a Chapultepec.",
+    "opciones": [
+      "A) Fáctica.",
+      "B) Apelativa.",
+      "C) Poética.",
+      "D) Referencial."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones de la lengua",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 15,
+      "numero": 73
+    },
+    "id": "cc77342959cfe282a6ab72f78aca0e20",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "En el siguiente enunciado se ejemplifica la función ________ de la lengua.\n\nContra el silencio y el bullicio invento la palabra, libertad que se inventa y me inventa cada día.",
+    "opciones": [
+      "A) referencial",
+      "B) emotiva",
+      "C) fática",
+      "D) poética"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones de la lengua",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 15,
+      "numero": 74
+    },
+    "id": "aecaf8a4c0e75029a82d06323e53629b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Identifica la forma del discurso que predomina en el siguiente párrafo.\n\nLos primeros prototipos de los platos biodegradables eran de piedra caliza, fécula de papa y papel reciclado, pero se fue perfeccionando la idea hasta que se logró una mezcla de almidón de papa, agua y un polímero orgánico.",
+    "opciones": [
+      "A) Argumentación.",
+      "B) Narración.",
+      "C) Exposición.",
+      "D) Descripción."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 15,
+      "numero": 75
+    },
+    "id": "1d5861f10a495e48a37e1e777d6162e7",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Qué forma del discurso predomina en el siguiente párrafo?\n\nSi bien la educación básica no alcanza una cobertura universal en los estratos de menores ingresos, debe ponerse énfasis en los aspectos de calidad y equidad, otorgando mayores oportunidades educativas a los niños, niñas y adolescentes de los estratos bajos y medios. Ello implica dar continuidad al proceso educativo, mejorar la eficiencia interna del sistema —reduciendo el ingreso tardío y la reprobación—, y llevar a cabo políticas tendientes a aumentar la educación secundaria.",
+    "opciones": [
+      "A) Narración.",
+      "B) Exposición.",
+      "C) Argumentación.",
+      "D) Descripción."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 15,
+      "numero": 76
+    },
+    "id": "68d3a378ba6f37a64e177aec71422c7a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La idea principal del texto es que",
+    "opciones": [
+      "A) la concha fue un material precioso y lujoso para las culturas prehispánicas.",
+      "B) el taller ha trabajado con distintas muestras de conchas prehispánicas.",
+      "C) la arqueología estudia las manifestaciones culturales antiguas.",
+      "D) el trabajo de los estudiantes ha contribuido a obtener información veraz."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 16,
+      "numero": 77
+    },
+    "id": "855c6b59f9e394864216082d9d81e97f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La frase inframundo acuático se refiere a que ________ en el mundo de los muertos.",
+    "opciones": [
+      "A) el elemento fuego no es predominante",
+      "B) el ser es sagrado",
+      "C) existe el agua como expresión de vida",
+      "D) hay ríos y lagos"
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 17,
+      "numero": 78
+    },
+    "id": "ea2af36ff94cb507aee35a3349212aac",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "A partir del texto se infiere que la concha de mar tiene las siguientes características.",
+    "opciones": [
+      "A) Moldeables y duraderas.",
+      "B) Maleables y efímeras.",
+      "C) Lujosas y endebles.",
+      "D) Exóticas e inefables."
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 17,
+      "numero": 79
+    },
+    "id": "f54db1e3a29bd73ccb0875b81f88e412",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál es el interés del arqueólogo Adrián Velázquez Castro al crear el taller de fabricación de la concha?",
+    "opciones": [
+      "A) Dar a conocer los oficios prehispánicos.",
+      "B) Continuar con la tradición mexica.",
+      "C) Perfeccionar el trabajo manual indígena.",
+      "D) Rescatar la manufactura precolombina."
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 17,
+      "numero": 80
+    },
+    "id": "5e3945da413615ea46e4fe4b928d626e",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál es la intención del autor al escribir este texto?",
+    "opciones": [
+      "A) Comparar los materiales usados por las culturas prehispánicas.",
+      "B) Crear un taller para la fabricación de la concha de mar.",
+      "C) Divulgar los avances arqueológicos sobre las culturas prehispánicas.",
+      "D) Revelar el misterio de las joyas de la concha de mar."
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 17,
+      "numero": 81
+    },
+    "id": "33352deb2ebc72048ac71d2a80687a4c",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Identifica el objeto directo del siguiente párrafo.\nFue al minuto 20 cuando se abrió el marcador: en un tiro de esquina, la pelota le llegó a Ernesto Sánchez, quien conectó un fuerte disparo que se anidó en la red.",
+    "opciones": [
+      "A) en un tiro de esquina",
+      "B) en la red",
+      "C) un fuerte disparo",
+      "D) al minuto 20"
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Gramática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 17,
+      "numero": 82
+    },
+    "id": "aee4598b810864d09ce9f39f3b8b23d6",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Identifica la opción que contenga los objetos circunstanciales de la siguiente oración.\nAnoche, la luna llena se veía increíble.",
+    "opciones": [
+      "A) anoche – llena",
+      "B) anoche – increíble",
+      "C) llena – increíble",
+      "D) luna – llena"
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Gramática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 17,
+      "numero": 83
+    },
+    "id": "cf5112328e3f6d284132a968e5bfd5e5",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Selecciona la opción que presenta una redacción adecuada.",
+    "opciones": [
+      "A) En la reunión se abordarán tres asuntos: el diseño de un manual de operaciones",
+      "el seguimiento a los pedidos de los nuevos clientes",
+      "buscar proveedores más cumplidos",
+      "y también se harán propuestas para abrir nuevas sucursales.",
+      "B) En la reunión se abordarán tres asuntos: el diseño de un manual de operaciones",
+      "el seguimiento a los pedidos de los nuevos clientes y la búsqueda de proveedores más cumplidos. También se harán propuestas para abrir nuevas sucursales.",
+      "C) En la reunión se abordarán tres asuntos: diseñar un manual de operaciones",
+      "el seguimiento a los pedidos de los nuevos clientes",
+      "y buscar proveedores más cumplidos. También se harán propuestas para abrir nuevas sucursales.",
+      "D) En la reunión se abordarán tres asuntos: cómo diseñar un manual de operaciones",
+      "el seguimiento a los pedidos de los nuevos clientes y la búsqueda de proveedores más cumplidos. También, se harán propuestas para abrir nuevas sucursales."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Gramática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 18,
+      "numero": 84
+    },
+    "id": "a1532e452c7169b1d7213c58a6dfae18",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Elige el párrafo con la redacción apropiada.",
+    "opciones": [
+      "A) Cuentan que en éste año hubieron muchos damnificados a consecuencia de las inundaciones.",
+      "B) Afirmaron que éste año habían muchos damnificados a consecuencia de las inundaciones.",
+      "C) Se afirmó que en este año hubieron muchos damnificados a consecuencia de las inundaciones.",
+      "D) Según los últimos datos, en este año ha habido muchos damnificados a consecuencia de las inundaciones."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Gramática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 18,
+      "numero": 85
+    },
+    "id": "b5206c6581375879a6b30cc0f2257d07",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Selecciona el grupo de conectores que permite la coherencia del siguiente fragmento. El Banco de México ya es autónomo ______ debe seguir siéndolo. El Congreso debe preocuparse por establecer la relación jurídica y política con esa institución, ______ su operación no esté disociada de los mecanismos de representación ______ son inherentes a la función pública.",
+    "opciones": [
+      "A) por lo que – así – por ende",
+      "B) por ello – dado que – los cuales",
+      "C) así que – para que – pues",
+      "D) y – de modo que – que"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Gramática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 18,
+      "numero": 86
+    },
+    "id": "edb4d0619e86fccd8bfab92715330cff",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Frase que completa la siguiente analogía. La hélice es al helicóptero lo que",
+    "opciones": [
+      "A) los bigotes son al gato.",
+      "B) los cuernos son al ciervo.",
+      "C) las patas son a la jirafa.",
+      "D) las alas son al colibrí."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 18,
+      "numero": 87
+    },
+    "id": "b214c25d961a99457e6bf01d944d7592",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Selecciona la opción que contenga el antónimo de la palabra BIZARRO.",
+    "opciones": [
+      "A) Audaz.",
+      "B) Valiente.",
+      "C) Normal.",
+      "D) Pusilánime."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 19,
+      "numero": 88
+    },
+    "id": "3438de50249bf06330abd7ba11dd2e74",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál de los siguientes enunciados está escrito adecuadamente?",
+    "opciones": [
+      "A) Cubre el prerequisito y llegarás al puesto de vicerrector.",
+      "B) Cubre el prerequisito y llegarás al puesto de vicerrector.",
+      "C) Cubre el prerequisito y llegarás al puesto de vicerrector.",
+      "D) Cubre el prerequisito y llegarás al puesto de vicerrector."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 19,
+      "numero": 89
+    },
+    "id": "a33bcc35c1324e028ab23bdb80268a46",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Elige el enunciado que tiene la ortografía correcta.",
+    "opciones": [
+      "A) Notó que aquel beso era de un extraño.",
+      "B) La abeja se diferencia de la avispa por sus alas.",
+      "C) La practica de física se canceló.",
+      "D) El muchacho vivía cómo un salvaje en la soledad."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 19,
+      "numero": 90
+    },
+    "id": "77682bcfdddf1f88ca72d0e7c4d8926f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Son estructuras presentes en la mitocondria.",
+    "opciones": [
+      "A) Matriz, crestas y membrana externa.",
+      "B) Crestas, estroma y tilacoides.",
+      "C) Crestas, gránulos de almidón y estroma.",
+      "D) Membrana externa, matriz y tilacoides."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Célula",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 19,
+      "numero": 91
+    },
+    "id": "d5a204a103f8dfc09c0f460c82f59ce9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Biocatalizadores que en el mundo vivo aceleran o retardan las velocidades de cualquier reacción química.",
+    "opciones": [
+      "A) Enzimas.",
+      "B) Proteínas.",
+      "C) Vitaminas.",
+      "D) Carbohidratos."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Célula",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 19,
+      "numero": 92
+    },
+    "id": "f2de60fa8cf1338261a03da29403ad67",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Productos finales fabricados durante la fase oscura de la fotosíntesis.",
+    "opciones": [
+      "A) Sacarosa y almidón.",
+      "B) Sacarosa y ATP.",
+      "C) Almidón y NADPH.",
+      "D) Almidón y ATP."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Célula",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 19,
+      "numero": 93
+    },
+    "id": "52e6903574d1a2ff04ce18e594e63684",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Relaciona las fases del ciclo celular con los procesos que ocurren en cada una de ellas.\nFases:\nI. Mitosis.\nII. Interfase.\nProcesos:\na. Duplicación del ADN.\nb. Crecimiento de la célula.\nc. Síntesis de proteínas.\nd. División celular.",
+    "opciones": [
+      "A) I: a – II: b, c, d",
+      "B) I: d – II: a, b, c",
+      "C) I: c, d – II: a, b",
+      "D) I: b, c – II: a, d"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 2: Ciencias Biológicas, Químicas y de la Salud",
+    "tema": "Biología Celular",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 20,
+      "numero": 94
+    },
+    "id": "b7cdbfecf3953c20320666e62601c070",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Etapa de la meiosis en la cual las cromátidas hermanas se separan de forma aleatoria hacia los polos del huso.",
+    "opciones": [
+      "A) Anafase II.",
+      "B) Metafase I.",
+      "C) Telofase II.",
+      "D) Anafase I."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 2: Ciencias Biológicas, Químicas y de la Salud",
+    "tema": "Biología Celular",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 20,
+      "numero": 95
+    },
+    "id": "cd60e72a411744f6b0111691a142053f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Resultado de la cruza de una planta heterocigota de flores púrpuras y una homocigota de flores blancas, siendo púrpura el carácter dominante.",
+    "opciones": [
+      "A) 50 % púrpuras y 50 % blancas.",
+      "B) 100 % blancas.",
+      "C) 100 % púrpuras.",
+      "D) 75 % púrpuras y 25 % blancas."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 2: Ciencias Biológicas, Químicas y de la Salud",
+    "tema": "Genética",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 20,
+      "numero": 96
+    },
+    "id": "866a3afc162a11c7410f797f0de71e3c",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La Teoría Quimiosintética formulada por Alexander Ivanovich Oparin y John Burdon Sanderdon Haldane permitió",
+    "opciones": [
+      "A) el descubrimiento de la estructura tridimensional de los ácidos nucleicos.",
+      "B) la apertura de un nuevo campo de conocimiento, la Biología Celular.",
+      "C) comprobar de manera experimental que la materia orgánica evolucionó a partir de moléculas simples.",
+      "D) demostrar la evolución biológica de las células eucariontes."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 2: Ciencias Biológicas, Químicas y de la Salud",
+    "tema": "Evolución",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 20,
+      "numero": 97
+    },
+    "id": "d7bd16c059e6fc25835f2f36eeb7b064",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Clasificación de los organismos de acuerdo con su similitud y origen evolutivo.",
+    "opciones": [
+      "A) Taxonomía.",
+      "B) Ontogenia.",
+      "C) Paleontología.",
+      "D) Ecología."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 2: Ciencias Biológicas, Químicas y de la Salud",
+    "tema": "Biodiversidad",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 20,
+      "numero": 98
+    },
+    "id": "8f44ce96ee21f6f75bd87b82b237d250",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Conjunto de organismos de la misma especie que comparten una misma área geográfica y se reproducen entre sí.",
+    "opciones": [
+      "A) Población.",
+      "B) Ecosistema.",
+      "C) Bioma.",
+      "D) Comunidad."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 2: Ciencias Biológicas, Químicas y de la Salud",
+    "tema": "Biodiversidad",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 20,
+      "numero": 99
+    },
+    "id": "e5eb1aee110a038fb68b4eef70baf989",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Forman el primer eslabón en una cadena alimenticia.",
+    "opciones": [
+      "A) Productores.",
+      "B) Consumidores.",
+      "C) Descomponedores.",
+      "D) Depredadores."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 2: Ciencias Biológicas, Químicas y de la Salud",
+    "tema": "Biodiversidad",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 20,
+      "numero": 100
+    },
+    "id": "e4c9b3d6691abe927216739237e940ad",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuáles son los periodos en los que el positivismo clasifica la Historia?",
+    "opciones": [
+      "A) Comunidades Primitivas, Esclavismo, Feudalismo, Capitalismo y Socialismo.",
+      "B) Comunidades Primitivas, Modo de Producción Asiático, Feudalismo, Capitalismo y Comunismo.",
+      "C) Prehistoria, Edad Antigua, Edad Media, Edad Moderna y Edad Contemporánea.",
+      "D) Prehistoria, Antigüedad Clásica, Baja Edad Media, Alta Edad Media y Capitalismo."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 21,
+      "numero": 101
+    },
+    "id": "49de58e9d56573327ea6dfaf01d86514",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Uno de los factores que propició el origen de la Revolución Industrial en Inglaterra, fue que",
+    "opciones": [
+      "A) desarrolló la industria textil.",
+      "B) publicó la Riqueza de las Naciones.",
+      "C) triunfó la Guerra de Siete Años.",
+      "D) diseñó y construyó el ferrocarril."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Revoluciones",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 21,
+      "numero": 102
+    },
+    "id": "66d871e61fa4aafecb74c767822a0be7",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Qué movimiento obrero planteó al parlamento inglés los derechos de los trabajadores, su representatividad y su participación política?",
+    "opciones": [
+      "A) Ludismo.",
+      "B) Socialismo.",
+      "C) Cartismo.",
+      "D) Sindicalismo."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 21,
+      "numero": 103
+    },
+    "id": "659bb9af40a322ae9d786c786c5774b8",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Relaciona los países con las colonias que conquistaron durante el imperialismo de finales del siglo XIX.",
+    "opciones": [
+      "A) I: a – II: b – III: d – IV: e – V: c",
+      "B) I: b – II: d – III: e – IV: c – V: a",
+      "C) I: d – II: e – III: b – IV: a – V: c",
+      "D) I: e – II: a – III: c – IV: d – V: b"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 21,
+      "numero": 104
+    },
+    "id": "51bb15adb5c3ee7b33f0def2cb4ef19b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Acuerdos que se firman para dar fin a la Primera Guerra Mundial.",
+    "opciones": [
+      "A) Los Catorce Puntos de Wilson y el Tratado de Versalles.",
+      "B) La política de Apaciguamiento y el Tratado Sykes–Picot.",
+      "C) La Conferencia de Berlín y el Cairo.",
+      "D) La doctrina Truman y la Conferencia de Teherán."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Guerras Mundiales",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 21,
+      "numero": 105
+    },
+    "id": "c210e4ad737257ac5e7fb886a6ee1f18",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La crisis de 1929 en Estados Unidos de América se produjo debido a",
+    "opciones": [
+      "A) el auge del sistema keynesiano.",
+      "B) la caída de la Bolsa de Valores.",
+      "C) la rivalidad con Alemania.",
+      "D) el surgimiento del fascismo."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Guerras Mundiales",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 22,
+      "numero": 106
+    },
+    "id": "f614f539ae2ef9e9910d97b1bf8b4d42",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Selecciona las acciones tomadas por los países del Eje para establecer su ofensiva.",
+    "opciones": [
+      "A) I y IV",
+      "B) II y IV",
+      "C) III y V",
+      "D) IV y V"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Guerras Mundiales",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 22,
+      "numero": 107
+    },
+    "id": "ca8c22787791a63ce851b10df870be94",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "En el marco de la Guerra Fría, estalló la Guerra de los Seis Días, un conflicto que surgió en Medio Oriente entre",
+    "opciones": [
+      "A) Egipto y la URSS.",
+      "B) Israel y la URSS.",
+      "C) Israel y Palestina.",
+      "D) Palestina y Egipto."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Guerra Fría",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 22,
+      "numero": 108
+    },
+    "id": "e2f6fc4c7b27b5e8bcde8f9f434e3842",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Relaciona los movimientos independentistas de Asia y África ocurridos a mediados del siglo XX, con sus características.",
+    "opciones": [
+      "A) I: b, c, d – II: a, e, f",
+      "B) I: a, e, f – II: b, c, d",
+      "C) I: b, d, e – II: a, c, f",
+      "D) I: a, d, e – II: b, c, f"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Guerra Fría",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 22,
+      "numero": 109
+    },
+    "id": "a2747a6759d9a19e01f4edaf8bbe5b96",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La globalización económica",
+    "opciones": [
+      "A) I, II y III",
+      "B) I, III y IV",
+      "C) II, III y V",
+      "D) III, IV y V"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Población",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 23,
+      "numero": 110
+    },
+    "id": "23e4f4532b3c78f9d5ffd286aff1ff6a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Es una de las reformas borbónicas de tipo administrativo que restó poder al virrey, buscó terminar con el abuso de alcaldes mayores y fomentó el comercio en la Nueva España.",
+    "opciones": [
+      "A) Abolición de la alcabala.",
+      "B) Expulsión de los jesuitas.",
+      "C) Supresión de los consulados.",
+      "D) Creación de las doce intendencias."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Independencia",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 23,
+      "numero": 111
+    },
+    "id": "63faedab5b78e92b2996699e48f1d187",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Objetivo de la Conspiración de Querétaro.",
+    "opciones": [
+      "A) Constituir una junta gubernativa que tomara el poder a nombre de Fernando VII.",
+      "B) Llevar al poder al corregidor Don Miguel Domínguez.",
+      "C) Desconocer la soberanía de la Corona Española.",
+      "D) Establecer una república independiente gobernada por Agustín de Iturbide."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Independencia",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 23,
+      "numero": 112
+    },
+    "id": "221c8b34b9c9964fd1850fad0754f72f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "En el Tratado de Guadalupe-Hidalgo, el gobierno mexicano reconoció",
+    "opciones": [
+      "A) la anexión de Texas a Estados Unidos de América.",
+      "B) el pago completo de la deuda externa a Estados Unidos de América.",
+      "C) la independencia de Yucatán.",
+      "D) el establecimiento de Santa Anna como presidente."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Independencia",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 23,
+      "numero": 113
+    },
+    "id": "82034c28d6e78bf86727b524e675b80d",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Identifica una de las consecuencias de la promulgación de las Leyes de Reforma.",
+    "opciones": [
+      "A) Promoción de las relaciones económicas con Europa.",
+      "B) Límites de la extensión de la propiedad agraria.",
+      "C) Ratificación de la soberanía del Estado sobre las instituciones eclesiásticas.",
+      "D) Respaldo a los derechos de las comunidades campesinas."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Independencia",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 23,
+      "numero": 114
+    },
+    "id": "f68ac4f3faee0d13cf4dc30b2eab6f3b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El Círculo Liberal organizado por Camilo Arriaga en 1901 tuvo como finalidad",
+    "opciones": [
+      "A) fundar un movimiento de oposición a la dictadura de Porfirio Díaz.",
+      "B) impulsar la reelección del general Porfirio Díaz.",
+      "C) limitar la participación de los maderistas en la política.",
+      "D) construir un movimiento favorable a la candidatura de Francisco I. Madero."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Revolución",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 23,
+      "numero": 115
+    },
+    "id": "17226f6b788897943d7cb8c1d1a901d5",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Relaciona los planes con la característica que le corresponde.\n\nPlanes\nI. San Luis.\nII. Guadalupe.\nIII. Empacadora.\nIV. Ayala.\n\nCaracterísticas\na. Promulgado por Pascual Orozco en el que se desconoce a Francisco I. Madero y se busca mejorar la situación de obreros y campesinos.\nb. Publicado por Emiliano Zapata en el que se desconoce a Francisco I. Madero y se hace un llamado a tomar las armas para restituir la tierra a los campesinos.\nc. Proclamado por Venustiano Carranza en el que se desconoce el gobierno de Victoriano Huerta y se hace un llamado a defender la Constitución de 1857.\nd. Dictado por Francisco I. Madero en el que se hace un llamado al levantamiento armado en contra del gobierno de Porfirio Díaz.",
+    "opciones": [
+      "A) I: a – II: b – III: c – IV: d",
+      "B) I: b – II: a – III: c – IV: d",
+      "C) I: c – II: b – III: d – IV: a",
+      "D) I: d – II: b – III: a – IV: b"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.7,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Revolución",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 24,
+      "numero": 116
+    },
+    "id": "d835e49186d5e863ddf58a9a10a22fe2",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Acciones llevadas a cabo durante el gobierno de Álvaro Obregón.\n\nI. Redacción de la Carta Magna.\nII. Creación de la Secretaría de Educación Pública.\nIII. Estallido de la Guerra Cristera.\nIV. Restablecimiento de relaciones diplomáticas con Estados Unidos de América.",
+    "opciones": [
+      "A) II y IV",
+      "B) I y III",
+      "C) I y IV",
+      "D) I y II"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Revolución",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 24,
+      "numero": 117
+    },
+    "id": "0e07b8e7dfcebc7df8651008ec103ca7",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Una de las acciones del gobierno de Lázaro Cárdenas fue la",
+    "opciones": [
+      "A) creación del ejido colectivo.",
+      "B) firma del Tratado de Libre Comercio.",
+      "C) instauración del Banco de México.",
+      "D) fundación de la comisión de carreteras."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Revolución",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 24,
+      "numero": 118
+    },
+    "id": "33adba87dc8ecf1dc6fd3c7c1fc10e68",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Relaciona a cada presidente con las acciones de su gobierno.\n\nPresidentes\nI. Luis Echeverría Álvarez.\nII. José López Portillo.\n\nAcciones\na. Creó el INFONAVIT.\nb. Nacionalizó la banca privada.\nc. Creó el Colegio de Bachilleres, el Colegio de Ciencias y Humanidades y la Universidad Autónoma Metropolitana.\nd. Obtuvo un préstamo del Fondo Monetario Internacional para sufragar la crisis en México, a cambio de una política de no incremento de salarios.",
+    "opciones": [
+      "A) I: b, d – II: a, c",
+      "B) I: a, c – II: b, d",
+      "C) I: a, d – II: b, c",
+      "D) I: b, c – II: a, d"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 25,
+      "numero": 119
+    },
+    "id": "fec8427aa58ad1be6f950ab538ac9bfe",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Qué eventos ocurrieron durante el sexenio de Carlos Salinas de Gortari?\n\nI. Entrega de El Chamizal a los Estados Unidos de América.\nII. Firma del Tratado de Libre Comercio de América del Norte.\nIII. Reforma de los artículos 27, sobre la propiedad de la tierra y 130, acerca de la personalidad jurídica de la Iglesia.\nIV. La creación del Congreso del Trabajo.",
+    "opciones": [
+      "A) I y II",
+      "B) II y III",
+      "C) I y IV",
+      "D) III y IV"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_muestra 2019 A1.pdf",
+      "pagina": 25,
+      "numero": 120
+    },
+    "id": "48d7522a74a3493333929f1f595d7c44",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un patinador describe un desplazamiento d con respecto del tiempo t, como se muestra en la figura. ¿Cuál es la velocidad media del patinador en todo su recorrido?",
+    "opciones": [
+      "A) 0.66",
+      "B) 1.14",
+      "C) 1.60",
+      "D) 2.80"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cinemática",
+    "imagenes": [
+      {
+        "ruta": "modeloIA/dataset/assets/fig_165d2baf1ac1.png",
+        "rol": "enunciado"
+      }
+    ],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 7,
+      "numero": 1
+    },
+    "id": "b09e4864a03287ed7ab96df8c8409a26",
+    "imagen_path": "modeloIA/dataset/assets/fig_165d2baf1ac1.png",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Qué representa la siguiente gráfica?",
+    "opciones": [
+      "A) La caída libre de un cuerpo desde el reposo.",
+      "B) Un lanzamiento vertical hacia abajo.",
+      "C) Un movimiento con aceleración positiva.",
+      "D) Un movimiento con aceleración negativa."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Cinemática",
+    "imagenes": [
+      {
+        "ruta": "modeloIA/dataset/assets/fig_b1b4932f2381.png",
+        "rol": "enunciado"
+      }
+    ],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 7,
+      "numero": 2
+    },
+    "id": "c9e4bb8a9c363ed5215f22b18e618181",
+    "imagen_path": "modeloIA/dataset/assets/fig_b1b4932f2381.png",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Una moneda de 10 gramos es colocada sobre un plano sin fricción. Si se desea producirle una aceleración de 5 m/s², ¿cuál es la magnitud de la fuerza que se requiere aplicar?",
+    "opciones": [
+      "A) 0.098 N",
+      "B) 0.05 N",
+      "C) 2 N",
+      "D) 50 N"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Segunda Ley",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 7,
+      "numero": 3
+    },
+    "id": "cec6e9fac457eac38225358eb597075a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un carrito del supermercado golpea el tobillo de una señora. ¿Cuál de los siguientes enunciados es verdadero?",
+    "opciones": [
+      "A) Solamente está presente la fuerza que ejerce el carrito sobre el tobillo.",
+      "B) Los dos, carrito y tobillo, reciben una fuerza pero la ejercida por el carrito es de menor magnitud.",
+      "C) Los dos, carrito y tobillo, reciben una fuerza de igual magnitud.",
+      "D) Los dos, carrito y tobillo, reciben una fuerza pero la ejercida por el tobillo es de menor magnitud."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Tercera Ley",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 7,
+      "numero": 4
+    },
+    "id": "a37d9d0a4f807518fe35e78057ff551a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Para medir fuerzas se emplea un dinamómetro que en esencia es un resorte adecuadamente calibrado. En la calibración de todo dinamómetro se hace uso de",
+    "opciones": [
+      "A) la ley de la gravitación universal.",
+      "B) la segunda ley de Newton.",
+      "C) el principio de la conservación de la masa.",
+      "D) la ley de Hooke."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 7,
+      "numero": 5
+    },
+    "id": "1d03013b1e0933c88c19d1b75d2dcd5b",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Tres recipientes idénticos A, B y C contienen igual cantidad de diferentes líquidos, las densidades de los líquidos son ρA>ρB>ρC ¿cómo es la presión en las bases de los recipientes?\n\nConsidera que PA= presión sobre la base A, PB= presión sobre la base B y PC= presión sobre la base C.",
+    "opciones": [
+      "A) PA = PB = PC",
+      "B) PA > PB > PC",
+      "C) PB > PA > PC",
+      "D) PC > PB > PA"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [
+      {
+        "ruta": "modeloIA/dataset/assets/fig_85e7abbe950b.png",
+        "rol": "enunciado"
+      }
+    ],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 9,
+      "numero": 13
+    },
+    "id": "9949e4094a191848036ed34413a1f883",
+    "imagen_path": "modeloIA/dataset/assets/fig_85e7abbe950b.png",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿En cuánto tiempo se llenará una alberca olímpica de 50 m x 25 m x 3 m, si se usa un tubo de 40 cm de diámetro por el que fluye agua a una velocidad de 4 m/s?",
+    "opciones": [
+      "A) 0.0052 hrs",
+      "B) 0.020 hrs",
+      "C) 1.63 hrs",
+      "D) 2.07 hrs"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 9,
+      "numero": 14
+    },
+    "id": "6b6ceb19e31361d3a22b38ee7b04f3ef",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Newton consideró a la luz como",
+    "opciones": [
+      "A) una corriente de partículas emitidas por una fuente luminosa que estimula el sentido de la vista al penetrar en el ojo, explicando la reflexión.",
+      "B) una onda transversal que al paso de una rejilla la onda se deforma, explicando la refracción.",
+      "C) un flujo de rayos que al rodear un obstáculo explican la difracción.",
+      "D) una superposición de ondas que al encontrarse aumentan, explicando la interferencia."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Reflexión",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 9,
+      "numero": 15
+    },
+    "id": "0b6e14eaccae4ff5b4fe4f59aa725847",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El modelo de Thomson establece que",
+    "opciones": [
+      "A) los electrones son cargas negativas que se encuentran incrustados en la esfera atómica, siendo el átomo eléctricamente neutro ya que tiene igual número de protones.",
+      "B) los átomos del mismo tipo tienen masa y propiedades iguales.",
+      "C) los electrones se encuentran en regiones específicas a diferentes distancias del núcleo, vibrando alrededor de éste como lo hacen los planetas alrededor del Sol.",
+      "D) hay un átomo distinto para cada elemento cuyas masas y tamaños son diferentes, que se pueden combinar en diferentes proporciones para formar más de un compuesto."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 9,
+      "numero": 16
+    },
+    "id": "08e07ad8572252dd8fa3d882b2bf4f00",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "En la siguiente estrofa:\n\nYo soy un hombre sincero\nde donde crece la palma,\ny antes de morirme quiero\nechar mis versos del alma.\nJosé Martí.\n\nLa rima es",
+    "opciones": [
+      "A) libre.",
+      "B) consonante.",
+      "C) yámbica.",
+      "D) asonante."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 11,
+      "numero": 20
+    },
+    "id": "e7e3ae5ae6703da083f301cf6fedba6f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Lee el siguiente texto:\n\nMe tienes en tus manos\nMe tienes en tus manos\ny me lees lo mismo que un libro.\nSabes lo que yo ignoro\ny me dices las cosas que no me digo.\nMe aprendo en ti más que en mí mismo.\nEres como un milagro de todas horas,\ncomo un dolor sin sitio.\nSi no fueras mujer fueras mi amigo.\nA veces quiero hablarte de mujeres\nque a un lado tuyo persigo.\nEres como el perdón\ny yo soy como tu hijo.\n¡Qué buenos ojos tienes cuando estás conmigo!\n¡Qué distante te haces y qué ausente\ncuando a la soledad te sacrifico!\nDulce como tu nombre, como un higo,\nme esperas en tu amor hasta que arribo.\nTú eres como mi casa,\neres como mi muerte, amor mío.\n\nJaime Sabines. Me tienes en tus manos.\n\nEl contexto del poema anterior es",
+    "opciones": [
+      "A) la soledad.",
+      "B) el dolor.",
+      "C) el amor.",
+      "D) la amistad."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 11,
+      "numero": 21
+    },
+    "id": "c3a011cdd75c47c0f5623de830551402",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "De acuerdo con las características del realismo, el escritor\n\nI. suprime el yo, trata de ser objetivo y habla de la vida de otros.\nII. desarrolla la belleza estética del lenguaje y su musicalidad, sus personajes son: princesas y aristócratas.\nIII. pretende expresar la realidad tal como es, sus personajes son oficinistas, obreros, gente común.\nIV. utiliza un estilo recargado, rebuscado y artificioso.\nV. es un observador sereno, con visión crítica y permanece atento a las posibilidades de cambio por acciones sociales o políticas.",
+    "opciones": [
+      "A) I, III y V",
+      "B) II y IV",
+      "C) I, II y III",
+      "D) III y IV"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Realismo",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 11,
+      "numero": 23
+    },
+    "id": "4f35a9eb41b19592cb71e17809b93ff4",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Escritor representante del Realismo español.",
+    "opciones": [
+      "A) Camilo José Cela.",
+      "B) Miguel de Unamuno.",
+      "C) Benito Pérez Galdós.",
+      "D) Ramón del Valle Inclán."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Realismo",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 11,
+      "numero": 24
+    },
+    "id": "500345c47f6279b97c09b3ae35fb0274",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "A temperatura ambiente, el agua es un líquido; la plata, un sólido, y el oxígeno, un gas. Por lo tanto podemos afirmar que el punto de fusión",
+    "opciones": [
+      "A) de la plata es menor que el del oxígeno.",
+      "B) del oxígeno es mayor que el de la plata.",
+      "C) del agua es menor que el del oxígeno.",
+      "D) de la plata es mayor que el del agua."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 13,
+      "numero": 32
+    },
+    "id": "c5635f84fdb4f64c18485f63821bf43a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál de las siguientes sustancias es un ácido?",
+    "opciones": [
+      "A) HCl",
+      "B) NaOH",
+      "C) NaCl",
+      "D) Cl2"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.2,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 13,
+      "numero": 33
+    },
+    "id": "0df28f92b41f0060119842cc8948f74e",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La combustión es un tipo específico de una reacción de",
+    "opciones": [
+      "A) saponificación.",
+      "B) esterificación.",
+      "C) oxidación.",
+      "D) reducción."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 13,
+      "numero": 34
+    },
+    "id": "e4ee69bee4d470ecdf2b25d3ee18c634",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El enlace peptídico se forma al reaccionar una amina con un grupo",
+    "opciones": [
+      "A) alcohol.",
+      "B) éster.",
+      "C) carboxilo.",
+      "D) aldehído."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 13,
+      "numero": 35
+    },
+    "id": "b2569baf0611ab7661c1c1a6e8979dd5",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Las reacciones de combustión son",
+    "opciones": [
+      "A) exotérmicas porque liberan energía en forma de calor hacia los alrededores.",
+      "B) exotérmicas porque absorben energía en forma de calor de los alrededores.",
+      "C) endotérmicas porque liberan energía en forma de calor hacia los alrededores.",
+      "D) endotérmicas porque absorben energía en forma de calor de los alrededores."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 13,
+      "numero": 36
+    },
+    "id": "4f5e25b9d5ecb2acb3a78222ca418d6f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La principal finalidad de la geografía moderna es",
+    "opciones": [
+      "A) diferenciar las causas y efectos de los hechos y fenómenos geográficos.",
+      "B) conocer los efectos terrestres provocados por los fenómenos naturales.",
+      "C) explicar la relación entre los elementos naturales y sociales del medio geográfico.",
+      "D) localizar los elementos naturales y sociales sobre la superficie terrestre."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 13,
+      "numero": 37
+    },
+    "id": "e3d30635e79e11def7147c92245a86e0",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La principal zona de producción de petróleo en México es la",
+    "opciones": [
+      "A) costa del Pacífico norte.",
+      "B) región del noreste.",
+      "C) costa del Golfo.",
+      "D) región del Pacífico sur."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Economía",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 13,
+      "numero": 38
+    },
+    "id": "066a0786020c356d610d1fa555a6883d",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Estados de la República Mexicana con baja densidad de población.",
+    "opciones": [
+      "A) Veracruz y Oaxaca.",
+      "B) Oaxaca y Morelos.",
+      "C) Morelos y Baja California Sur.",
+      "D) Baja California Sur y Quintana Roo."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Población",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 15,
+      "numero": 43
+    },
+    "id": "931cd81aeb77d1006bf620f7bb072526",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La Unión Europea tiene como propósitos fundamentales la",
+    "opciones": [
+      "A) libre circulación de mercancías, personas y políticas comunes.",
+      "B) unificación de la moneda y la creación de un fideicomiso agrario.",
+      "C) protección de los derechos de los trabajadores y un salario uniforme.",
+      "D) explotación sin restricciones de los recursos del carbón y del petróleo."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Economía",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 15,
+      "numero": 44
+    },
+    "id": "338d066eeefa44e5cc6866a0eb54110c",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Los estados de la República Mexicana que tienen un bajo grado de desarrollo industrial son",
+    "opciones": [
+      "A) Morelos, México y Puebla.",
+      "B) Tlaxcala, Querétaro y Guanajuato.",
+      "C) Veracruz, Tabasco y Yucatán.",
+      "D) Guerrero, Oaxaca y Chiapas."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Economía",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 15,
+      "numero": 45
+    },
+    "id": "ab3a842e7d2b423196bfe8da74ee6b53",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Cuando la balanza de pagos comercial de México es negativa significa que",
+    "opciones": [
+      "A) hay un equilibrio entre lo que vende y lo que compra.",
+      "B) se realizan menos importaciones de artículos básicos.",
+      "C) la producción permite una mayor exportación.",
+      "D) importa más productos de los que exporta."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Economía",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 15,
+      "numero": 46
+    },
+    "id": "6a6bf9e583715b12d4cc78d5ac5446ee",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El valor de la siguiente operación es\n3[2⁻¹ - (-3/2)] + 2⁰",
+    "opciones": [
+      "A) 25/2",
+      "B) 9",
+      "C) 7",
+      "D) 1/2"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Números reales",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 15,
+      "numero": 47
+    },
+    "id": "27bcec4970f6e7da32fb743822c98f5d",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El enunciado: Cinco tercios de un número más siete cuartos es igual a cinco se simboliza como",
+    "opciones": [
+      "A) 5/3 x - 7/4 = 5",
+      "B) 5/3 + 7/4 = 5x",
+      "C) 5/3 x + 7/4 = 5",
+      "D) 5/3 + 7/4 x = 5"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.2,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Ecuaciones de primer y segundo grado",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 15,
+      "numero": 48
+    },
+    "id": "e6eae414d0f417ec7f832935efeaaf6d",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Factoriza la siguiente expresión\nn⁶ - 3n³ - 18",
+    "opciones": [
+      "A) (n³ + 3)(n³ - 6)",
+      "B) (n³ - 3)(n³ + 6)",
+      "C) (n² + 3)(n³ - 6)",
+      "D) (n³ + 3)(n³ + 6)"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Polinomios",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 15,
+      "numero": 49
+    },
+    "id": "f99976e9155f81c95886f55d7e98e71e",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿En qué gráfica se cumple y = k para todo valor de x?",
+    "opciones": [
+      "A) Gráfica A",
+      "B) Gráfica B",
+      "C) Gráfica C",
+      "D) Gráfica D"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "La recta",
+    "imagenes": [
+      {
+        "ruta": "modeloIA/dataset/assets/fig_d174cd89644d.png",
+        "rol": "opciones"
+      }
+    ],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 17,
+      "numero": 55
+    },
+    "id": "34de758afde4536b19e99138296bcd86",
+    "imagen_path": "modeloIA/dataset/assets/fig_d174cd89644d.png",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Cuál es el valor de y en x = 1 si y = 5x⁴ + 3x?",
+    "opciones": [
+      "A) 72",
+      "B) 24",
+      "C) 20",
+      "D) 8"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.2,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Polinomios",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 17,
+      "numero": 56
+    },
+    "id": "f2aecaa4901761ce6f5d28d9754e1d92",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿A cuántos grados equivalen 11π/18 radianes?",
+    "opciones": [
+      "A) 11°",
+      "B) 110°",
+      "C) 169°",
+      "D) 198°"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones trigonométricas",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 17,
+      "numero": 57
+    },
+    "id": "da7cfcf8970364a64685de3a008b43f9",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Calcula el valor del coseno para el ángulo de 150° en el siguiente círculo trigonométrico.",
+    "opciones": [
+      "A) -1/2",
+      "B) 1/2",
+      "C) -√3/2",
+      "D) √3/2"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Funciones trigonométricas",
+    "imagenes": [
+      {
+        "ruta": "modeloIA/dataset/assets/fig_92edd6d94acf.png",
+        "rol": "enunciado"
+      }
+    ],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 17,
+      "numero": 58
+    },
+    "id": "db4bc97b6761437b089a228bde4d0306",
+    "imagen_path": "modeloIA/dataset/assets/fig_92edd6d94acf.png",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Si en la ecuación Ax² + Bxy + Cy² + Dx + Ey + F = 0 el discriminante B² – 4AC es positivo, entonces la ecuación representa una",
+    "opciones": [
+      "A) circunferencia.",
+      "B) parábola.",
+      "C) elipse.",
+      "D) hipérbola."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Hipérbola",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 19,
+      "numero": 67
+    },
+    "id": "44da29f3aecc8a6e65ae557c86a798a5",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El límite de la función f(x) = 4 cuando x tiende a –2, es igual a",
+    "opciones": [
+      "A) –2",
+      "B) 0",
+      "C) 2",
+      "D) 4"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Límites",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 19,
+      "numero": 68
+    },
+    "id": "15204c1408e088d3ce65c6cb879c8b82",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La derivada de f(x) = ln(√(x² + 1)) con respecto a x es",
+    "opciones": [
+      "A) f'(x) = x / (2√(x² + 1))",
+      "B) f'(x) = x / (2 ln(x² + 1))",
+      "C) f'(x) = 1 / (x√(x² + 1))",
+      "D) f'(x) = x / (x² + 1)"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Derivadas",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 19,
+      "numero": 69
+    },
+    "id": "f99b69eb0282205569054d5ff5d10864",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La gráfica de la función f(x) es la siguiente:\n\n¿En qué intervalo la derivada de f es negativa?",
+    "opciones": [
+      "A) (0, 2)",
+      "B) (0, 4)",
+      "C) (2, 4)",
+      "D) (2, 6)"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Aplicaciones",
+    "imagenes": [
+      {
+        "ruta": "modeloIA/dataset/assets/fig_bc8261b95fb0.png",
+        "rol": "enunciado"
+      }
+    ],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 19,
+      "numero": 70
+    },
+    "id": "ead498d93486f2e497d8774828613a90",
+    "imagen_path": "modeloIA/dataset/assets/fig_bc8261b95fb0.png",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un objeto se mueve de tal manera que la función de posición con respecto al tiempo en segundos está dada por S(t) = 5t² – 20t . Determine en que momento la velocidad es cero.",
+    "opciones": [
+      "A) 2 segundos.",
+      "B) 20 segundos.",
+      "C) 0 segundos.",
+      "D) 4 segundos."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Aplicaciones",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 19,
+      "numero": 71
+    },
+    "id": "3de0dab9aa62020142cdd9c017b6e9f0",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Si ∫_a^b f(x)dx = 5/2 y ∫_a^b g(x)dx = -4/3 entonces I = [∫_a^b f(x) - ∫_a^b g(x)] dx es igual a",
+    "opciones": [
+      "A) -15/6",
+      "B) -7/3",
+      "C) 9/4",
+      "D) 23/6"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Integrales definidas e indefinidas",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 19,
+      "numero": 72
+    },
+    "id": "ebe67d658276c73b3cf33be3b07e0e4e",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Elige el párrafo con la mejor redacción.",
+    "opciones": [
+      "A) En este orden, la posibilidad y el origen del conocimiento son algunos problemas a considerar. Presenta el conocimiento, para iniciar, así una vertiente filosófica que no podemos soslayar si queremos profundizar en el tema.",
+      "B) Así, la posibilidad y el origen del conocimiento son algunos problemas a considerar que presenta el conocimiento. Para iniciar, una vertiente filosófica que no podemos soslayar si queremos profundizar en el tema.",
+      "C) El conocimiento, en el inicio, ofrece una vertiente filosófica que no podemos soslayar si queremos profundizar en el tema. De modo que la posibilidad y el origen del conocimiento son algunos problemas a considerar.",
+      "D) El conocimiento, en principio, ofrece una vertiente filosófica que no podemos soslayar si queremos profundizar en el tema. En este orden, la posibilidad y el origen del conocimiento son algunos problemas clave."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 23,
+      "numero": 83
+    },
+    "id": "81c7e37fa4a08fd602e8fc4ea50aa453",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "¿Qué forma del discurso predomina en el siguiente ejemplo?\n\nEl libro comprende tres capítulos, con cinco subtemas cada uno. Sin embargo, no tiene consistencia. Esto se corrobora, en primer lugar, porque carece de un apartado de conclusiones. En segundo lugar, no cita las fuentes bibliográficas en las que se apoya. Esto hace que el texto sea de poco fiar.",
+    "opciones": [
+      "A) Enumeración.",
+      "B) Descripción.",
+      "C) Argumentación.",
+      "D) Narración."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 23,
+      "numero": 84
+    },
+    "id": "a33b9cfddb50a6b4ae9640384d02563d",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "De acuerdo con la relación de ANALOGÍA entre las palabras en letras mayúsculas, señala la opción que presenta una relación semejante.\n\nCARDUMEN - PEZ",
+    "opciones": [
+      "A) Pescado – pez.",
+      "B) Gente – persona.",
+      "C) Piara – enjambre.",
+      "D) Rebaño – abeja."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 23,
+      "numero": 85
+    },
+    "id": "cf4294f0fb4e0bc241e5a188697c2ca4",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "De acuerdo con la relación de ANALOGÍA entre las palabras en letras mayúsculas, señala la opción que presenta una relación semejante.\n\nNEGRO - COLOR",
+    "opciones": [
+      "A) Fuerza – fortaleza.",
+      "B) Bien – valor.",
+      "C) Color – azul.",
+      "D) Azul – celeste."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 23,
+      "numero": 86
+    },
+    "id": "f414c90c590e2576bf1a8677211f70f5",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Sinónimo de DESTELLO",
+    "opciones": [
+      "A) Luminoso.",
+      "B) Fulgor.",
+      "C) Claridad.",
+      "D) Diáfano."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 23,
+      "numero": 87
+    },
+    "id": "7e7841b31a1cf16b30a2d362641755ba",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Relaciona las fases del ciclo celular con los procesos que ocurren en cada una de ellas.\n\nFases\nI. Mitosis.\nII. Interfase.\n\nProcesos\na. Duplicación del ADN.\nb. Crecimiento de la célula.\nc. Síntesis de proteínas.\nd. División celular.",
+    "opciones": [
+      "A) I: a – II: b, c, d",
+      "B) I: d – II: a, b, c",
+      "C) I: a, b – II: c, d",
+      "D) I: b, c – II: a, d"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Célula",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 25,
+      "numero": 94
+    },
+    "id": "318b58991b4107ab01e376327379b40a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Para su comprensión, la mitosis se ha dividido en diferentes fases, ¿cuál es la secuencia correcta?",
+    "opciones": [
+      "A) Interfase, anafase, telofase y metafase.",
+      "B) Metafase, profase, telofase y anafase.",
+      "C) Anafase, metafase, profase y telofase.",
+      "D) Profase, metafase, anafase y telofase."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Célula",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 25,
+      "numero": 95
+    },
+    "id": "31abf903c404bd6937607f039d50c697",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El sexo cromosómico se establece durante el proceso de",
+    "opciones": [
+      "A) segmentación.",
+      "B) ovulación.",
+      "C) fecundación.",
+      "D) transcripción."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Genética",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 25,
+      "numero": 96
+    },
+    "id": "2648a2c9495d90127f281c6346c63846",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La teoría sintética de la evolución señala la existencia de factores que aumentan la variabilidad del contenido genético y, por consecuencia, son causa de la evolución. De la siguiente lista, ¿cuáles son estos factores postulados que alteran el equilibrio genético de una población?\n\nI. Mutación.\nII. Migración.\nIII. Homeostasis.\nIV. Deriva génica.\nV. Selección natural.\nVI. Variabilidad genética.\nVII. Duplicación semiconservativa.",
+    "opciones": [
+      "A) II, IV, V y VII",
+      "B) IV, V, VI y VII",
+      "C) I, III, V y VII",
+      "D) I, II, IV y V"
+    ],
+    "respuesta": "D",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Selección natural",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 25,
+      "numero": 97
+    },
+    "id": "be40f01cf1bc235fad74be930d8157e4",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Ordena en forma descendente las categorías taxonómicas.\n\nI. Clase.\nII. Orden.\nIII. Reino.\nIV. Género.\nV. Familia.\nVI. Especie.\nVII. Phylum.",
+    "opciones": [
+      "A) VII, VI, V, IV, III, II y I",
+      "B) III, VII, I, II, V, IV y VI",
+      "C) I, II, III, IV, V, VI y VII",
+      "D) V, III, I, VII, VI, IV y II"
+    ],
+    "respuesta": "B",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 25,
+      "numero": 98
+    },
+    "id": "67664e923a05d21f72b08357ee92a3ef",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El colapso del orden económico internacional y del patrón oro, conocido como crisis del 29 inició con la quiebra financiera de",
+    "opciones": [
+      "A) Gran Bretaña.",
+      "B) Estados Unidos de América.",
+      "C) Alemania.",
+      "D) Francia."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 27,
+      "numero": 106
+    },
+    "id": "dc1ba0608bd95214bc46cf203588c04e",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "De los siguientes acontecimientos, selecciona los que formaron parte de las acciones de la contraofensiva aliada.\n\nI. El desembarco de Normandía.\nII. La invasión de Polonia.\nIII. La guerra hacia el Este.\nIV. La ofensiva contra el norte de África.\nV. Ataque japonés a Pearl Harbor.",
+    "opciones": [
+      "A) I y IV",
+      "B) II y IV",
+      "C) III y V",
+      "D) IV y V"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Segunda",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 27,
+      "numero": 107
+    },
+    "id": "3105de37efc505460463f097fe1cbe52",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El primero de octubre de 1949 se proclamó la República Popular China en Nan King. Con ella se\n\nI. designó al Partido Comunista Chino como el partido de Estado.\nII. buscó construir un modelo de economía autosuficiente.\nIII. tuvo como objetivo impulsar la reforma agraria, monetaria y la reeducación del pueblo.\nIV. hicieron acuerdos de libre comercio marítimos y comerciales con los Estados Unidos de América.\nV. impulsó la reconstrucción nacional, apoyada en la tecnología japonesa.",
+    "opciones": [
+      "A) I, III y IV",
+      "B) I, II y V",
+      "C) I, II y III",
+      "D) II, IV y V"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Bloques",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 27,
+      "numero": 108
+    },
+    "id": "82fc3d16d7785c9eba9ed6cbddef9d74",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Periodo de luchas políticas, diplomáticas, ideológicas y de enfrentamientos indirectos entre la Unión de Repúblicas Soviéticas Socialistas y Estados Unidos de América.",
+    "opciones": [
+      "A) Luchas de liberación Nacional.",
+      "B) Guerra Fría.",
+      "C) Era Neoliberal.",
+      "D) Neoimperialismo Nacionalista."
+    ],
+    "respuesta": "B",
+    "dificultad": 0.2,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Bloques",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 27,
+      "numero": 109
+    },
+    "id": "8a73032ef0f46fb531bb1ee23eb31478",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Nombre del Plan con el cual Francisco I. Madero enarboló el lema \"Sufragio efectivo no reelección\".",
+    "opciones": [
+      "A) Ciudad Juárez.",
+      "B) Empacadora.",
+      "C) San Luis.",
+      "D) Tuxtepec."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Revolución",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 29,
+      "numero": 116
+    },
+    "id": "da78c32395240a0e1df238ef58e2cfd5",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "El general que se mantuvo en el poder por medio del Maximato fue",
+    "opciones": [
+      "A) Plutarco Elías Calles.",
+      "B) Álvaro Obregón.",
+      "C) Lázaro Cárdenas.",
+      "D) Victoriano Huerta."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Revolución",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 29,
+      "numero": 117
+    },
+    "id": "aab994ffd44a402627b919d70effa35f",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Ante las constantes dificultades de Ferrocarriles Nacionales, el presidente Lázaro Cárdenas tomó la decisión de",
+    "opciones": [
+      "A) autorizar su venta a los extranjeros.",
+      "B) subdividirlo en varios sistemas.",
+      "C) entregar la administración a los trabajadores.",
+      "D) bajar las tarifas a los usuarios nacionales."
+    ],
+    "respuesta": "C",
+    "dificultad": 0.6,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 29,
+      "numero": 118
+    },
+    "id": "e9a34e0b101b552e133ae6881dd88ff6",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Hecho que ocurrió en el gobierno de Manuel Ávila Camacho.",
+    "opciones": [
+      "A) La declaración de guerra al Eje Tokio-Roma-Berlín.",
+      "B) El destierro de Calles.",
+      "C) La huelga de los ferrocarrileros.",
+      "D) La matanza de Tlatelolco."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 29,
+      "numero": 119
+    },
+    "id": "90131c549b3924019658189b2f3abb23",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Al crecimiento económico logrado en el país después de la Segunda Guerra Mundial se le conoce como",
+    "opciones": [
+      "A) el liberalismo económico.",
+      "B) el neoliberalismo.",
+      "C) la reactivación económica.",
+      "D) el milagro mexicano."
+    ],
+    "respuesta": "D",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "General",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "examen_unam_2012.pdf",
+      "pagina": 29,
+      "numero": 120
+    },
+    "id": "e8e6f8ed3f6ffb7873838e21e5e65a2a",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Según el párrafo 2 cómo se define la estética",
+    "opciones": [
+      "A) El estudio de lo bello",
+      "B) Como puente para conectar ambos conceptos",
+      "C) EL estudio de la sensibilidad en general"
+    ],
+    "respuesta": "C",
+    "dificultad": 0.4,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Comprensión de lectura",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "CDMX 2017 UNAM-watermark 3.pdf",
+      "pagina": 2,
+      "numero": 2
+    },
+    "id": "e2e141da832ded51484620f7efc70595",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "La editorial de un periódico se puede comparar con:",
+    "opciones": [
+      "A) Opinión o postura del periódico sobre un hecho"
+    ],
+    "respuesta": "A",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Gramática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "CDMX 2017 UNAM-watermark 3.pdf",
+      "pagina": 2,
+      "numero": 6
+    },
+    "id": "2bc5592c857d4905b2e2a64e916fcc7c",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Identifica la narración correcta:",
+    "opciones": [
+      "A) Los caballeros medievales quienes leían novelas de caballería buscaban el realismo, iban a torneos, cruzadas y en épocas de paz",
+      "entrenaban para la guerra como la que hubo en 1310."
+    ],
+    "respuesta": "A",
+    "dificultad": 0.3,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Gramática",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "CDMX 2017 UNAM-watermark 3.pdf",
+      "pagina": 3,
+      "numero": 14
+    },
+    "id": "e26f7e29a4d1dba5555dcc248053a0e8",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Zona la cual está caracterizada por una baja natalidad población adulta y alto índice de inmigrantes",
+    "opciones": [
+      "A) Norte de Asia",
+      "B) Sureste de Asia",
+      "C) Centro de Asia",
+      "D) Occidente de Asia"
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Población",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "CDMX 2017 UNAM-watermark 3.pdf",
+      "pagina": 5,
+      "numero": 10
+    },
+    "id": "44c09d452aa9bc14063090442ec76edc",
+    "creado": "2026-12-15",
+    "esquema": 2
+  },
+  {
+    "pregunta": "Un daño monogénico como es el caso de la fibrosis quística, se presenta un 25% de las veces en la descendencia. Es decir, para que la enfermedad se manifieste, se necesitan dos copias del genoma mutado en el genoma de la persona afectada, cuyos padres normalmente no padecen de la enfermedad, pero portan cada uno, una sola copia del gen mutado. ¿Cómo se denomina éste tipo de enfermedad?",
+    "opciones": [
+      "A) Autosómica recesiva",
+      "B) Autosómica dominante",
+      "C) Ligada al cromosoma X",
+      "D) Efecto dominante negativo"
+    ],
+    "respuesta": "",
+    "dificultad": 0.5,
+    "universidad": "UNAM",
+    "area": "Area 1: Ciencias Físico-Matemáticas y de las Ingenierías",
+    "tema": "Genética",
+    "imagenes": [],
+    "fuente": {
+      "archivo": "CDMX 2017 UNAM-watermark 3.pdf",
+      "pagina": 8,
+      "numero": 13
+    },
+    "id": "65843e5a9649fa24f15ced69c4f69fdb",
+    "creado": "2026-12-15",
+    "esquema": 2
   }
 ]

@@ -1,0 +1,220 @@
+/* Inicio reutiliza los colores de styles.css en ambos modos. */
+.dashboard-home .dashboard-shell {
+  max-width: 1480px;
+  grid-template-columns: minmax(10rem, 12rem) minmax(0, 1fr);
+}
+
+.dashboard-home .dashboard-sidebar {
+  align-self: stretch;
+  margin-bottom: 1rem;
+  background: var(--color-lavanda);
+  border-color: transparent;
+}
+
+.dashboard-home .dashboard-sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dashboard-home .dashboard-sidebar a svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+}
+
+.dashboard-home .dashboard-sidebar a:hover {
+  background: var(--color-superficie);
+}
+
+.dashboard-home .dashboard-sidebar a[aria-current="page"] {
+  background: var(--color-azul-tinta);
+  color: var(--color-sobre-acento);
+}
+
+.dashboard-home .main-content {
+  padding: clamp(0.9rem, 1.8vw, 1.6rem);
+}
+
+.dashboard-home .greeting {
+  margin-bottom: 0.9rem;
+}
+
+.dashboard-home .greeting h1 {
+  font-size: clamp(1.25rem, 2.45vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(15rem, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.home-study,
+.home-context {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.dashboard-home .main-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0;
+}
+
+.dashboard-home .main-grid .card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.3rem 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--color-lavanda-gris);
+}
+
+.dashboard-home .main-grid .card:hover {
+  transform: none;
+  border-color: var(--color-azul-tinta);
+}
+
+.dashboard-home .main-grid .card h2,
+.dashboard-home .main-grid .card p {
+  grid-column: 2;
+  margin: 0;
+}
+
+.dashboard-home .main-grid .card h2 {
+  font-size: clamp(0.83rem, 1.25vw, 1.05rem);
+  line-height: 1.4;
+}
+
+.dashboard-home .main-grid .card p {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.dashboard-home .main-grid .card.accent {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 1rem;
+}
+
+.dashboard-home .main-grid .card-icon {
+  grid-row: 1 / 3;
+  width: 2.3rem;
+  height: 2.3rem;
+  margin: 0;
+}
+
+.dashboard-home .main-grid .card-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.home-practice-cta {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  padding: 0.65rem;
+  border-radius: 8px;
+  background: var(--color-azul-tinta);
+  color: var(--color-sobre-acento);
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+
+.dashboard-home .panel {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-lavanda-gris);
+}
+
+.dashboard-home .panel-header {
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.7rem;
+  border-width: 1px;
+}
+
+.dashboard-home .panel-header h2 {
+  font: 700 0.91rem/1.4 var(--font-primary);
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.home-stats dt,
+.home-note,
+#inicioGraficaDatos {
+  color: var(--color-texto-secundario);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.home-stats dd {
+  margin-top: 0.35rem;
+  color: var(--color-azul-tinta);
+  font: 700 1.3rem var(--font-primary);
+}
+
+#inicioGraficaSvg { display: block; width: 100%; max-height: 14rem; }
+#inicioGraficaSvg text { fill: var(--color-texto-secundario); font: 10px var(--font-secondary); }
+#inicioGraficaSvg .chart-guide { stroke: var(--color-lavanda-gris); }
+#inicioGraficaSvg .chart-line { stroke: var(--color-azul-tinta); stroke-width: 2; fill: none; }
+#inicioGraficaSvg .chart-point { fill: var(--color-azul-tinta); }
+
+.home-results { list-style: none; }
+.home-results li { display: flex; justify-content: space-between; gap: 0.7rem; padding: 0.45rem 0; }
+.home-results li + li { border-top: 1px solid var(--color-lavanda-gris); }
+
+.home-admission { display: grid; gap: 0.5rem; }
+.dashboard-home .home-admission .uni-selector {
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0.6rem;
+  padding: 0.55rem;
+  overflow-wrap: anywhere;
+}
+.dashboard-home .home-admission .uni-logo { width: 40px; height: 40px; font-size: 0.68rem; }
+.home-admission-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+.home-calendar-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  text-align: center;
+}
+.home-calendar-controls strong { text-transform: capitalize; }
+.home-calendar { width: 100%; table-layout: fixed; text-align: center; margin: 0.3rem 0 0.55rem; }
+.home-calendar td, .home-calendar th { height: 1.65rem; font-size: 0.78rem; }
+.home-calendar [aria-current="date"] { outline: 1px solid var(--color-borde-lavanda); outline-offset: -2px; border-radius: 5px; }
+.home-calendar .session-day { background: var(--color-azul-tinta); color: var(--color-sobre-acento); border-radius: 5px; }
+.home-link { display: inline-block; margin-top: 0.55rem; color: var(--color-azul-tinta); font-weight: 600; }
+.dashboard-home .home-next { background: var(--color-lavanda); }
+
+.dashboard-home .tema-list { flex-flow: row wrap; gap: 0.45rem; }
+.dashboard-home .tema-item { display: block; padding: 0.45rem 0.65rem; }
+.dashboard-home .tema-bar-wrap,
+.dashboard-home .tema-pct,
+.dashboard-home .home-layout [hidden] { display: none; }
+
+.dashboard-home :focus-visible { outline: 2px solid var(--color-azul-tinta); outline-offset: 2px; }
+
+@media (max-width: 1050px) {
+  .home-layout { grid-template-columns: minmax(0, 1fr); }
+  .home-context { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+}
+@media (max-width: 760px) {
+  .dashboard-home .dashboard-shell { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-home .dashboard-sidebar { margin: 0.75rem 0.85rem 0; }
+}
+@media (max-width: 510px) {
+  .dashboard-home .dashboard-sidebar a { font-size: 0.81rem; gap: 0.35rem; padding: 0.55rem; }
+  .dashboard-home .main-grid { grid-template-columns: minmax(0, 1fr); }
+  .dashboard-home .main-grid .card.accent { grid-template-columns: auto minmax(0, 1fr); }
+  .home-practice-cta { grid-column: 2; grid-row: 3; justify-self: start; }
+  .home-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+}

@@ -39,14 +39,19 @@
       </details>
     </nav>
 
-    <form class="topbar-search" id="formBuscarTemas" role="search">
+    <form class="topbar-search" id="formBuscarTemas" role="search" autocomplete="off">
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
            stroke-width="2" stroke-linecap="round" width="18" height="18">
         <circle cx="10.5" cy="10.5" r="6.5"/>
         <path d="m16 16 4 4"/>
       </svg>
       <input id="buscarTemas" type="search" placeholder="Buscar en mis temas"
-             aria-label="Buscar en mis temas" aria-controls="temaList">
+             aria-label="Buscar en mis temas" aria-controls="temaSugerencias temaList">
+      <div class="tema-search-popup" id="temaSugerencias" hidden>
+        <p class="tema-search-caption" id="temaSugerenciasTitulo">Repasar en el Tutor</p>
+        <ul id="temaCoincidencias" aria-labelledby="temaSugerenciasTitulo"></ul>
+        <p class="tema-search-caption" id="temaSugerenciasVacias" hidden>No encontramos temas con esa búsqueda.</p>
+      </div>
       <button class="topbar-control" type="submit">Buscar</button>
     </form>
 
@@ -94,19 +99,14 @@
 
       <div class="home-layout">
         <div class="home-study">
-          <div class="main-grid">
+          <div class="main-grid home-actions">
 
             <!-- 1. Practicar -->
             <div class="card accent" id="practicar" tabindex="0" role="button"
                  aria-label="Iniciar sesión de práctica general">
-              <div class="card-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                     stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="5 3 19 12 5 21 5 3"/>
-                </svg>
-              </div>
+              <span class="home-book" aria-hidden="true"></span>
               <h2>Practicar</h2>
-              <p>Prepárate para el examen de admisión con una sesión de práctica.</p>
+              <p>Resuelve ejercicios para prepararte para el examen de admisión.</p>
               <span class="home-practice-cta" aria-hidden="true">Iniciar práctica</span>
             </div>
 
@@ -167,25 +167,39 @@
 
 
           <dl class="home-stats" aria-label="Resumen de estudio">
-            <div class="panel"><dt>Rendimiento general</dt><dd id="inicioPromedio">—</dd></div>
-            <div class="panel"><dt>Temas disponibles</dt><dd id="inicioTemas">—</dd></div>
-            <div class="panel"><dt>Exámenes completados</dt><dd id="inicioExamenes">0</dd></div>
+            <div class="panel">
+              <span class="home-score-ring home-stat-icon" id="inicioAnillo" aria-hidden="true"></span>
+              <dt>Rendimiento</dt>
+              <dd id="inicioPromedio">—</dd>
+            </div>
+            <div class="panel">
+              <svg class="home-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+              <dt title="Al menos 80 % de aciertos en tres preguntas distintas o más">Temas dominados</dt>
+              <dd id="inicioDominios">—</dd>
+            </div>
+            <div class="panel">
+              <svg class="home-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+              <dt>Simulacros</dt>
+              <dd id="inicioSimulacros">0</dd>
+            </div>
           </dl>
 
-          <section class="panel" aria-labelledby="inicioSemanaTitulo">
+          <section class="panel home-week" aria-labelledby="inicioSemanaTitulo">
             <div class="panel-header"><h2 id="inicioSemanaTitulo">Rendimiento semanal</h2></div>
             <p class="home-note" id="inicioSemanaVacia">Completa un examen para ver tu rendimiento de los últimos siete días.</p>
             <figure id="inicioGrafica" hidden>
-              <svg id="inicioGraficaSvg" viewBox="0 0 360 146" role="img" aria-label="Promedio diario de los últimos siete días"></svg>
-              <figcaption id="inicioGraficaDatos"></figcaption>
+              <svg id="inicioGraficaSvg" viewBox="0 0 520 174" role="img" aria-labelledby="inicioGraficaDatos"></svg>
+              <figcaption class="home-visually-hidden" id="inicioGraficaDatos"></figcaption>
             </figure>
           </section>
 
           <section class="panel" aria-labelledby="inicioResultadosTitulo">
-            <div class="panel-header"><h2 id="inicioResultadosTitulo">Últimos exámenes</h2></div>
+            <div class="panel-header">
+              <h2 id="inicioResultadosTitulo">Últimos exámenes</h2>
+              <a class="home-link" href="examenes.html#historialTitulo">Ver historial</a>
+            </div>
             <p class="home-note" id="inicioResultadosVacios">Aún no tienes resultados guardados en este navegador.</p>
             <ol class="home-results" id="inicioResultados" hidden></ol>
-            <a class="home-link" href="examenes.html">Ver exámenes</a>
           </section>
 
           <div class="panel" id="mis-temas" tabindex="-1">
@@ -225,25 +239,30 @@
             </div>
           </section>
 
-          <section class="panel" aria-labelledby="inicioAgendaTitulo">
+          <section class="panel home-agenda" aria-labelledby="inicioAgendaTitulo">
             <div class="panel-header"><h2 id="inicioAgendaTitulo">Agenda de estudio</h2></div>
-            <div class="home-calendar-controls">
-              <button class="topbar-control" id="inicioMesAnterior" type="button" aria-label="Mes anterior">‹</button>
-              <strong id="inicioMes" aria-live="polite"></strong>
-              <button class="topbar-control" id="inicioMesSiguiente" type="button" aria-label="Mes siguiente">›</button>
+            <div class="home-calendar-frame">
+              <div class="home-calendar-controls">
+                <button class="topbar-control" id="inicioMesAnterior" type="button" aria-label="Mes anterior">‹</button>
+                <strong id="inicioMes" aria-live="polite"></strong>
+                <button class="topbar-control" id="inicioMesSiguiente" type="button" aria-label="Mes siguiente">›</button>
+              </div>
+              <table class="home-calendar" aria-labelledby="inicioMes">
+                <thead><tr>
+                  <th scope="col" abbr="Lunes">L</th><th scope="col" abbr="Martes">M</th>
+                  <th scope="col" abbr="Miércoles">X</th><th scope="col" abbr="Jueves">J</th>
+                  <th scope="col" abbr="Viernes">V</th><th scope="col" abbr="Sábado">S</th>
+                  <th scope="col" abbr="Domingo">D</th>
+                </tr></thead>
+                <tbody id="inicioCalendario"></tbody>
+              </table>
             </div>
-            <table class="home-calendar" aria-labelledby="inicioMes">
-              <thead><tr><th>L</th><th>M</th><th>X</th><th>J</th><th>V</th><th>S</th><th>D</th></tr></thead>
-              <tbody id="inicioCalendario"></tbody>
-            </table>
             <p class="home-note" id="inicioFecha">Organiza tu próxima sesión en Mi aprendizaje.</p>
             <a class="home-link" href="mi-aprendizaje.html#planTitulo">Editar mi agenda</a>
-          </section>
-
-          <section class="panel home-next" aria-labelledby="inicioActividadTitulo">
-            <div class="panel-header"><h2 id="inicioActividadTitulo">Próxima actividad</h2></div>
-            <p id="inicioSugerencia">Completa tu primera práctica.</p>
-            <a class="home-link" id="inicioAccion" href="#practicar">Ver práctica</a>
+            <a class="home-next" id="inicioAccion" href="#practicar">
+              <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg>
+              <span id="inicioSugerencia">Iniciar práctica</span>
+            </a>
           </section>
         </div>
       </div>
@@ -388,6 +407,7 @@
   <script src="../js/universities-areas.js"></script>
   <!-- App principal -->
   <script src="../pages/app.js"></script>
+  <script src="../js/buscar-temas.js" defer></script>
 
   <script>
     (() => {
@@ -410,34 +430,6 @@
   <!-- Interacciones del dashboard -->
   <script>
     (() => {
-      const buscarTemas = document.getElementById('buscarTemas');
-      const listaTemas = document.getElementById('temaList');
-      const estadoBusqueda = document.getElementById('temaSearchStatus');
-      const normalizarTema = texto => texto.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-
-      function filtrarTemas() {
-        const consulta = normalizarTema(buscarTemas.value.trim());
-        let coincidencias = 0;
-
-        listaTemas.querySelectorAll('.tema-item').forEach(tema => {
-          const nombre = tema.querySelector('.tema-name')?.textContent || tema.textContent;
-          tema.hidden = !normalizarTema(nombre).includes(consulta);
-          if (!tema.hidden) coincidencias++;
-        });
-
-        const sinResultados = consulta !== '' && coincidencias === 0;
-        estadoBusqueda.hidden = !sinResultados;
-        estadoBusqueda.textContent = sinResultados ? 'No se encontraron temas con esa búsqueda.' : '';
-      }
-
-      buscarTemas.addEventListener('input', filtrarTemas);
-      document.getElementById('formBuscarTemas').addEventListener('submit', event => {
-        event.preventDefault();
-        filtrarTemas();
-        document.getElementById('mis-temas').focus();
-      });
-      new MutationObserver(filtrarTemas).observe(listaTemas, { childList: true, subtree: true });
-
       const explorar = document.querySelector('.topbar-explore');
       explorar.querySelectorAll('a').forEach(enlace => {
         enlace.addEventListener('click', () => {
